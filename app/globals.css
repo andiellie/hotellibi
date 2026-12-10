@@ -18,10 +18,11 @@
   /* Brand + accent */
   --color-brand-blue: #3141d0;
   --color-accent-red: #b30205;
-  --color-brand-orange: #e6714b;
+  --color-brand-orange: #e07757;
   --color-brand-navy-deep: #00033c;
   /* CTA principal (Figma "Button / Agenda tu Demo (Glow)") */
-  --color-cta-blue: #6bbfff;
+  --color-cta-red: var(--color-accent-red);
+  --color-cta-coral: var(--color-brand-orange);
   --color-cta-orange: #ff8f29;
 
   /* Text on dark */
@@ -48,6 +49,7 @@
   --container-site: 912px;
 
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-logo: var(--font-days-one), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-neue-haas), 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
 }
 
@@ -89,13 +91,8 @@ section[id] { scroll-margin-top: 6rem; }
 }
 
 .site-shell {
-  background:
-    radial-gradient(circle at 76% 58%, rgba(40, 48, 129, .18), transparent 28rem),
-    linear-gradient(180deg, var(--color-navy-alt) 0%, #061536 40%, var(--color-navy-mid) 70%, var(--color-navy-alt) 100%),
-    url("/images/fondo-degradado.svg");
-  background-repeat: no-repeat, no-repeat, no-repeat;
-  background-size: cover, cover, cover;
-  background-position: center, center, top center;
+  /* Fondo plano de la página: #000510 (navy-deepest). El hero tiene su propio fondo encima. */
+  background: var(--color-navy-deepest);
   overflow-x: hidden;
 }
 
@@ -151,28 +148,54 @@ section[id] { scroll-margin-top: 6rem; }
     0 10px 30px rgba(0, 0, 0, .18);
 }
 
-/* Logo de la navbar — cada letra sube y se enfoca en cascada al cargar */
+/* Logo de la navbar — 1) aparecen las dos barras "ll" juntas a la izquierda (crecen desde abajo),
+   2) todas las letras se deslizan hacia la derecha a su lugar y se forma la palabra completa.
+   --from-x lo calcula AnimatedLogo (distancia desde el borde izquierdo hasta su lugar). */
 .logo-letter {
-  transform-box: fill-box;
+  animation: logo-letter-in 1.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.logo-letter--bar {
+  position: relative;
+  z-index: 1;
   transform-origin: 50% 100%;
-  animation: logo-letter-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation:
+    logo-bar-grow 0.75s cubic-bezier(0.22, 1, 0.36, 1) both,
+    logo-bar-slide 1.35s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes logo-letter-in {
   from {
     opacity: 0;
-    transform: translateY(45%);
-    filter: blur(3px);
+    translate: var(--from-x, 0px) 0;
+    filter: blur(2px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    translate: 0 0;
     filter: none;
   }
 }
 
+@keyframes logo-bar-grow {
+  from {
+    opacity: 0;
+    scale: 1 0;
+  }
+  to {
+    opacity: 1;
+    scale: 1 1;
+  }
+}
+
+@keyframes logo-bar-slide {
+  from { translate: var(--from-x, 0px) 0; }
+  to { translate: 0 0; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .logo-letter {
+  .logo-letter,
+  .logo-letter--bar {
     animation: none;
   }
 }
@@ -338,7 +361,7 @@ section[id] { scroll-margin-top: 6rem; }
   max-width: 90vw;
   pointer-events: none;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(230, 113, 75, .85) 0%, rgba(230, 113, 75, .35) 45%, transparent 75%);
+  background: radial-gradient(circle, rgba(224, 119, 87, .85) 0%, rgba(224, 119, 87, .35) 45%, transparent 75%);
   filter: blur(90px);
   opacity: 0.35;
   animation: glow-drift 14s ease-in-out infinite;
@@ -363,6 +386,106 @@ section[id] { scroll-margin-top: 6rem; }
 }
 
 /* Orbit Glow Button — borde de luz que orbita (cola de cometa rojo → naranja) */
+/* Hero — fondo #000510 (navy-deepest); las líneas y halos están en HeroBackground.tsx.
+   Abajo se funde con el degradado de .site-shell */
+.hero-bg {
+  background: var(--color-navy-deepest); /* #000510, igual que el resto de la página */
+  mask-image: linear-gradient(180deg, #000 72%, transparent 100%);
+}
+
+/* Capa de líneas: empieza debajo del CTA (top lo fija HeroBackground) y se funde arriba,
+   así las líneas siempre quedan por debajo del botón */
+.hero-lines {
+  mask-image: linear-gradient(180deg, transparent 0, #000 70px);
+}
+
+/* Líneas del hero: aparecen y desaparecen muy lento; en un ciclo se ven más arriba y en el
+   siguiente más abajo, siempre debajo del CTA (el salto ocurre mientras son invisibles). Cada línea a su ritmo. */
+.hero-line {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+  animation: hero-line-cycle 30s ease-in-out infinite;
+}
+
+.hero-line--warm {
+  animation-duration: 36s;
+  animation-delay: -15s;
+}
+
+.hero-line__glow {
+  animation: hero-line-breathe 7s ease-in-out infinite alternate;
+}
+
+.hero-line--warm .hero-line__glow {
+  animation-duration: 9s;
+  animation-delay: -3s;
+}
+
+@keyframes hero-line-cycle {
+  0% { opacity: 0; transform: translate(0, -20px) rotate(0deg); }
+  18% { opacity: 1; }
+  32% { opacity: 1; }
+  48% { opacity: 0; transform: translate(-20px, -8px) rotate(-0.8deg); }
+  52% { opacity: 0; transform: translate(0, 45px) rotate(0deg); }
+  68% { opacity: 1; }
+  82% { opacity: 1; }
+  98% { opacity: 0; transform: translate(-20px, 60px) rotate(-0.8deg); }
+  100% { opacity: 0; transform: translate(0, -20px) rotate(0deg); }
+}
+
+@keyframes hero-line-breathe {
+  from { opacity: 0.35; }
+  to { opacity: 0.75; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-line,
+  .hero-line__glow { animation: none; }
+}
+
+/* Preloader — fondo azul oscuro plano, línea que avanza y vira de accent-red a brand-orange */
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: var(--color-navy-deepest); /* #000510 */
+  transition: transform 0.5s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.preloader--exit { transform: translateY(-100%); }
+
+.preloader__line {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  /* El gradiente ocupa todo el ancho; el clip revela solo lo recorrido, así la punta pasa de rojo a naranja */
+  background: linear-gradient(90deg, var(--color-accent-red), var(--color-brand-orange));
+  clip-path: inset(0 calc((1 - var(--progress, 0)) * 100%) 0 0);
+}
+
+.preloader__count {
+  position: absolute;
+  left: 1.25rem; /* = px-gutter */
+  bottom: 2rem;
+  margin: 0;
+  font-size: clamp(3rem, 8vw, 6rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.01em; /* = logo Days One (Figma) */
+  font-variant-numeric: tabular-nums;
+  color: var(--color-on-dark-primary);
+}
+
+/* Las animaciones de entrada esperan a que el preloader empiece a salir */
+body:has(.preloader:not(.preloader--exit)) :is(.logo-letter, .animate-fade-slide-up) {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preloader { transition: opacity 0.2s linear; }
+  .preloader--exit { transform: none; opacity: 0; }
+}
+
 @property --orbit-angle {
   syntax: '<angle>';
   inherits: true;
@@ -378,17 +501,18 @@ section[id] { scroll-margin-top: 6rem; }
   --orbit-gradient: conic-gradient(
     from var(--orbit-angle),
     transparent 0deg,
-    transparent 264deg,
-    var(--color-cta-blue) 312deg,
+    transparent 240deg,
+    var(--color-cta-red) 290deg,
+    var(--color-cta-coral) 330deg,
     var(--color-cta-orange) 360deg
   );
-  animation: orbit-spin 3.5s linear infinite;
+  animation: orbit-spin 9s linear infinite;
   transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-/* Borde base del CTA (Figma): azul → naranja, siempre visible bajo el cometa */
+/* Borde base del CTA: rojo → coral → naranja, siempre visible bajo el cometa */
 .orbit-glow__base {
-  background: linear-gradient(90deg, var(--color-cta-blue), var(--color-cta-orange));
+  background: linear-gradient(90deg, var(--color-cta-red), var(--color-cta-coral), var(--color-cta-orange));
   opacity: 0.55;
 }
 
@@ -408,20 +532,49 @@ section[id] { scroll-margin-top: 6rem; }
   background: var(--orbit-gradient);
 }
 
+/* Recorta una capa a un anillo de 1.5px (el centro queda libre para el vidrio) */
+.orbit-glow__ring {
+  padding: 1.5px;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+/* Resplandor: mismo glow de siempre (gradiente del tamaño del botón, desenfocado);
+   la máscara solo quita la parte que caería dentro del botón, detrás del vidrio */
+.orbit-glow__halo {
+  padding: 60px;
+  background-clip: content-box;
+  mask: linear-gradient(#000 0 0), linear-gradient(#000 0 0) content-box;
+  mask-composite: exclude;
+}
+
+/* Vidrio: navy translúcido con matiz azul arriba-izquierda y cálido abajo-derecha,
+   como la tarjeta "Ocupación mensual" de la referencia */
+.orbit-glow__glass {
+  background: linear-gradient(
+    135deg,
+    rgba(34, 48, 102, 0.5) 0%,
+    rgba(12, 16, 36, 0.5) 55%,
+    rgba(58, 26, 30, 0.45) 100%
+  );
+  backdrop-filter: blur(14px) saturate(160%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), inset 0 -1px 0 rgba(255, 255, 255, 0.03);
+}
+
 .orbit-glow__glow {
   filter:
-    blur(4px)
+    blur(7px)
     drop-shadow(0 0 16px color-mix(in srgb, var(--color-cta-orange) 50%, transparent))
-    drop-shadow(0 0 48px color-mix(in srgb, var(--color-cta-blue) 20%, transparent));
+    drop-shadow(0 0 48px color-mix(in srgb, var(--color-cta-red) 20%, transparent));
   transition: filter 0.4s ease;
 }
 
 .orbit-glow:hover .orbit-glow__glow,
 .orbit-glow:focus-visible .orbit-glow__glow {
   filter:
-    blur(4px)
+    blur(7px)
     drop-shadow(0 0 16px color-mix(in srgb, var(--color-cta-orange) 65%, transparent))
-    drop-shadow(0 0 48px color-mix(in srgb, var(--color-cta-blue) 35%, transparent));
+    drop-shadow(0 0 48px color-mix(in srgb, var(--color-cta-red) 35%, transparent));
 }
 
 @media (prefers-reduced-motion: reduce) {

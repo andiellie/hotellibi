@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import "@fontsource-variable/inter";
 import "./globals.css";
 import { LanguageProvider } from "@/lib/i18n/LanguageProvider";
+import Preloader from "@/components/ui/Preloader";
 
 const neueHaas = localFont({
   src: [
@@ -14,6 +15,15 @@ const neueHaas = localFont({
   display: "swap",
 });
 
+// Fuente del logotipo (Days One, licencia OFL)
+const daysOne = localFont({
+  src: "../public/fonts/DaysOne-Regular.ttf",
+  weight: "400",
+  style: "normal",
+  variable: "--font-days-one",
+  display: "block",
+});
+
 export const metadata: Metadata = {
   title: "HotelliBI | Control total de tu hotel",
   description: "Inteligencia comercial para tomar mejores decisiones hoteleras.",
@@ -23,9 +33,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="es"
-      className={`${neueHaas.variable} h-full antialiased`}
+      className={`${neueHaas.variable} ${daysOne.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        <noscript>
+          <style>{`.preloader{display:none}`}</style>
+        </noscript>
+        <Preloader />
         <LanguageProvider>{children}</LanguageProvider>
       </body>
     </html>

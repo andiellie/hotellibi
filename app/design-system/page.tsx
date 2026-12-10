@@ -7,7 +7,7 @@ import LinearButton from '@/components/ui/LinearButton'
 import OrbitGlowButton from '@/components/ui/OrbitGlowButton'
 
 const typography = [
-  { name: 'Hero H1', spec: 'Neue Haas Grotesk Text Pro 65 Medium · 72px / 80px · ls -3.6px', example: 'Control Total de tu Hotel.', className: 'font-display font-medium text-white', style: { fontSize: '72px', lineHeight: '80px', letterSpacing: '-3.6px' } },
+  { name: 'Hero H1', spec: 'Neue Haas Grotesk Text Pro 55 Roman (400) · 72px / 80px · ls -3.6px', example: 'Control Total de tu Hotel.', className: 'font-display font-normal text-white', style: { fontSize: '72px', lineHeight: '80px', letterSpacing: '-3.6px' } },
   { name: 'H2 Sección', spec: 'Neue Haas Grotesk Text Pro 55 Roman · 48px / 56px · ls -0.96px', example: 'Con HotelliBI tienes el control en tus manos.', className: 'font-display font-normal text-white', style: { fontSize: '48px', lineHeight: '56px', letterSpacing: '-0.96px' } },
   { name: 'H3 Card', spec: 'Neue Haas Grotesk Text Pro 55 Roman · 32px / 40px', example: 'Control Total', className: 'font-display font-normal text-white', style: { fontSize: '32px', lineHeight: '40px' } },
   { name: 'Métrica grande', spec: 'Neue Haas Grotesk Text Pro 65 Medium · 32px / 40px · ls -0.32px', example: '78.4%', className: 'font-display font-medium text-white', style: { fontSize: '32px', lineHeight: '40px', letterSpacing: '-0.32px' } },
@@ -15,7 +15,7 @@ const typography = [
   { name: 'Body (dashboard/cards)', spec: 'Inter Regular · 16px / 24px', example: 'Monitorea tu hotel de cerca', className: 'font-sans font-normal text-on-dark-secondary', style: { fontSize: '16px', lineHeight: '24px' } },
   { name: 'Subtítulo hero', spec: 'Inter Regular · 18px / 28px', example: 'HotelliBI unifica tus datos', className: 'font-sans font-normal text-on-dark-secondary', style: { fontSize: '18px', lineHeight: '28px' } },
   { name: 'Body / párrafo', spec: 'Inter Regular · 16px / 24px', example: 'Diseñado para ejecutivos que exigen precisión', className: 'font-sans font-normal text-on-dark-secondary', style: { fontSize: '16px', lineHeight: '24px' } },
-  { name: 'Botón / CTA', spec: 'Inter Semi Bold · 16px', example: 'Agenda tu Demo', className: 'font-sans font-semibold text-white', style: { fontSize: '16px' } },
+  { name: 'Botón / CTA', spec: 'Inter Regular · 14px', example: 'Agenda tu Demo', className: 'font-sans font-normal text-white', style: { fontSize: '14px' } },
   { name: 'Nav link', spec: 'Inter Semi Bold · 14px / 20px · ls 0.28px', example: 'Home', className: 'font-sans font-semibold text-white', style: { fontSize: '14px', lineHeight: '20px', letterSpacing: '0.28px' } },
   { name: 'Badge chico', spec: 'Inter Semi Bold · 14px / 20px', example: 'Acceso a clientes', className: 'font-sans font-semibold text-white', style: { fontSize: '14px', lineHeight: '20px' } },
   { name: 'Footer heading', spec: 'Inter Medium · 14px / 20px · ls 0.7px', example: 'CONTACTO Y REDES', className: 'font-sans font-medium text-on-dark-muted', style: { fontSize: '14px', lineHeight: '20px', letterSpacing: '0.7px' } },
@@ -30,7 +30,8 @@ const colors = [
   { name: 'bg-near-black', hex: '#0A0A0D' },
   { name: 'brand-blue', hex: '#3141D0' },
   { name: 'accent-red', hex: '#B30205' },
-  { name: 'brand-orange', hex: '#E6714B' },
+  { name: 'brand-orange', hex: '#E07757' },
+  { name: 'cta-orange', hex: '#FF8F29' },
   { name: 'brand-navy-deep', hex: '#00033C' },
   { name: 'text-on-dark-secondary', hex: '#C5C6CC' },
   { name: 'text-on-dark-muted', hex: '#8F9096' },
@@ -161,8 +162,8 @@ export default function DesignSystemPage() {
             <div className="flex flex-col items-center justify-center py-6">
               <OrbitGlowButton href="#" label="Agenda tu Demo" />
               <p className="mt-4 text-xs text-on-dark-secondary">
-                Orbit Glow Button — CTA principal actual (Hero). Cometa azul → naranja que orbita el borde en 3.5s,
-                borde base --color-cta-blue → --color-cta-orange, fondo near-black, glow sutil que se intensifica en
+                Orbit Glow Button — CTA principal actual (Hero). Cometa rojo → coral → naranja que orbita el borde en 9s,
+                borde base --color-cta-red → --color-cta-coral → --color-cta-orange, fondo near-black, glow sutil que se intensifica en
                 hover (scale 1.04 con rebote). Inter Semi Bold 16px · 201×51. Sin giro con prefers-reduced-motion.
               </p>
             </div>

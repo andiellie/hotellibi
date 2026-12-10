@@ -13,7 +13,7 @@ export default function ClientsSection() {
       <div className="mx-auto max-w-site px-gutter text-center">
         <h2
           ref={ref}
-          className={`font-display text-3xl font-medium tracking-tight text-on-dark-primary transition-all duration-700 ease-out sm:text-4xl ${
+          className={`font-display text-3xl font-normal tracking-tight text-on-dark-primary transition-all duration-700 ease-out sm:text-4xl ${
             visible ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'
           }`}
         >

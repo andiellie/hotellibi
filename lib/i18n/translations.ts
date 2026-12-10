@@ -17,6 +17,10 @@ export type Translations = {
     subheading: string
     items: { icon: string; title: string; description: string }[]
   }
+  dashboardTour: {
+    heading: string
+    body: string
+  }
   clients: {
     heading: string
   }
@@ -120,6 +124,10 @@ export const translations: Record<Language, Translations> = {
           description: 'Reportes de nivel ejecutivo generados al instante, con gráficos interactivos y envío semanal por correo.',
         },
       ],
+    },
+    dashboardTour: {
+      heading: 'Un recorrido por tu dashboard.',
+      body: 'Scrolleá. Cada tramo te lleva a una parte del dashboard real de HotelliBI.',
     },
     clients: {
       heading: 'Hoteles que ya trabajan con HotelliBI',
@@ -241,6 +249,10 @@ export const translations: Record<Language, Translations> = {
           description: 'Executive-level reports generated instantly, with interactive charts and a weekly email.',
         },
       ],
+    },
+    dashboardTour: {
+      heading: 'A tour of your dashboard.',
+      body: "Scroll. Each stretch takes you to a part of HotelliBI's real dashboard.",
     },
     clients: {
       heading: 'Hotels already running on HotelliBI',

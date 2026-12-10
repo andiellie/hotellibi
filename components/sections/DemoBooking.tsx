@@ -150,7 +150,7 @@ export default function DemoBooking() {
                   <path d="M4 12l6 6L20 6" />
                 </svg>
               </span>
-              <h3 className="mt-6 font-display text-2xl font-medium text-slate-900">
+              <h3 className="mt-6 font-display text-2xl font-normal text-slate-900">
                 {d.confirmedTitle}
               </h3>
               <p className="mt-3 max-w-sm font-sans leading-6 text-on-light-secondary">
@@ -274,7 +274,7 @@ export default function DemoBooking() {
             }`}
             onClick={(e) => e.stopPropagation()}
           >
-            <h3 id="waitlist-modal-title" className="font-display text-xl font-medium text-slate-900">
+            <h3 id="waitlist-modal-title" className="font-display text-xl font-normal text-slate-900">
               {d.waitlistNote}
             </h3>
             <button

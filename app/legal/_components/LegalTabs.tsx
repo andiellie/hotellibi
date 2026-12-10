@@ -35,7 +35,7 @@ export default function LegalTabs() {
         </button>
       </div>
 
-      <h1 className="mt-10 font-display text-4xl font-medium tracking-tight text-on-dark-primary sm:text-5xl">
+      <h1 className="mt-10 font-display text-4xl font-normal tracking-tight text-on-dark-primary sm:text-5xl">
         {title}
       </h1>
       <p className="mt-3 font-sans text-sm text-on-dark-muted">{updated}</p>

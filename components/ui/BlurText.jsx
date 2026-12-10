@@ -155,8 +155,8 @@ const buildRanks = (count, staggerFrom, seedText) => {
   return ranks;
 };
 
-const startPhase = trigger =>
-  trigger === 'load' ? 'in' : trigger === 'hover' || trigger === 'click' ? 'rest' : 'from';
+const startPhase = (trigger, paused) =>
+  trigger === 'load' ? (paused ? 'from' : 'in') : trigger === 'hover' || trigger === 'click' ? 'rest' : 'from';
 
 /**
  * @typedef {Object} BlurTextProps
@@ -183,6 +183,7 @@ const startPhase = trigger =>
  * @property {string} [color]
  * @property {string} [fromColor]
  * @property {boolean} [focusOnHover]
+ * @property {boolean} [paused] Holds a trigger="load" animation in its hidden state until it turns false.
  */
 
 /** @param {BlurTextProps} props */
@@ -209,10 +210,11 @@ const BlurText = ({
   loopDelay = 2,
   color,
   fromColor,
-  focusOnHover = false
+  focusOnHover = false,
+  paused = false
 }) => {
   const ref = useRef(null);
-  const [phase, setPhase] = useState(() => startPhase(trigger));
+  const [phase, setPhase] = useState(() => startPhase(trigger, paused));
   const firstPhase = useRef(phase).current;
   const [focusWord, setFocusWord] = useState(-1);
   const settledRef = useRef(phase === 'rest');
@@ -270,7 +272,7 @@ const BlurText = ({
   useEffect(() => {
     if (phase !== 'from') return undefined;
     if (trigger === 'load') {
-      setPhase('in');
+      if (!paused) setPhase('in');
       return undefined;
     }
     if (trigger === 'hover' || trigger === 'click') {
@@ -290,7 +292,7 @@ const BlurText = ({
     );
     observer.observe(element);
     return () => observer.disconnect();
-  }, [phase, trigger, threshold, rootMargin]);
+  }, [phase, trigger, threshold, rootMargin, paused]);
 
   useEffect(() => {
     let timer = 0;

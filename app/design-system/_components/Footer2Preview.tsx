@@ -62,7 +62,7 @@ export default function Footer2Preview() {
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'radial-gradient(60% 55% at 50% 100%, rgba(230,113,75,.14), transparent 70%), radial-gradient(50% 45% at 50% 100%, rgba(49,65,208,.16), transparent 70%)',
+            'radial-gradient(60% 55% at 50% 100%, rgba(224,119,87,.14), transparent 70%), radial-gradient(50% 45% at 50% 100%, rgba(49,65,208,.16), transparent 70%)',
         }}
       />
 
