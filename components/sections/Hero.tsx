@@ -10,9 +10,9 @@ export default function Hero() {
   const { t } = useLanguage()
   const preloaderDone = usePreloaderDone()
   return (
-    <section id="hero" className="relative isolate px-gutter pb-24 pt-36 text-center sm:pt-52">
+    <section id="hero" className="relative isolate flex min-h-svh flex-col justify-center px-gutter pb-12 pt-[96px] text-center">
       <HeroBackground />
-      <div className="mx-auto max-w-site">
+      <div className="mx-auto w-full max-w-site">
         <BlurText
           as="h1"
           paused={!preloaderDone}
@@ -25,7 +25,7 @@ export default function Hero() {
           stepDuration={0.6}
           blur={10}
           distance={50}
-          className="mx-auto max-w-[820px] justify-center font-display font-normal text-5xl tracking-tight text-on-dark-primary sm:text-7xl lg:text-[72px] lg:leading-[80px] lg:tracking-[-3.6px]"
+          className="mx-auto max-w-[820px] justify-center font-display font-normal text-[clamp(36px,6.4vh,48px)] leading-[1.1] tracking-tight text-on-dark-primary sm:text-[clamp(44px,7.5vh,72px)] lg:tracking-[-0.05em]"
         />
         <p
           className="animate-fade-slide-up mx-auto mt-8 max-w-2xl font-sans text-base leading-7 text-on-dark-secondary sm:text-lg lg:text-body lg:leading-6"
