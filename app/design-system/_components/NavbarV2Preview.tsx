@@ -66,7 +66,7 @@ export default function NavbarV2Preview() {
           </button>
 
           <Link
-            href="/login"
+            href="https://hotellibi.com/login"
             className="flex items-center gap-2 rounded-full bg-white/[0.06] px-4 py-2 text-sm text-white/70 transition-colors hover:text-white"
           >
             Log In Socios

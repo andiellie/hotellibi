@@ -47,7 +47,12 @@ export default function DemoBooking() {
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name, value } = e.target
-    setDemoData((prev) => ({ ...prev, [name]: value }))
+    setDemoData((prev) => ({
+      ...prev,
+      [name]: value,
+      // Drop the free-text PMS when the visitor switches away from "otro", so stale text is never submitted.
+      ...(name === 'pms' && value !== 'otro' ? { pmsOtherText: '' } : {}),
+    }))
     if (name === 'email') setEmailError(false)
     if (!hasStartedForm) {
       setHasStartedForm(true)
@@ -61,7 +66,6 @@ export default function DemoBooking() {
       setEmailError(true)
       return
     }
-    console.log('Demo booked:', demoData)
     setSubmitted(true)
     setEmailError(false)
     setDemoData({ name: '', email: '', pms: '', pmsOtherText: '' })

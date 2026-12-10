@@ -25,7 +25,6 @@ export default function Footer() {
             <h4 className="mb-4 text-xs font-bold tracking-widest text-on-dark-muted">{f.contact}</h4>
             <ul className="space-y-2 text-on-dark-secondary">
               <li><a href="mailto:contacto@hotellibi.com" className="transition hover:text-white">contacto@hotellibi.com</a></li>
-              <li><a href="tel:+84567823348" className="transition hover:text-white">+84 567823 34</a></li>
               <li><a href="#" className="transition hover:text-white">LinkedIn</a></li>
             </ul>
           </div>

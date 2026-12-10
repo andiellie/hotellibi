@@ -182,7 +182,7 @@ export const translations: Record<Language, Translations> = {
       relatedProducts: 'Productos relacionados',
       bens: 'BENS',
       partnerAccess: 'Hotellibi Acceso Socios',
-      rights: '© 2024 HotelliBI. Todos los derechos reservados.',
+      rights: '© 2026 HotelliBI. Todos los derechos reservados.',
     },
     legalPage: {
       privacyTab: 'Política de Privacidad',
@@ -303,7 +303,7 @@ export const translations: Record<Language, Translations> = {
       relatedProducts: 'Related Products',
       bens: 'BENS',
       partnerAccess: 'Hotellibi Partner Access',
-      rights: '© 2024 HotelliBI. All rights reserved.',
+      rights: '© 2026 HotelliBI. All rights reserved.',
     },
     legalPage: {
       privacyTab: 'Privacy Policy',

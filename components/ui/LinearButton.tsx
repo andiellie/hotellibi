@@ -43,8 +43,13 @@ export default function LinearButton({
   ...props
 }: LinkProps | ButtonProps) {
   if (href) {
+    const anchorProps = props as React.AnchorHTMLAttributes<HTMLAnchorElement>
+    // New-tab links must not give the opened page access to window.opener (reverse tabnabbing).
+    const rel = anchorProps.target === '_blank'
+      ? [anchorProps.rel, 'noopener', 'noreferrer'].filter(Boolean).join(' ')
+      : anchorProps.rel
     return (
-      <a href={href} className={cn(baseClasses, className)} {...(props as React.AnchorHTMLAttributes<HTMLAnchorElement>)}>
+      <a href={href} className={cn(baseClasses, className)} {...anchorProps} rel={rel}>
         <GlowLayers accentColor={accentColor} secondaryColor={secondaryColor} />
         <span className="relative z-10">{children}</span>
       </a>
