@@ -69,6 +69,11 @@ export type Translations = {
     label: string
     message: string
   }
+  notFound: {
+    title: string
+    body: string
+    back: string
+  }
   footer: {
     tagline: string
     menu: string
@@ -189,6 +194,11 @@ export const translations: Record<Language, Translations> = {
     whatsapp: {
       label: 'Escribinos por WhatsApp',
       message: 'Hola, me interesa HotelliBI y quiero agendar una demo.',
+    },
+    notFound: {
+      title: 'Esta página no existe.',
+      body: 'Puede que el link esté mal escrito o que la página se haya movido.',
+      back: 'Volver al inicio',
     },
     footer: {
       tagline: 'Inteligencia de negocios visual para hoteles.',
@@ -319,6 +329,11 @@ export const translations: Record<Language, Translations> = {
     whatsapp: {
       label: 'Message us on WhatsApp',
       message: "Hi, I'm interested in HotelliBI and would like to book a demo.",
+    },
+    notFound: {
+      title: "This page doesn't exist.",
+      body: 'The link may be mistyped, or the page may have moved.',
+      back: 'Back to home',
     },
     footer: {
       tagline: 'Visual business intelligence for hotels.',

@@ -25,7 +25,7 @@ export default function Hero() {
           stepDuration={0.6}
           blur={10}
           distance={50}
-          className="mx-auto max-w-[820px] justify-center font-display font-normal text-[clamp(36px,6.4vh,48px)] leading-[1.1] tracking-tight text-on-dark-primary sm:text-[clamp(44px,7.5vh,72px)] lg:tracking-[-0.05em]"
+          className="mx-auto max-w-[10.8em] justify-center font-display font-normal text-[clamp(36px,6.4vh,48px)] leading-[1.1] tracking-tight text-on-dark-primary sm:text-[clamp(44px,7.5vh,72px)] lg:tracking-[-0.05em]"
         />
         <p
           className="animate-fade-slide-up mx-auto mt-8 max-w-2xl font-sans text-base leading-7 text-on-dark-secondary sm:text-lg lg:text-body lg:leading-6"

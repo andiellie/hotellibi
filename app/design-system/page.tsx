@@ -1,7 +1,6 @@
 'use client'
 
 import Image from 'next/image'
-import Footer2Preview from './_components/Footer2Preview'
 import NavbarV2Preview from './_components/NavbarV2Preview'
 import LinearButton from '@/components/ui/LinearButton'
 import OrbitGlowButton from '@/components/ui/OrbitGlowButton'
@@ -199,17 +198,6 @@ export default function DesignSystemPage() {
           <NavbarV2Preview />
         </section>
 
-        {/* Footer 2 — concepto, solo preview */}
-        <section className="mt-16">
-          <h2 className="mb-2 font-display text-xl font-medium">Footer 2 (concepto — solo preview)</h2>
-          <p className="mb-6 max-w-2xl text-sm text-on-dark-secondary">
-            Inspirado en screen.movie: wordmark &quot;hotelliBI&quot; gigante como watermark de fondo (opacidad ~6%),
-            gráfico de barras estilizado con contornos neón (gradiente brand-blue → naranja, mismos colores
-            que la CTA &quot;Agenda tu Demo&quot;) que crece al entrar en viewport, y 2–3 links discretos arriba a la
-            derecha. Sin columnas tradicionales. No implementado en el sitio real — solo este preview.
-          </p>
-          <Footer2Preview />
-        </section>
       </div>
     </div>
   )
