@@ -7,6 +7,7 @@ import ClientsSection from '@/components/sections/clients/ClientsSection'
 import Testimonial from '@/components/sections/Testimonial'
 import BigStatement from '@/components/sections/BigStatement'
 import DemoBooking from '@/components/sections/DemoBooking'
+import WhatsAppButton from '@/components/ui/WhatsAppButton'
 
 export default function Home() {
   return (
@@ -23,6 +24,7 @@ export default function Home() {
         <DemoBooking />
       </div>
       <Footer />
+      <WhatsAppButton />
     </>
   )
 }

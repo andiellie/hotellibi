@@ -66,7 +66,7 @@ export default function Testimonial({ which = 'testimonial', id = 'testimonios' 
           ))}
         </div>
 
-        <p className="mt-5 font-sans leading-7 text-on-dark-secondary">
+        <p className="mt-5 font-sans leading-7 text-on-dark-secondary lg:text-body lg:leading-6">
           {testimonial.quote}
         </p>
 
@@ -82,7 +82,7 @@ export default function Testimonial({ which = 'testimonial', id = 'testimonios' 
           </span>
           <div>
             <p className="font-sans font-bold text-on-dark-primary">{testimonial.name}</p>
-            <p className="font-sans text-sm text-on-dark-secondary">{testimonial.role}</p>
+            <p className="font-sans text-caption font-medium text-on-dark-secondary">{testimonial.role}</p>
           </div>
         </div>
       </div>

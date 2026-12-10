@@ -114,7 +114,7 @@ export default function Features() {
       <div className="mx-auto max-w-site">
         <div className="mb-16 text-center">
           <h2 className="font-display text-4xl font-normal tracking-tight text-on-dark-primary sm:text-5xl lg:text-[48px] lg:leading-[56px] lg:tracking-[-0.96px]">{t.features.heading}</h2>
-          <p className="mt-5 font-sans text-lg text-on-dark-secondary">
+          <p className="mt-5 font-sans text-lg text-on-dark-secondary lg:text-body">
             {t.features.subheading}
           </p>
         </div>
@@ -142,10 +142,10 @@ export default function Features() {
                   <CrossIcon icon={feature.icon} playKey={playKeys[2]} startDelay={startDelayFor(2)} />
                 )}
               </div>
-              <h3 className="mb-4 font-display text-3xl font-normal leading-tight text-on-dark-primary">
+              <h3 className="mb-4 font-sans text-h3 font-medium text-on-dark-primary">
                 {feature.title}
               </h3>
-              <p className="font-sans leading-6 text-on-dark-secondary">
+              <p className="font-sans leading-6 text-on-dark-secondary lg:text-body">
                 {feature.description}
               </p>
             </div>

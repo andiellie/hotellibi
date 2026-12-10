@@ -25,10 +25,10 @@ export default function Hero() {
           stepDuration={0.6}
           blur={10}
           distance={50}
-          className="justify-center font-display font-normal text-5xl tracking-tight text-on-dark-primary sm:text-7xl lg:text-[72px] lg:leading-[80px] lg:tracking-[-3.6px]"
+          className="mx-auto max-w-[820px] justify-center font-display font-normal text-5xl tracking-tight text-on-dark-primary sm:text-7xl lg:text-[72px] lg:leading-[80px] lg:tracking-[-3.6px]"
         />
         <p
-          className="animate-fade-slide-up mx-auto mt-8 max-w-2xl font-sans text-base leading-7 text-on-dark-secondary sm:text-lg"
+          className="animate-fade-slide-up mx-auto mt-8 max-w-2xl font-sans text-base leading-7 text-on-dark-secondary sm:text-lg lg:text-body lg:leading-6"
           style={{ animationDelay: '0.2s' }}
         >
           {t.hero.subtitle}

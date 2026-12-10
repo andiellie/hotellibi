@@ -12,7 +12,7 @@ export default function DashboardTour() {
         <h2 className="font-display text-4xl font-normal tracking-tight text-on-dark-primary sm:text-5xl lg:text-[48px] lg:leading-[56px] lg:tracking-[-0.96px]">
           {t.dashboardTour.heading}
         </h2>
-        <p className="mt-5 max-w-2xl font-sans text-lg text-on-dark-secondary">{t.dashboardTour.body}</p>
+        <p className="mt-5 max-w-2xl font-sans text-lg text-on-dark-secondary lg:text-body">{t.dashboardTour.body}</p>
       </div>
     </section>
   )

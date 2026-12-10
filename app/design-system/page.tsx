@@ -9,18 +9,19 @@ import OrbitGlowButton from '@/components/ui/OrbitGlowButton'
 const typography = [
   { name: 'Hero H1', spec: 'Neue Haas Grotesk Text Pro 55 Roman (400) · 72px / 80px · ls -3.6px', example: 'Control Total de tu Hotel.', className: 'font-display font-normal text-white', style: { fontSize: '72px', lineHeight: '80px', letterSpacing: '-3.6px' } },
   { name: 'H2 Sección', spec: 'Neue Haas Grotesk Text Pro 55 Roman · 48px / 56px · ls -0.96px', example: 'Con HotelliBI tienes el control en tus manos.', className: 'font-display font-normal text-white', style: { fontSize: '48px', lineHeight: '56px', letterSpacing: '-0.96px' } },
-  { name: 'H3 Card', spec: 'Neue Haas Grotesk Text Pro 55 Roman · 32px / 40px', example: 'Control Total', className: 'font-display font-normal text-white', style: { fontSize: '32px', lineHeight: '40px' } },
+  { name: 'H3', spec: 'Geist Medium · 22px / 28px (text-h3)', example: 'Control Total', className: 'font-sans font-medium text-white', style: { fontSize: '22px', lineHeight: '28px' } },
   { name: 'Métrica grande', spec: 'Neue Haas Grotesk Text Pro 65 Medium · 32px / 40px · ls -0.32px', example: '78.4%', className: 'font-display font-medium text-white', style: { fontSize: '32px', lineHeight: '40px', letterSpacing: '-0.32px' } },
   { name: 'Card título (dashboard)', spec: 'Neue Haas Grotesk Text Pro 55 Roman · 24px / 32px', example: 'Rendimiento Global', className: 'font-display font-normal text-white', style: { fontSize: '24px', lineHeight: '32px' } },
-  { name: 'Body (dashboard/cards)', spec: 'Inter Regular · 16px / 24px', example: 'Monitorea tu hotel de cerca', className: 'font-sans font-normal text-on-dark-secondary', style: { fontSize: '16px', lineHeight: '24px' } },
-  { name: 'Subtítulo hero', spec: 'Inter Regular · 18px / 28px', example: 'HotelliBI unifica tus datos', className: 'font-sans font-normal text-on-dark-secondary', style: { fontSize: '18px', lineHeight: '28px' } },
-  { name: 'Body / párrafo', spec: 'Inter Regular · 16px / 24px', example: 'Diseñado para ejecutivos que exigen precisión', className: 'font-sans font-normal text-on-dark-secondary', style: { fontSize: '16px', lineHeight: '24px' } },
-  { name: 'Botón / CTA', spec: 'Inter Regular · 14px', example: 'Agenda tu Demo', className: 'font-sans font-normal text-white', style: { fontSize: '14px' } },
-  { name: 'Nav link', spec: 'Inter Semi Bold · 14px / 20px · ls 0.28px', example: 'Home', className: 'font-sans font-semibold text-white', style: { fontSize: '14px', lineHeight: '20px', letterSpacing: '0.28px' } },
-  { name: 'Badge chico', spec: 'Inter Semi Bold · 14px / 20px', example: 'Acceso a clientes', className: 'font-sans font-semibold text-white', style: { fontSize: '14px', lineHeight: '20px' } },
-  { name: 'Footer heading', spec: 'Inter Medium · 14px / 20px · ls 0.7px', example: 'CONTACTO Y REDES', className: 'font-sans font-medium text-on-dark-muted', style: { fontSize: '14px', lineHeight: '20px', letterSpacing: '0.7px' } },
-  { name: 'Eyebrow / label dashboard', spec: 'Inter Medium · 12px / 16px · ls 0.48px', example: 'YTD 2024', className: 'font-sans font-medium text-accent-red', style: { fontSize: '12px', lineHeight: '16px', letterSpacing: '0.48px' } },
-  { name: 'Footer link', spec: 'Inter Medium · 11px / 16px · ls 0.88px', example: 'Integraciones', className: 'font-sans font-medium text-on-dark-secondary', style: { fontSize: '11px', lineHeight: '16px', letterSpacing: '0.88px' } },
+  { name: 'Body (dashboard/cards)', spec: 'Geist Regular · 15px / 24px (desktop)', example: 'Monitorea tu hotel de cerca', className: 'font-sans font-normal text-on-dark-secondary', style: { fontSize: '15px', lineHeight: '24px' } },
+  { name: 'Subtítulo hero', spec: 'Geist Regular · 15px / 24px desktop · 18px tablet · 16px mobile', example: 'HotelliBI unifica tus datos', className: 'font-sans font-normal text-on-dark-secondary', style: { fontSize: '15px', lineHeight: '24px' } },
+  { name: 'Body / párrafo', spec: 'Geist Regular · 15px / 24px (desktop)', example: 'Diseñado para ejecutivos que exigen precisión', className: 'font-sans font-normal text-on-dark-secondary', style: { fontSize: '15px', lineHeight: '24px' } },
+  { name: 'Texto descriptivo chico', spec: 'Geist Medium · 13px / 18px (text-caption)', example: 'Directora Comercial, Hotel Fierro', className: 'font-sans font-medium text-on-dark-secondary', style: { fontSize: '13px', lineHeight: '18px' } },
+  { name: 'Botón / CTA', spec: 'Geist Regular · 14px', example: 'Agenda tu Demo', className: 'font-sans font-normal text-white', style: { fontSize: '14px' } },
+  { name: 'Nav link', spec: 'Geist Semi Bold · 14px / 20px · ls 0.28px', example: 'Home', className: 'font-sans font-semibold text-white', style: { fontSize: '14px', lineHeight: '20px', letterSpacing: '0.28px' } },
+  { name: 'Badge chico', spec: 'Geist Semi Bold · 14px / 20px', example: 'Acceso a clientes', className: 'font-sans font-semibold text-white', style: { fontSize: '14px', lineHeight: '20px' } },
+  { name: 'Footer heading', spec: 'Geist Medium · 14px / 20px · ls 0.7px', example: 'CONTACTO Y REDES', className: 'font-sans font-medium text-on-dark-muted', style: { fontSize: '14px', lineHeight: '20px', letterSpacing: '0.7px' } },
+  { name: 'Eyebrow / label dashboard', spec: 'Geist Medium · 12px / 16px · ls 0.48px', example: 'YTD 2024', className: 'font-sans font-medium text-accent-red', style: { fontSize: '12px', lineHeight: '16px', letterSpacing: '0.48px' } },
+  { name: 'Footer link', spec: 'Geist Medium · 13px / 18px · #A7A9B0 → blanco en hover', example: 'Política de privacidad', className: 'font-sans font-medium text-footer-link transition-colors hover:text-white', style: { fontSize: '13px', lineHeight: '18px' } },
 ]
 
 const colors = [
@@ -35,6 +36,7 @@ const colors = [
   { name: 'brand-navy-deep', hex: '#00033C' },
   { name: 'text-on-dark-secondary', hex: '#C5C6CC' },
   { name: 'text-on-dark-muted', hex: '#8F9096' },
+  { name: 'footer-link', hex: '#A7A9B0' },
   { name: 'text-on-light-secondary', hex: '#757575' },
   { name: 'surface-offwhite', hex: '#F8F5F5' },
   { name: 'border-on-dark', hex: '#AFAFAF' },
@@ -55,7 +57,7 @@ export default function DesignSystemPage() {
       <div className="mx-auto max-w-6xl">
         <h1 className="mb-2 font-display text-3xl font-bold">Design System — HotelliBI Website</h1>
         <p className="mb-12 max-w-2xl text-sm text-on-dark-secondary">
-          Tokens en producción. Tipografías reales: Neue Haas Grotesk Text Pro (display), Inter Variable (UI).
+          Tokens en producción. Tipografías reales: Neue Haas Grotesk Text Pro (display), Geist (UI y body; Inter queda de respaldo), Days One (logo).
           Fuente de verdad: <code className="text-icon-blue-gray">app/globals.css</code>.
         </p>
 
@@ -162,9 +164,9 @@ export default function DesignSystemPage() {
             <div className="flex flex-col items-center justify-center py-6">
               <OrbitGlowButton href="#" label="Agenda tu Demo" />
               <p className="mt-4 text-xs text-on-dark-secondary">
-                Orbit Glow Button — CTA principal actual (Hero). Cometa rojo → coral → naranja que orbita el borde en 9s,
-                borde base --color-cta-red → --color-cta-coral → --color-cta-orange, fondo near-black, glow sutil que se intensifica en
-                hover (scale 1.04 con rebote). Inter Semi Bold 16px · 201×51. Sin giro con prefers-reduced-motion.
+                Orbit Glow Button — CTA principal actual (Hero). Cometa rojo → naranja que orbita el borde en 3.5s,
+                borde base --color-cta-red → --color-cta-orange, fondo near-black, glow sutil que se intensifica en
+                hover (scale 1.04 con rebote). Geist Regular 14px · relleno de vidrio · giro 3.5s. Sin giro con prefers-reduced-motion.
               </p>
             </div>
             <div>

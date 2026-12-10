@@ -61,8 +61,13 @@ export type Translations = {
     emailInvalid: string
     waitlistAccept: string
     submit: string
+    formNote: string
     confirmedTitle: string
     confirmedMessage: string
+  }
+  whatsapp: {
+    label: string
+    message: string
   }
   footer: {
     tagline: string
@@ -92,36 +97,36 @@ export const translations: Record<Language, Translations> = {
   es: {
     nav: {
       features: 'Features',
-      demo: 'Agenda una DEMO',
+      demo: 'Agendá una demo',
       login: 'Login',
       requestAccess: 'Solicitar acceso',
     },
     hero: {
-      title: 'Control total de tu hotel.',
+      title: 'Los números de tu hotel, en un solo lugar.',
       subtitle:
-        'HotelliBI junta tus datos operativos, financieros y comerciales en un solo dashboard. Sin planillas de por medio.',
-      cta: 'Agenda tu Demo',
+        'HotelliBI se conecta a tu PMS y te muestra ocupación, ADR y RevPAR en una sola pantalla. Cada semana, el reporte llega solo a tu correo.',
+      cta: 'Agendá tu demo',
     },
     features: {
-      heading: 'Datos que se convierten en decisiones.',
-      subheading: 'Pensado para equipos que necesitan precisión y velocidad para decidir.',
+      heading: 'Menos tiempo armando reportes. Más tiempo para decidir.',
+      subheading: 'Para gerentes y equipos comerciales que revisan la tarifa todas las semanas.',
       items: [
         {
           icon: '▦',
-          title: 'Control Total',
+          title: 'Todo en un panel',
           description:
-            'Monitorea cada métrica vital desde un solo panel, conectado directo a tu PMS y sistemas de gestión.',
+            'Ocupación, tarifas y métricas de tu PMS en un mismo lugar, actualizadas sin exportar nada.',
         },
         {
           icon: '◷',
-          title: 'Tiempo Recuperado',
+          title: 'Reportes que se arman solos',
           description:
-            'Automatiza la recolección y limpieza de datos. Dejá las planillas manuales y enfocate en la estrategia.',
+            'HotelliBI junta y ordena los datos por vos. Las horas que hoy pasás armando planillas vuelven a tu agenda.',
         },
         {
           icon: '✣',
-          title: 'Visuales Listos',
-          description: 'Reportes de nivel ejecutivo generados al instante, con gráficos interactivos y envío semanal por correo.',
+          title: 'Listos para compartir',
+          description: 'Gráficos claros para la reunión del lunes y un reporte semanal que llega a tu correo sin que lo pidas.',
         },
       ],
     },
@@ -130,7 +135,7 @@ export const translations: Record<Language, Translations> = {
       body: 'Scrolleá. Cada tramo te lleva a una parte del dashboard real de HotelliBI.',
     },
     clients: {
-      heading: 'Hoteles que ya trabajan con HotelliBI',
+      heading: 'Hoteles que ya deciden con HotelliBI',
     },
     testimonial: {
       quote:
@@ -148,22 +153,22 @@ export const translations: Record<Language, Translations> = {
     },
     bigStatement: {
       line1: 'Dejá de adivinar.',
-      line2: 'Empezá a decidir con datos.',
+      line2: 'Decidí con los números a la vista.',
     },
     finalCta: {
-      title: 'Dejá de adivinar. Empezá a decidir con datos.',
-      subtitle: 'Una plataforma visual para tomar decisiones más rápidas y rentables.',
-      cta: 'Agenda tu Demo',
+      title: 'Dejá de adivinar. Decidí con los números a la vista.',
+      subtitle: 'Ocupación, ADR y RevPAR de tu hotel, claros en una sola pantalla.',
+      cta: 'Agendá tu demo',
     },
     demoBooking: {
       titleBold: 'Dejá de perder tiempo',
       titleNormal: 'armando reportes a mano',
       description:
-        'Agendá una demo y mirá cómo hotelliBI se conecta a tu PMS y te manda reportes semanales directo al correo, sin planillas de por medio.',
+        'En la demo te mostramos cómo HotelliBI se conecta a tu PMS y qué reporte te va a llegar cada semana.',
       checklist: [
-        'Integración nativa con los principales PMS del mercado.',
-        'Implementación rápida sin interrupción de operaciones.',
-        'Reportes semanales directo en tu correo, listos para comparar.',
+        'Se conecta con los principales PMS del mercado.',
+        'La implementación no frena la operación del hotel.',
+        'Un reporte semanal en tu correo, listo para comparar contra el año anterior.',
       ],
       waitlistNote:
         'HotelliBI se lanza mercado por mercado. Sumá tu hotel a la lista de espera y te avisamos apenas esté disponible en el tuyo.',
@@ -171,25 +176,30 @@ export const translations: Record<Language, Translations> = {
       namePlaceholder: 'Ej. Carlos Mendoza',
       emailLabel: 'Correo electrónico corporativo',
       pmsLabel: '¿Cuál es tu PMS?',
-      pmsPlaceholder: 'Selecciona una opción',
+      pmsPlaceholder: 'Elegí una opción',
       pmsOther: 'Otro',
-      pmsOtherPlaceholder: '(especifica)',
+      pmsOtherPlaceholder: '(especificá)',
       emailInvalid: 'Ingresá un correo válido (ej: nombre@hotel.com).',
       waitlistAccept: 'Aceptar',
-      submit: 'Agendar Demo',
+      submit: 'Agendar mi demo',
+      formNote: 'Usamos tus datos solo para coordinar la demo.',
       confirmedTitle: 'Ya estás en la lista.',
       confirmedMessage: 'Recibimos tus datos. Te escribimos pronto para coordinar tu demo.',
     },
+    whatsapp: {
+      label: 'Escribinos por WhatsApp',
+      message: 'Hola, me interesa HotelliBI y quiero agendar una demo.',
+    },
     footer: {
-      tagline: 'Herramienta visual de inteligencia de negocios para hoteles.',
+      tagline: 'Inteligencia de negocios visual para hoteles.',
       menu: 'Menú',
-      bookDemo: 'Agendar Demo',
-      privacy: 'Política de Privacidad',
-      terms: 'Términos de Servicio',
+      bookDemo: 'Agendar demo',
+      privacy: 'Política de privacidad',
+      terms: 'Términos de servicio',
       contact: 'Contacto',
       relatedProducts: 'Productos relacionados',
       bens: 'BENS',
-      partnerAccess: 'Hotellibi Acceso Socios',
+      partnerAccess: 'Acceso para socios',
       rights: '© 2026 HotelliBI. Todos los derechos reservados.',
     },
     legalPage: {
@@ -218,35 +228,35 @@ export const translations: Record<Language, Translations> = {
   en: {
     nav: {
       features: 'Features',
-      demo: 'Book a DEMO',
+      demo: 'Book a demo',
       login: 'Login',
       requestAccess: 'Request access',
     },
     hero: {
-      title: 'Total control of your hotel.',
+      title: "Your hotel's numbers, all in one place.",
       subtitle:
-        'HotelliBI pulls your operational, financial, and commercial data into one dashboard. No spreadsheets required.',
-      cta: 'Book your Demo',
+        'HotelliBI connects to your PMS and shows occupancy, ADR and RevPAR on one screen. Every week, the report lands in your inbox.',
+      cta: 'Book your demo',
     },
     features: {
-      heading: 'Data that turns into decisions.',
-      subheading: 'Built for teams that need precision and speed to decide.',
+      heading: 'Less time building reports. More time to decide.',
+      subheading: 'For managers and revenue teams who review rates every week.',
       items: [
         {
           icon: '▦',
-          title: 'Total Control',
+          title: 'Everything in one view',
           description:
-            'Monitor every vital metric from a single dashboard, connected directly to your PMS and management systems.',
+            'Occupancy, rates and your PMS metrics in one place, kept up to date without exporting anything.',
         },
         {
           icon: '◷',
-          title: 'Time Reclaimed',
-          description: 'Automate data collection and cleanup. Ditch the manual spreadsheets and focus on strategy.',
+          title: 'Reports that build themselves',
+          description: 'HotelliBI gathers and cleans the data for you. The hours you spend on spreadsheets go back on your calendar.',
         },
         {
           icon: '✣',
-          title: 'Ready-Made Visuals',
-          description: 'Executive-level reports generated instantly, with interactive charts and a weekly email.',
+          title: 'Ready to share',
+          description: 'Clear charts for the Monday meeting and a weekly report that reaches your inbox on its own.',
         },
       ],
     },
@@ -255,7 +265,7 @@ export const translations: Record<Language, Translations> = {
       body: "Scroll. Each stretch takes you to a part of HotelliBI's real dashboard.",
     },
     clients: {
-      heading: 'Hotels already running on HotelliBI',
+      heading: 'Hotels already deciding with HotelliBI',
     },
     testimonial: {
       quote:
@@ -273,22 +283,22 @@ export const translations: Record<Language, Translations> = {
     },
     bigStatement: {
       line1: 'Stop guessing.',
-      line2: 'Start deciding with data.',
+      line2: 'Decide with the numbers in front of you.',
     },
     finalCta: {
-      title: 'Stop guessing. Start deciding with data.',
-      subtitle: 'A visual platform for faster, more profitable decisions.',
-      cta: 'Book your Demo',
+      title: 'Stop guessing. Decide with the numbers in front of you.',
+      subtitle: "Your hotel's occupancy, ADR and RevPAR, clear on one screen.",
+      cta: 'Book your demo',
     },
     demoBooking: {
       titleBold: 'Stop losing hours',
       titleNormal: 'building reports by hand',
       description:
-        'Book a demo and see how hotelliBI connects to your PMS and sends weekly reports straight to your inbox, no spreadsheets involved.',
+        'In the demo we show you how HotelliBI connects to your PMS and what report you will get every week.',
       checklist: [
-        'Native integration with the leading PMS platforms on the market.',
-        'Fast implementation with no disruption to operations.',
-        'Weekly reports straight to your inbox, ready to compare.',
+        'Connects with the leading PMS platforms on the market.',
+        'Setup runs without pausing hotel operations.',
+        'A weekly report in your inbox, ready to compare against last year.',
       ],
       waitlistNote:
         "HotelliBI is rolling out market by market. Add your hotel to the waitlist and we'll let you know as soon as it's live in yours.",
@@ -301,20 +311,25 @@ export const translations: Record<Language, Translations> = {
       pmsOtherPlaceholder: '(please specify)',
       emailInvalid: 'Enter a valid email (e.g. name@hotel.com).',
       waitlistAccept: 'Accept',
-      submit: 'Book Demo',
+      submit: 'Book my demo',
+      formNote: 'We only use your details to schedule the demo.',
       confirmedTitle: "You're on the list.",
       confirmedMessage: "We've got your info. We'll reach out soon to schedule your demo.",
     },
+    whatsapp: {
+      label: 'Message us on WhatsApp',
+      message: "Hi, I'm interested in HotelliBI and would like to book a demo.",
+    },
     footer: {
-      tagline: 'Visual business intelligence tool for hotels.',
+      tagline: 'Visual business intelligence for hotels.',
       menu: 'Menu',
-      bookDemo: 'Book Demo',
+      bookDemo: 'Book a demo',
       privacy: 'Privacy Policy',
       terms: 'Terms of Service',
       contact: 'Contact',
-      relatedProducts: 'Related Products',
+      relatedProducts: 'Related products',
       bens: 'BENS',
-      partnerAccess: 'Hotellibi Partner Access',
+      partnerAccess: 'Partner access',
       rights: '© 2026 HotelliBI. All rights reserved.',
     },
     legalPage: {

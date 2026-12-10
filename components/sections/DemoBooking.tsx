@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { useLanguage } from '@/lib/i18n/LanguageProvider'
 import { useScrollReveal } from '@/hooks/useScrollReveal'
+import GlassSelect from '@/components/ui/GlassSelect'
 
 const NAME_MAX = 80
 const EMAIL_MAX = 100
@@ -60,6 +61,9 @@ export default function DemoBooking() {
     }
   }
 
+  const handlePmsChange = (value: string) =>
+    handleChange({ target: { name: 'pms', value } } as React.ChangeEvent<HTMLSelectElement>)
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
     if (!EMAIL_PATTERN.test(demoData.email.trim())) {
@@ -83,7 +87,7 @@ export default function DemoBooking() {
             <span className="font-medium">{d.titleBold}</span>{' '}
             <span className="font-normal">{d.titleNormal}</span>
           </h2>
-          <p className="mt-6 max-w-md font-sans leading-7 text-on-dark-secondary">
+          <p className="mt-6 max-w-md font-sans leading-7 text-on-dark-secondary lg:text-body lg:leading-6">
             {d.description}
           </p>
 
@@ -129,38 +133,29 @@ export default function DemoBooking() {
         </div>
 
         <div
-          className={`relative flex flex-col overflow-hidden rounded-pillar-card p-[2px] transition-all duration-700 ease-out ${
+          className={`glass-panel relative flex flex-col transition-all duration-700 ease-out ${
             visible ? 'translate-x-0 opacity-100' : 'translate-x-8 opacity-0'
           }`}
           style={{ transitionDelay: '150ms' }}
         >
-          <span className="absolute inset-0 overflow-hidden rounded-pillar-card">
-            <span
-              className="absolute inset-[-150%] animate-[spin_4s_linear_infinite] motion-reduce:animate-none"
-              style={{
-                background:
-                  'conic-gradient(from 0deg, transparent 0deg, var(--color-brand-blue) 55deg, #ffffff 90deg, var(--color-brand-blue) 125deg, transparent 190deg, #ff7e15 300deg, transparent 345deg)',
-              }}
-            />
-          </span>
           {submitted ? (
-            <div className="dashboard-frame relative flex min-h-[420px] flex-1 flex-col items-center justify-center rounded-pillar-card !border-0 p-8 text-center text-slate-950 sm:p-10">
-              <span className="flex h-14 w-14 items-center justify-center rounded-full border-2 border-[#B30205] text-[#B30205]">
+            <div className="relative flex min-h-[420px] flex-1 flex-col items-center justify-center p-8 text-center sm:p-10">
+              <span className="flex h-14 w-14 items-center justify-center rounded-full border-2 border-brand-orange text-brand-orange">
                 <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d="M4 12l6 6L20 6" />
                 </svg>
               </span>
-              <h3 className="mt-6 font-display text-2xl font-normal text-slate-900">
+              <h3 className="mt-6 font-sans text-h3 font-medium text-on-dark-primary">
                 {d.confirmedTitle}
               </h3>
-              <p className="mt-3 max-w-sm font-sans leading-6 text-on-light-secondary">
+              <p className="mt-3 max-w-sm font-sans leading-6 text-on-dark-secondary lg:text-body lg:leading-6">
                 {d.confirmedMessage}
               </p>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="dashboard-frame relative flex flex-1 flex-col justify-center rounded-pillar-card !border-0 p-8 text-slate-950 sm:p-10">
+            <form onSubmit={handleSubmit} className="relative flex flex-1 flex-col justify-center p-8 sm:p-10">
               <div>
-                <label htmlFor="name" className="mb-2 block font-sans text-sm font-medium text-slate-900">
+                <label htmlFor="name" className="glass-label">
                   {d.nameLabel}
                 </label>
                 <input
@@ -172,12 +167,12 @@ export default function DemoBooking() {
                   required
                   maxLength={NAME_MAX}
                   placeholder={d.namePlaceholder}
-                  className="w-full rounded-icon-btn border border-border-light bg-white px-4 py-3 font-sans text-slate-900 placeholder:text-slate-400 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-brand-blue"
+                  className="glass-field"
                 />
               </div>
 
               <div className="mt-6">
-                <label htmlFor="email" className="mb-2 block font-sans text-sm font-medium text-slate-900">
+                <label htmlFor="email" className="glass-label">
                   {d.emailLabel}
                 </label>
                 <input
@@ -194,42 +189,38 @@ export default function DemoBooking() {
                   placeholder="carlos@hotel.com"
                   aria-invalid={emailError}
                   aria-describedby={emailError ? 'email-error' : undefined}
-                  className={`w-full rounded-icon-btn border bg-white px-4 py-3 font-sans text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 ${
-                    emailError
-                      ? 'border-[#B30205] focus:border-transparent focus:ring-[#B30205]'
-                      : 'border-border-light focus:border-transparent focus:ring-brand-blue'
-                  }`}
+                  className={`glass-field${emailError ? ' glass-field--error' : ''}`}
                 />
                 {emailError && (
-                  <p id="email-error" className="mt-2 font-sans text-sm text-[#B30205]">
+                  <p id="email-error" className="mt-2 font-sans text-caption font-medium text-brand-orange">
                     {d.emailInvalid}
                   </p>
                 )}
               </div>
 
               <div className="mt-6">
-                <label htmlFor="pms" className="mb-2 block font-sans text-sm font-medium text-slate-900">
+                <label htmlFor="pms" id="pms-label" className="glass-label">
                   {d.pmsLabel}
                 </label>
-                <select
+                <GlassSelect
                   id="pms"
                   name="pms"
                   value={demoData.pms}
-                  onChange={handleChange}
                   required
-                  className="w-full rounded-icon-btn border border-border-light bg-white px-4 py-3 font-sans text-slate-900 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-brand-blue"
-                >
-                  <option value="" disabled>{d.pmsPlaceholder}</option>
-                  <option value="cloudbeds">Cloudbeds</option>
-                  <option value="opera">Opera PMS</option>
-                  <option value="mews">Mews</option>
-                  <option value="venis">Venis</option>
-                  <option value="pexol">Pexol</option>
-                  <option value="cqr">CQR</option>
-                  <option value="wubook">Wubook</option>
-                  <option value="cloudbs">Cloud BS</option>
-                  <option value="otro">{d.pmsOther}</option>
-                </select>
+                  placeholder={d.pmsPlaceholder}
+                  onChange={(value) => handlePmsChange(value)}
+                  options={[
+                    { value: 'cloudbeds', label: 'Cloudbeds' },
+                    { value: 'opera', label: 'Opera PMS' },
+                    { value: 'mews', label: 'Mews' },
+                    { value: 'venis', label: 'Venis' },
+                    { value: 'pexol', label: 'Pexol' },
+                    { value: 'cqr', label: 'CQR' },
+                    { value: 'wubook', label: 'Wubook' },
+                    { value: 'cloudbs', label: 'Cloud BS' },
+                    { value: 'otro', label: d.pmsOther },
+                  ]}
+                />
                 {demoData.pms === 'otro' && (
                   <input
                     type="text"
@@ -240,18 +231,19 @@ export default function DemoBooking() {
                     required
                     maxLength={PMS_OTHER_MAX}
                     placeholder={d.pmsOtherPlaceholder}
-                    className="mt-3 w-full rounded-icon-btn border border-border-light bg-white px-4 py-3 font-sans text-slate-900 placeholder:text-slate-400 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-brand-blue"
+                    className="glass-field mt-3"
                   />
                 )}
               </div>
 
-              <div className="mt-8 text-center">
+              <div className="mt-8 border-t border-white/10 pt-8 text-center">
                 <button
                   type="submit"
-                  className="w-full rounded-full bg-[#00033C] px-10 py-4 font-sans text-base font-bold text-white transition hover:brightness-110"
+                  className="glass-submit w-full"
                 >
                   {d.submit}
                 </button>
+                <p className="mt-4 font-sans text-caption font-medium text-on-dark-muted">{d.formNote}</p>
               </div>
             </form>
           )}
@@ -260,7 +252,7 @@ export default function DemoBooking() {
 
       {showWaitlistModal && (
         <div
-          className={`fixed inset-0 z-[100] flex items-center justify-center bg-black/60 px-5 transition-opacity duration-200 ease-out ${
+          className={`fixed inset-0 z-[100] flex items-center justify-center bg-black/60 px-5 backdrop-blur-sm transition-opacity duration-200 ease-out ${
             waitlistModalEntered ? 'opacity-100' : 'opacity-0'
           }`}
           role="dialog"
@@ -269,18 +261,18 @@ export default function DemoBooking() {
           onClick={closeWaitlistModal}
         >
           <div
-            className={`w-full max-w-md rounded-pillar-card bg-white p-8 text-center text-slate-950 shadow-2xl transition-all duration-200 ease-out ${
+            className={`glass-panel w-full max-w-md p-8 text-center transition-all duration-200 ease-out ${
               waitlistModalEntered ? 'translate-y-0 scale-100 opacity-100' : 'translate-y-2 scale-95 opacity-0'
             }`}
             onClick={(e) => e.stopPropagation()}
           >
-            <h3 id="waitlist-modal-title" className="font-display text-xl font-normal text-slate-900">
+            <h3 id="waitlist-modal-title" className="font-sans text-h3 font-medium text-on-dark-primary">
               {d.waitlistNote}
             </h3>
             <button
               type="button"
               onClick={closeWaitlistModal}
-              className="mt-6 w-full rounded-full bg-[#00033C] px-10 py-3 font-sans text-base font-bold text-white transition hover:brightness-110"
+              className="glass-submit mt-6 w-full"
             >
               {d.waitlistAccept}
             </button>

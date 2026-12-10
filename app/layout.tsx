@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { Geist } from "next/font/google";
 import "@fontsource-variable/inter";
 import "./globals.css";
 import { LanguageProvider } from "@/lib/i18n/LanguageProvider";
@@ -12,6 +13,13 @@ const neueHaas = localFont({
     { path: "../public/fonts/neue-haas-grotesk-text-pro-75-bold.ttf", weight: "700", style: "normal" },
   ],
   variable: "--font-neue-haas",
+  display: "swap",
+});
+
+// Fuente del body (Geist)
+const geist = Geist({
+  subsets: ["latin"],
+  variable: "--font-geist",
   display: "swap",
 });
 
@@ -33,7 +41,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="es"
-      className={`${neueHaas.variable} ${daysOne.variable} h-full antialiased`}
+      className={`${neueHaas.variable} ${daysOne.variable} ${geist.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <noscript>
