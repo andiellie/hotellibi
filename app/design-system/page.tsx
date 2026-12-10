@@ -3,6 +3,8 @@
 import Image from 'next/image'
 import Footer2Preview from './_components/Footer2Preview'
 import NavbarV2Preview from './_components/NavbarV2Preview'
+import LinearButton from '@/components/ui/LinearButton'
+import OrbitGlowButton from '@/components/ui/OrbitGlowButton'
 
 const typography = [
   { name: 'Hero H1', spec: 'Neue Haas Grotesk Text Pro 65 Medium · 72px / 80px · ls -3.6px', example: 'Control Total de tu Hotel.', className: 'font-display font-medium text-white', style: { fontSize: '72px', lineHeight: '80px', letterSpacing: '-3.6px' } },
@@ -147,7 +149,22 @@ export default function DesignSystemPage() {
                 <span className="absolute inset-[2px] rounded-full bg-near-black" />
                 <span className="relative z-10">Agenda tu Demo</span>
               </a>
-              <p className="mt-2 text-xs text-on-dark-secondary">Glow CTA — rotating brand-blue + orange ring</p>
+              <p className="mt-2 text-xs text-on-dark-secondary">Glow CTA anterior — anillo giratorio brand-blue + naranja (retirado del Hero)</p>
+            </div>
+            <div className="flex flex-col items-center justify-center py-6">
+              <LinearButton href="#">Agenda tu Demo</LinearButton>
+              <p className="mt-4 text-xs text-on-dark-secondary">
+                Button / Agenda tu Demo (Glow) — versión estática de Figma (anterior al Orbit Glow). Borde 1.5px #6BBFFF → #FF8F29, fondo #0A0A0D, sheen
+                superior, glow azul/naranja. Inter Semi Bold 16px · 201×51.
+              </p>
+            </div>
+            <div className="flex flex-col items-center justify-center py-6">
+              <OrbitGlowButton href="#" label="Agenda tu Demo" />
+              <p className="mt-4 text-xs text-on-dark-secondary">
+                Orbit Glow Button — CTA principal actual (Hero). Cometa azul → naranja que orbita el borde en 3.5s,
+                borde base --color-cta-blue → --color-cta-orange, fondo near-black, glow sutil que se intensifica en
+                hover (scale 1.04 con rebote). Inter Semi Bold 16px · 201×51. Sin giro con prefers-reduced-motion.
+              </p>
             </div>
             <div>
               <div className="footer-rule h-24 pt-4">
