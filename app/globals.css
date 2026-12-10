@@ -20,6 +20,9 @@
   --color-accent-red: #b30205;
   --color-brand-orange: #e6714b;
   --color-brand-navy-deep: #00033c;
+  /* CTA principal (Figma "Button / Agenda tu Demo (Glow)") */
+  --color-cta-blue: #6bbfff;
+  --color-cta-orange: #ff8f29;
 
   /* Text on dark */
   --color-on-dark-primary: #f8f5f5;
@@ -360,6 +363,79 @@ section[id] { scroll-margin-top: 6rem; }
     animation: none;
     transform: none;
   }
+}
+
+/* Orbit Glow Button — borde de luz que orbita (cola de cometa rojo → naranja) */
+@property --orbit-angle {
+  syntax: '<angle>';
+  inherits: true;
+  initial-value: 0deg;
+}
+
+@keyframes orbit-spin {
+  from { --orbit-angle: 0deg; }
+  to { --orbit-angle: 360deg; }
+}
+
+.orbit-glow {
+  --orbit-gradient: conic-gradient(
+    from var(--orbit-angle),
+    transparent 0deg,
+    transparent 264deg,
+    var(--color-cta-blue) 312deg,
+    var(--color-cta-orange) 360deg
+  );
+  animation: orbit-spin 3.5s linear infinite;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Borde base del CTA (Figma): azul → naranja, siempre visible bajo el cometa */
+.orbit-glow__base {
+  background: linear-gradient(90deg, var(--color-cta-blue), var(--color-cta-orange));
+  opacity: 0.55;
+}
+
+.orbit-glow:hover { transform: scale(1.04); }
+
+.orbit-glow:active {
+  transform: scale(0.98);
+  transition-timing-function: ease-out;
+}
+
+.orbit-glow:focus-visible {
+  outline: 2px solid var(--color-on-dark-primary);
+  outline-offset: 4px;
+}
+
+.orbit-glow__comet {
+  background: var(--orbit-gradient);
+}
+
+.orbit-glow__glow {
+  filter:
+    blur(4px)
+    drop-shadow(0 0 16px color-mix(in srgb, var(--color-cta-orange) 50%, transparent))
+    drop-shadow(0 0 48px color-mix(in srgb, var(--color-cta-blue) 20%, transparent));
+  transition: filter 0.4s ease;
+}
+
+.orbit-glow:hover .orbit-glow__glow,
+.orbit-glow:focus-visible .orbit-glow__glow {
+  filter:
+    blur(4px)
+    drop-shadow(0 0 16px color-mix(in srgb, var(--color-cta-orange) 65%, transparent))
+    drop-shadow(0 0 48px color-mix(in srgb, var(--color-cta-blue) 35%, transparent));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Sin giro ni rebote: borde estático con el degradado. */
+  .orbit-glow {
+    animation: none;
+    --orbit-angle: 90deg;
+    transition: none;
+  }
+  .orbit-glow:hover,
+  .orbit-glow:active { transform: none; }
 }
 
 /* Layout — margen lateral compartido por todas las secciones */
