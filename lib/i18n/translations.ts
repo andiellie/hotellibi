@@ -20,6 +20,13 @@ export type Translations = {
   dashboardTour: {
     heading: string
     body: string
+    steps: { title: string; body: string; tip: string }[]
+    guiding: string
+    paused: string
+    stop: string
+    resume: string
+    stepLabel: string
+    note: string
   }
   clients: {
     heading: string
@@ -141,6 +148,23 @@ export const translations: Record<Language, Translations> = {
     dashboardTour: {
       heading: 'Un recorrido por tu dashboard.',
       body: 'Scrolleá. Cada tramo te lleva a una parte del dashboard real de HotelliBI.',
+      steps: [
+        { title: 'Tu lobby, en una pantalla.', tip: 'Tu lobby', body: 'Acá ves **Hotel Loft Puerto Madero** en **diciembre de 2026**: indicadores arriba, ocupación día por día en el medio y el historial abajo.' },
+        { title: 'Elegí qué mirar.', tip: 'Propiedad, mes y benchmark', body: 'Cambiá la **propiedad** y el **mes**. En **Benchmark** comparás contra el mismo mes del año anterior o contra tu comp set.' },
+        { title: 'Cuatro números que mandan.', tip: 'Ocupación 90,4 %', body: '**Ocupación 90,4 %**, ADR 269,20 US$, RevPAR 243,47 US$ y revenue 203.781 US$. Cada uno trae su diferencia contra diciembre de 2025.' },
+        { title: 'Cada barra es un día.', tip: 'Naranja 2026, gris 2025', body: 'En naranja, diciembre de 2026. En gris, diciembre de 2025. Las fechas en rojo marcan las noches de viernes y sábado.' },
+        { title: 'Pasá el cursor y mirá el día.', tip: 'Detalle del día', body: 'El **11 de diciembre**: 92,6 % contra 96,3 % del año pasado (−3,7 pts), con su ADR, RevPAR y revenue del día.' },
+        { title: 'Compará contra tu competencia.', tip: 'Comp set', body: 'Pasá a **Comp set** y elegí contra quién medirte. Con Argentina: **89,6 %** contra 59,2 % del resto, sobre 24 hoteles.' },
+        { title: 'Conjuntos listos para usar.', tip: 'Argentina o CABA', body: 'Hay sets predefinidos como **Argentina** y **CABA**. Los que necesitan al menos 4 hoteles activos se habilitan cuando los tengas.' },
+        { title: 'Cambiá el set, cambia la lectura.', tip: 'CABA, 5 hoteles', body: 'Contra **CABA** (5 hoteles) tu ocupación de 89,6 % se compara con 77,1 %. Los días futuros quedan en blanco hasta que ocurran.' },
+        { title: 'Volvé en el tiempo.', tip: 'Play ▶', body: 'La **línea de tiempo** recorre las fechas de carga para ver cómo evolucionó el pickup. Arrastrá, reproducí o saltá a una fecha.' },
+      ],
+      guiding: 'HotelliBI te está guiando…',
+      paused: 'Guía en pausa',
+      stop: 'Detener',
+      resume: 'Retomar',
+      stepLabel: 'Paso',
+      note: 'Capturas del dashboard de HotelliBI. Datos de la propiedad de demostración.',
     },
     clients: {
       heading: 'Hoteles que ya deciden con HotelliBI',
@@ -279,6 +303,23 @@ export const translations: Record<Language, Translations> = {
     dashboardTour: {
       heading: 'A tour of your dashboard.',
       body: "Scroll. Each stretch takes you to a part of HotelliBI's real dashboard.",
+      steps: [
+        { title: 'Your lobby, on one screen.', tip: 'Your lobby', body: 'Here is **Hotel Loft Puerto Madero** in **December 2026**: KPIs on top, day-by-day occupancy in the middle and history below.' },
+        { title: 'Choose what to look at.', tip: 'Property, month and benchmark', body: 'Change the **property** and the **month**. In **Benchmark** you compare against the same month last year or against your comp set.' },
+        { title: 'Four numbers that matter.', tip: 'Occupancy 90.4%', body: '**Occupancy 90.4%**, ADR US$269.20, RevPAR US$243.47 and revenue US$203,781. Each one shows its change against December 2025.' },
+        { title: 'Each bar is a day.', tip: 'Orange 2026, grey 2025', body: 'Orange is December 2026. Grey is December 2025. Dates in red mark Friday and Saturday nights.' },
+        { title: 'Hover to see the day.', tip: 'Day detail', body: '**December 11**: 92.6% against 96.3% last year (−3.7 pts), with that day’s ADR, RevPAR and revenue.' },
+        { title: 'Compare against your competition.', tip: 'Comp set', body: 'Switch to **Comp set** and pick who to measure against. With Argentina: **89.6%** against 59.2% for the rest, across 24 hotels.' },
+        { title: 'Ready-made sets.', tip: 'Argentina or CABA', body: 'There are predefined sets like **Argentina** and **CABA**. Sets that need at least 4 active hotels unlock once you have them.' },
+        { title: 'Change the set, change the read.', tip: 'CABA, 5 hotels', body: 'Against **CABA** (5 hotels) your 89.6% occupancy compares with 77.1%. Future days stay blank until they happen.' },
+        { title: 'Go back in time.', tip: 'Play ▶', body: 'The **timeline** steps through load dates so you can see how pickup evolved. Drag, play or jump to a date.' },
+      ],
+      guiding: 'HotelliBI is guiding you…',
+      paused: 'Guide paused',
+      stop: 'Stop',
+      resume: 'Resume',
+      stepLabel: 'Step',
+      note: 'Screenshots of the HotelliBI dashboard. Demo property data.',
     },
     clients: {
       heading: 'Hotels already deciding with HotelliBI',
