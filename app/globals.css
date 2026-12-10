@@ -245,15 +245,15 @@ section[id] { scroll-margin-top: 6rem; }
   position: relative;
   overflow: hidden;
   padding: 1rem 0;
-  -webkit-mask-image: linear-gradient(to right, transparent, rgba(0,0,0,.3) 6rem, #000 16rem, #000 calc(100% - 16rem), rgba(0,0,0,.3) calc(100% - 6rem), transparent);
-  mask-image: linear-gradient(to right, transparent, rgba(0,0,0,.3) 6rem, #000 16rem, #000 calc(100% - 16rem), rgba(0,0,0,.3) calc(100% - 6rem), transparent);
+  /* Degradado lateral: los logos se desvanecen hacia los márgenes */
+  mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent);
 }
 
 .logo-carousel-track {
   display: flex;
   align-items: center;
   width: max-content;
-  gap: 2rem;
+  gap: 3rem;
   animation: logo-scroll 30s linear infinite;
 }
 
@@ -265,20 +265,20 @@ section[id] { scroll-margin-top: 6rem; }
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 4rem;
+  height: 2.75rem;
   flex: none;
 }
 
 @media (min-width: 640px) {
   .logo-carousel-slot {
-    height: 6rem;
+    height: 3.75rem;
   }
 }
 
 .logo-carousel-logo {
   height: 100%;
   width: auto;
-  max-width: 10rem;
+  max-width: 7rem;
   object-fit: contain;
   object-position: center;
   opacity: 0.85;
@@ -287,7 +287,7 @@ section[id] { scroll-margin-top: 6rem; }
 
 @media (min-width: 640px) {
   .logo-carousel-logo {
-    max-width: 14rem;
+    max-width: 9.5rem;
   }
 }
 
@@ -650,6 +650,52 @@ section[id] { scroll-margin-top: 6rem; }
 .glass-submit:hover { background: #ffffff; transform: translateY(-1px); }
 
 .glass-submit:focus-visible {
+  outline: 2px solid var(--color-brand-orange);
+  outline-offset: 3px;
+}
+
+/* Botón tipo badge oficial de Calendly, variante blanca (.calendly-badge-content.calendly-white) */
+.calendly-button {
+  display: inline-block;
+  min-height: 45px;
+  padding: 7px 30px;
+  border-radius: 25px;
+  background: #ffffff;
+  color: #666a73;
+  box-shadow: rgba(0, 0, 0, 0.25) 0 2px 5px;
+  font-family: sans-serif;
+  font-size: 14px;
+  font-weight: bold;
+  line-height: 18px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.calendly-button span {
+  display: block;
+  font-size: 12px;
+  font-weight: normal;
+}
+
+/* HIG: estados visibles para hover, pressed, focus y ocupado; área táctil ≥ 44pt */
+.calendly-button { min-width: 200px; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+
+.calendly-button:hover { transform: translateY(-1px); box-shadow: rgba(0, 0, 0, 0.35) 0 4px 10px; }
+
+.calendly-button:active { transform: scale(0.97); box-shadow: rgba(0, 0, 0, 0.25) 0 1px 3px; transition-duration: 0.08s; }
+
+.calendly-button:disabled { cursor: progress; opacity: 0.75; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .calendly-button, .calendly-button:hover, .calendly-button:active { transform: none; transition: none; }
+}
+
+@media (prefers-contrast: more) {
+  .calendly-button { color: #3d4049; }
+}
+
+.calendly-button:focus-visible {
   outline: 2px solid var(--color-brand-orange);
   outline-offset: 3px;
 }

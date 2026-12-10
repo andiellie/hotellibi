@@ -21,7 +21,7 @@ export default function ClientsSection() {
         </h2>
       </div>
 
-      <div className="mt-16">
+      <div className="mx-auto mt-14 max-w-site px-gutter">
         <LogoCarousel />
       </div>
     </section>

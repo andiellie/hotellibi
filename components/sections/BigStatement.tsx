@@ -5,7 +5,7 @@ import { useLanguage } from '@/lib/i18n/LanguageProvider'
 
 export default function BigStatement() {
   const { t } = useLanguage()
-  const ref = useRef<HTMLDivElement>(null)
+  const ref = useRef<HTMLHeadingElement>(null)
   const [visible, setVisible] = useState(false)
 
   useEffect(() => {
@@ -26,10 +26,10 @@ export default function BigStatement() {
   }, [])
 
   return (
-    <section className="flex min-h-screen items-center overflow-hidden px-gutter">
-      <h1
+    <section className="overflow-hidden px-gutter py-24 sm:py-32">
+      <h2
         ref={ref}
-        className="mx-auto max-w-site font-display text-5xl font-normal leading-tight tracking-tight text-on-dark-primary sm:text-7xl"
+        className="mx-auto max-w-site font-display text-4xl font-normal tracking-tight text-on-dark-primary sm:text-5xl lg:text-[48px] lg:leading-[56px] lg:tracking-[-0.96px]"
       >
         <span className={`block ${visible ? 'statement-blur-in' : 'opacity-0'}`}>
           {t.bigStatement.line1}
@@ -40,7 +40,7 @@ export default function BigStatement() {
         >
           {t.bigStatement.line2}
         </span>
-      </h1>
+      </h2>
     </section>
   )
 }

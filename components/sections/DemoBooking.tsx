@@ -4,6 +4,8 @@ import { useEffect, useState } from 'react'
 import { useLanguage } from '@/lib/i18n/LanguageProvider'
 import { useScrollReveal } from '@/hooks/useScrollReveal'
 import GlassSelect from '@/components/ui/GlassSelect'
+import { CALENDLY_URL } from '@/lib/contact'
+import { openCalendlyPopup } from '@/lib/calendly'
 
 const NAME_MAX = 80
 const EMAIL_MAX = 100
@@ -27,6 +29,7 @@ export default function DemoBooking() {
   const [showWaitlistModal, setShowWaitlistModal] = useState(false)
   const [waitlistModalEntered, setWaitlistModalEntered] = useState(false)
   const [hasStartedForm, setHasStartedForm] = useState(false)
+  const [openingCalendly, setOpeningCalendly] = useState(false)
 
   const closeWaitlistModal = () => {
     setWaitlistModalEntered(false)
@@ -70,8 +73,17 @@ export default function DemoBooking() {
       setEmailError(true)
       return
     }
-    setSubmitted(true)
     setEmailError(false)
+    if (CALENDLY_URL) {
+      const pms = demoData.pms === 'otro' ? demoData.pmsOtherText : demoData.pms
+      if (openingCalendly) return
+      setOpeningCalendly(true)
+      openCalendlyPopup(CALENDLY_URL, { name: demoData.name.trim(), email: demoData.email.trim(), pms }).finally(() =>
+        setOpeningCalendly(false),
+      )
+      return
+    }
+    setSubmitted(true)
     setDemoData({ name: '', email: '', pms: '', pmsOtherText: '' })
   }
 
@@ -237,11 +249,10 @@ export default function DemoBooking() {
               </div>
 
               <div className="mt-8 border-t border-white/10 pt-8 text-center">
-                <button
-                  type="submit"
-                  className="glass-submit w-full"
-                >
+                {/* Estilo del botón oficial de Calendly, variante blanca */}
+                <button type="submit" className="calendly-button" aria-busy={openingCalendly} disabled={openingCalendly}>
                   {d.submit}
+                  <span>{openingCalendly ? d.submitOpening : d.submitHint}</span>
                 </button>
                 <p className="mt-4 font-sans text-caption font-medium text-on-dark-muted">{d.formNote}</p>
               </div>

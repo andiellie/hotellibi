@@ -61,6 +61,8 @@ export type Translations = {
     emailInvalid: string
     waitlistAccept: string
     submit: string
+    submitHint: string
+    submitOpening: string
     formNote: string
     confirmedTitle: string
     confirmedMessage: string
@@ -114,7 +116,8 @@ export const translations: Record<Language, Translations> = {
     },
     features: {
       heading: 'Menos tiempo armando reportes. Más tiempo para decidir.',
-      subheading: 'Para gerentes y equipos comerciales que revisan la tarifa todas las semanas.',
+      subheading:
+        'Tomá el control de tu ocupación y tarifa promedio sin pelearte con hojas de cálculo ni presupuestos irreales.',
       items: [
         {
           icon: '▦',
@@ -187,6 +190,8 @@ export const translations: Record<Language, Translations> = {
       emailInvalid: 'Ingresá un correo válido (ej: nombre@hotel.com).',
       waitlistAccept: 'Aceptar',
       submit: 'Agendar mi demo',
+      submitHint: 'Elegí día y hora',
+      submitOpening: 'Abriendo calendario…',
       formNote: 'Usamos tus datos solo para coordinar la demo.',
       confirmedTitle: 'Ya estás en la lista.',
       confirmedMessage: 'Recibimos tus datos. Te escribimos pronto para coordinar tu demo.',
@@ -250,7 +255,8 @@ export const translations: Record<Language, Translations> = {
     },
     features: {
       heading: 'Less time building reports. More time to decide.',
-      subheading: 'For managers and revenue teams who review rates every week.',
+      subheading:
+        'Take control of your occupancy and average rate without fighting spreadsheets or unrealistic budgets.',
       items: [
         {
           icon: '▦',
@@ -322,6 +328,8 @@ export const translations: Record<Language, Translations> = {
       emailInvalid: 'Enter a valid email (e.g. name@hotel.com).',
       waitlistAccept: 'Accept',
       submit: 'Book my demo',
+      submitHint: 'Pick a day and time',
+      submitOpening: 'Opening calendar…',
       formNote: 'We only use your details to schedule the demo.',
       confirmedTitle: "You're on the list.",
       confirmedMessage: "We've got your info. We'll reach out soon to schedule your demo.",
