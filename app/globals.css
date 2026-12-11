@@ -790,7 +790,8 @@ section[id] { scroll-margin-top: 6rem; }
 }
 
 /* ---- Preloader "Reel café" (ReelPreloader) — Figma: Desktop 1440 / Tablet 834 / Mobile 390 ---- */
-.reel { color: #f4f1f1; font-family: var(--font-display, var(--font-geist, system-ui)), system-ui, sans-serif; overflow: hidden; }
+.reel { color: #f4f1f1; font-family: var(--font-neue-haas), var(--font-display), system-ui, sans-serif; overflow: hidden; }
+.reel button, .reel p, .reel h2, .reel span { font-family: inherit; }
 .reel-scene {
   position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
   gap: 18px; padding: 28px 24px 72px; text-align: center;
@@ -809,14 +810,21 @@ section[id] { scroll-margin-top: 6rem; }
 
 /* Ventana de dashboard (escena 02) */
 .reel-dash {
-  width: min(100%, 860px); display: flex; flex-direction: column; gap: 8px; padding: 8px; border-radius: 20px;
-  background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.14);
-  filter: drop-shadow(0 30px 30px rgba(79, 69, 219, 0.3));
+  position: relative; width: min(100%, 860px); display: flex; flex-direction: column; gap: 8px; padding: 8px; border-radius: 22px;
+  background: linear-gradient(180deg, rgba(139, 123, 255, 0.1), rgba(97, 173, 230, 0.04));
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+  box-shadow: 0 30px 80px -30px rgba(80, 70, 220, 0.45);
   font-size: 11px; text-align: left; color: #0b1020;
+}
+.reel-dash::before {
+  content: ''; position: absolute; inset: -1px; border-radius: 22px; padding: 1px; pointer-events: none;
+  background: linear-gradient(140deg, rgba(139, 123, 255, 0.55), transparent 38%, transparent 62%, rgba(97, 173, 230, 0.4));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
 }
 .reel-dash__bar { display: flex; align-items: center; gap: 6px; padding: 6px 8px; }
 .reel-dash__bar i { width: 8px; height: 8px; border-radius: 50%; background: rgba(255, 255, 255, 0.25); }
-.reel-dash__url { margin-left: 4px; padding: 6px 12px; border-radius: 14px; background: rgba(255, 255, 255, 0.1); color: #f4f1f1; font-size: 11px; white-space: nowrap; }
+.reel-dash__url { margin-left: 4px; padding: 6px 12px; border-radius: 9px; background: rgba(255, 255, 255, 0.07); color: #f4f1f1; font-size: 11px; white-space: nowrap; }
 .reel-dash__body { display: flex; flex-direction: column; gap: 10px; padding: 12px; border-radius: 14px; background: #fff; }
 .reel-dash__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .reel-dash__title { font-size: 16px; }
@@ -839,24 +847,36 @@ section[id] { scroll-margin-top: 6rem; }
 @keyframes reel-bar-grow { from { transform: scaleY(0.04); } to { transform: scaleY(1); } }
 
 .reel-caption {
-  margin: 0; padding: 12px 20px; border-radius: 999px; font-size: 14px; color: #f4f1f1;
-  background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.16); max-width: 100%;
+  display: inline-flex; align-items: center; gap: 10px; margin: 0; padding: 12px 18px 12px 12px; border-radius: 16px; font-size: 14px; font-weight: 600; line-height: 1.25; color: #f4f1f1; max-width: 100%;
+  background: linear-gradient(180deg, rgba(139, 123, 255, 0.1), rgba(97, 173, 230, 0.04)), rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+}
+.reel-caption::before {
+  content: '1'; flex: none; width: 24px; height: 24px; border-radius: 12px; display: grid; place-items: center;
+  background: linear-gradient(90deg, #61ade6, #8b7bff); color: #fff; font-size: 12px; font-weight: 700;
 }
 
-/* Saltar (WCAG 2.2.2) + progreso */
+/* Mismo lenguaje que Métricas clave (.km-card / .gw): vidrio violeta, borde blanco 12%, radio 16, badge con degradado */
 .reel-skip {
   position: absolute; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 2;
-  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px;
-  font: 500 14px/1 var(--font-geist, system-ui), system-ui, sans-serif; color: #f4f1f1; cursor: pointer;
-  background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.24);
-  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
-  transition: background 0.2s ease, border-color 0.2s ease;
+  display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 16px 8px 18px; border-radius: 16px;
+  font-weight: 600; font-size: 14px; line-height: 1.25; font-family: inherit; color: #f4f1f1; cursor: pointer;
+  background: linear-gradient(180deg, rgba(139, 123, 255, 0.1), rgba(97, 173, 230, 0.04)), rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 20px 50px -24px rgba(80, 70, 220, 0.45);
+  -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+  transition: background 0.3s, border-color 0.3s;
 }
-.reel-skip:hover { background: rgba(255, 255, 255, 0.16); border-color: rgba(255, 255, 255, 0.4); }
-.reel-skip:focus-visible { outline: 2px solid #f4f1f1; outline-offset: 3px; }
+.reel-skip:hover { background: linear-gradient(180deg, rgba(139, 123, 255, 0.16), rgba(97, 173, 230, 0.07)), rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.2); }
+.reel-skip:focus-visible { outline: 2px solid #61ade6; outline-offset: 3px; }
+.reel-skip__icon {
+  flex: none; width: 24px; height: 24px; border-radius: 12px; display: grid; place-items: center; color: #fff;
+  background: linear-gradient(90deg, #61ade6, #8b7bff);
+}
 .reel-progress {
   position: absolute; left: 0; right: 0; bottom: 0; height: 2px; transform-origin: 0 50%;
-  background: linear-gradient(90deg, var(--color-accent-red), var(--color-brand-orange));
+  background: linear-gradient(90deg, #61ade6, #8b7bff);
   animation: reel-progress linear forwards;
 }
 @keyframes reel-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
@@ -874,7 +894,7 @@ section[id] { scroll-margin-top: 6rem; }
   .reel-kpi { padding: 12px; }
   .reel-kpi__value { font-size: 20px; }
   .reel-chart__bars { height: 84px; }
-  .reel-caption { font-size: 15px; padding: 14px 22px; }
+  .reel-caption { font-size: 15px; padding: 14px 22px 14px 14px; }
 }
 
 /* Desktop (Figma 1440) */
@@ -891,7 +911,7 @@ section[id] { scroll-margin-top: 6rem; }
   .reel-chart { padding: 16px; }
   .reel-chart__head { font-size: 16px; }
   .reel-chart__legend { font-size: 11px; }
-  .reel-caption { font-size: 16px; padding: 16px 24px; }
+  .reel-caption { font-size: 16px; padding: 16px 24px 16px 16px; }
 }
 
 /* Pantallas bajas (móvil horizontal, ventanas chicas): el dashboard se achica para no cortarse */

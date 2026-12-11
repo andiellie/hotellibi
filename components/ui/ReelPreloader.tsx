@@ -150,10 +150,14 @@ export default function ReelPreloader() {
   // Mientras el preloader está visible la página de atrás no se desplaza.
   useEffect(() => {
     if (stage !== 'loading') return
-    const prev = document.body.style.overflow
+    const html = document.documentElement
+    const prevHtml = html.style.overflow
+    const prevBody = document.body.style.overflow
+    html.style.overflow = 'hidden'
     document.body.style.overflow = 'hidden'
     return () => {
-      document.body.style.overflow = prev
+      html.style.overflow = prevHtml
+      document.body.style.overflow = prevBody
     }
   }, [stage])
 
@@ -185,9 +189,11 @@ export default function ReelPreloader() {
 
       <button ref={skipRef} type="button" onClick={finish} className="reel-skip">
         {p.skip}
-        <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="M3 3l6 5-6 5M10 3l5 5-5 5" />
-        </svg>
+        <span className="reel-skip__icon" aria-hidden="true">
+          <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M3 3l5 5-5 5M9 3l5 5-5 5" />
+          </svg>
+        </span>
       </button>
       <div aria-hidden="true" className="reel-progress" style={{ animationDuration: `${total}ms` }} />
     </div>
