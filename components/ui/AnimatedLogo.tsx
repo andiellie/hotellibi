@@ -22,7 +22,7 @@ const LETTERS: { char: string; bar?: boolean; tall?: boolean }[] = [
 // Tiempos (ms)
 const BAR_GROW = 100 // primera "l"
 const BAR_GROW_STEP = 150 // segunda "l"
-const SPREAD_AT = 1150 // todas las letras empiezan a deslizarse a su lugar
+const SPREAD_AT = 900 // (tras salir el preloader) todas las letras empiezan a deslizarse a su lugar
 
 type Props = {
   /** Tamaño base en px (Figma: 42). 34px ≈ 143px de ancho, el tamaño del navbar. */

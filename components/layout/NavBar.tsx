@@ -6,7 +6,15 @@ import Link from 'next/link'
 import { useLanguage } from '@/lib/i18n/LanguageProvider'
 import AnimatedLogo from '@/components/ui/AnimatedLogo'
 
-const SECTION_IDS = ['features', 'demo']
+// Elemento observado → link del navbar que se activa (Features abarca también el recorrido y las métricas)
+const SECTION_TO_LINK: Record<string, string> = {
+  features: 'features',
+  recorrido: 'features',
+  metricas: 'features',
+  'prueba-social': 'prueba-social',
+  demo: 'demo',
+}
+const SECTION_IDS = Object.keys(SECTION_TO_LINK)
 
 function GlobeIcon() {
   return (
@@ -28,6 +36,7 @@ export default function NavBar() {
 
   const links = [
     { id: 'features', label: t.nav.features },
+    { id: 'prueba-social', label: t.nav.testimonials },
     { id: 'demo', label: t.nav.demo },
   ]
 
@@ -49,7 +58,7 @@ export default function NavBar() {
       (entries) => {
         const visible = entries.filter((entry) => entry.isIntersecting)
         if (visible.length > 0) {
-          setActiveSection(visible[0].target.id)
+          setActiveSection(SECTION_TO_LINK[visible[0].target.id])
         } else if (window.scrollY < (document.getElementById('features')?.offsetTop ?? Infinity)) {
           setActiveSection(null)
         }
@@ -83,7 +92,7 @@ export default function NavBar() {
   return (
     <>
       <header className={`site-header ${scrolled ? 'site-header--glass' : ''}`}>
-        <nav className="flex h-[70px] items-center justify-between">
+        <nav className="mx-auto flex h-[70px] max-w-site items-center justify-between">
           <Link href="/" className="flex shrink-0 items-center">
             <AnimatedLogo />
           </Link>

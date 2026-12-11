@@ -9,8 +9,8 @@ export default function ClientsSection() {
   const { ref, visible } = useScrollReveal<HTMLHeadingElement>()
 
   return (
-    <section id="clientes" className="py-24 sm:py-32">
-      <div className="mx-auto max-w-site px-gutter text-center">
+    <section id="clientes" className="px-gutter py-24 sm:py-32">
+      <div className="mx-auto max-w-site text-center">
         <h2
           ref={ref}
           className={`font-display text-3xl font-normal tracking-tight text-on-dark-primary transition-all duration-700 ease-out sm:text-4xl ${
@@ -21,7 +21,7 @@ export default function ClientsSection() {
         </h2>
       </div>
 
-      <div className="mx-auto mt-14 max-w-site px-gutter">
+      <div className="mx-auto mt-14 max-w-site">
         <LogoCarousel />
       </div>
     </section>

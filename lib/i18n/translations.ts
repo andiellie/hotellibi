@@ -3,6 +3,7 @@ export type Language = 'es' | 'en'
 export type Translations = {
   nav: {
     features: string
+    testimonials: string
     demo: string
     login: string
     requestAccess: string
@@ -27,6 +28,13 @@ export type Translations = {
     resume: string
     stepLabel: string
     note: string
+  }
+  metrics: {
+    eyebrow: string
+    heading: string
+    body: string
+    pick: string
+    cards: { title: string; body: string; tip: string }[]
   }
   clients: {
     heading: string
@@ -111,6 +119,7 @@ export const translations: Record<Language, Translations> = {
   es: {
     nav: {
       features: 'Features',
+      testimonials: 'Testimonios',
       demo: 'Agendá una demo',
       login: 'Login',
       requestAccess: 'Solicitar acceso',
@@ -164,10 +173,21 @@ export const translations: Record<Language, Translations> = {
       stop: 'Detener',
       resume: 'Retomar',
       stepLabel: 'Paso',
-      note: 'Capturas del dashboard de HotelliBI. Datos de la propiedad de demostración.',
+      note: 'Dashboard de HotelliBI con datos de la propiedad de demostración.',
+    },
+    metrics: {
+      eyebrow: 'Métricas clave',
+      heading: 'Tres números para leer tu hotel.',
+      body: 'Tocá una tarjeta y te mostramos dónde está en el dashboard.',
+      pick: 'Elegí una métrica',
+      cards: [
+        { title: 'Ocupación', tip: 'Ocupación 90,4 %', body: 'Es el porcentaje de habitaciones vendidas sobre las disponibles. En diciembre, 90,4 %. Abajo, cada barra muestra el valor de un día.' },
+        { title: 'Tarifa promedio (ADR)', tip: 'ADR 269,20 US$', body: 'Es cuánto ingresa, en promedio, por cada habitación vendida: 269,20 US$. Sube cuando vendés mejor, no solo más.' },
+        { title: 'Resultados del año anterior (YoY)', tip: 'Contra diciembre de 2025', body: 'Cada indicador trae su variación contra diciembre de 2025, en verde si mejora y en rojo si baja. Las barras grises son el año anterior.' },
+      ],
     },
     clients: {
-      heading: 'Hoteles que ya deciden con HotelliBI',
+      heading: 'Los hoteles que ya miran sus números en un solo lugar',
     },
     testimonial: {
       quote:
@@ -267,6 +287,7 @@ export const translations: Record<Language, Translations> = {
   en: {
     nav: {
       features: 'Features',
+      testimonials: 'Testimonials',
       demo: 'Book a demo',
       login: 'Login',
       requestAccess: 'Request access',
@@ -319,10 +340,21 @@ export const translations: Record<Language, Translations> = {
       stop: 'Stop',
       resume: 'Resume',
       stepLabel: 'Step',
-      note: 'Screenshots of the HotelliBI dashboard. Demo property data.',
+      note: 'HotelliBI dashboard with demo property data.',
+    },
+    metrics: {
+      eyebrow: 'Key metrics',
+      heading: 'Three numbers to read your hotel.',
+      body: 'Tap a card and we show you where it lives in the dashboard.',
+      pick: 'Pick a metric',
+      cards: [
+        { title: 'Occupancy', tip: 'Occupancy 90.4%', body: 'The share of available rooms you sold. In December, 90.4%. Below, each bar shows one day.' },
+        { title: 'Average rate (ADR)', tip: 'ADR US$269.20', body: 'What each sold room brings in on average: US$269.20. It rises when you sell better, not just more.' },
+        { title: 'Year-over-year results (YoY)', tip: 'Against December 2025', body: 'Every KPI shows its change against December 2025: green when it improves, red when it drops. Grey bars are last year.' },
+      ],
     },
     clients: {
-      heading: 'Hotels already deciding with HotelliBI',
+      heading: 'Hotels that already see their numbers in one place',
     },
     testimonial: {
       quote:
