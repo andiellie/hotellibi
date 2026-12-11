@@ -4,7 +4,7 @@ import { Geist } from "next/font/google";
 import "@fontsource-variable/inter";
 import "./globals.css";
 import { LanguageProvider } from "@/lib/i18n/LanguageProvider";
-import Preloader from "@/components/ui/Preloader";
+import ReelPreloader from "@/components/ui/ReelPreloader";
 import { SITE_URL } from "@/lib/site";
 
 const neueHaas = localFont({
@@ -49,8 +49,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <noscript>
           <style>{`.preloader{display:none}`}</style>
         </noscript>
-        <Preloader />
-        <LanguageProvider>{children}</LanguageProvider>
+        <LanguageProvider>
+          <ReelPreloader />
+          {children}
+        </LanguageProvider>
       </body>
     </html>
   );

@@ -3,6 +3,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { markPreloaderDone } from '@/lib/preloader'
 
+// ARCHIVADO — preloader anterior (línea que crece de izquierda a derecha + contador 0–100%).
+// Ya no se usa; para volver a usarlo, importá este componente en app/layout.tsx en lugar de ReelPreloader.
+// Sus estilos (.preloader__line, .preloader__count) siguen en app/globals.css.
+//
 // Full-screen intro: flat dark-blue background, a thin line that grows left → right and shifts
 // from accent-red to brand-orange as it advances, plus a 0–100% counter. Styles: .preloader in globals.css.
 const DURATION = 1100 // ms the line takes to fill
@@ -10,7 +14,7 @@ const EXIT = 500 // ms of the slide-up exit (matches .preloader--exit)
 
 const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
 
-export default function Preloader() {
+export default function LinePreloader() {
   const lineRef = useRef<HTMLDivElement>(null)
   const countRef = useRef<HTMLSpanElement>(null)
   const [stage, setStage] = useState<'loading' | 'exit' | 'gone'>('loading')

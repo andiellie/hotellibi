@@ -8,6 +8,13 @@ export type Translations = {
     login: string
     requestAccess: string
   }
+  preloader: {
+    label: string
+    skip: string
+    scene1: string[]
+    caption: string
+    scene3: string[]
+  }
   hero: {
     title: string
     subtitle: string
@@ -123,6 +130,13 @@ export const translations: Record<Language, Translations> = {
       demo: 'Agendá una demo',
       login: 'Login',
       requestAccess: 'Solicitar acceso',
+    },
+    preloader: {
+      label: 'Introducción de HotelliBI',
+      skip: 'Saltar intro',
+      scene1: ['Por la mañana,', 'con tu café en la mano,', 'tenés control total de tu hotel.'],
+      caption: 'Ocupación: cuántas habitaciones vendiste.',
+      scene3: ['Tu café todavía humea.', 'Y ya sabés cómo amaneció', 'tu hotel.'],
     },
     hero: {
       title: 'Los números de tu hotel, en un solo lugar.',
@@ -289,6 +303,13 @@ export const translations: Record<Language, Translations> = {
       demo: 'Book a demo',
       login: 'Login',
       requestAccess: 'Request access',
+    },
+    preloader: {
+      label: 'HotelliBI intro',
+      skip: 'Skip intro',
+      scene1: ['In the morning,', 'coffee in hand,', 'you have total control of your hotel.'],
+      caption: 'Occupancy: how many rooms you sold.',
+      scene3: ['Your coffee is still steaming.', 'And you already know how', 'your hotel woke up.'],
     },
     hero: {
       title: "Your hotel's numbers, all in one place.",
