@@ -295,7 +295,7 @@ section[id] { scroll-margin-top: 6rem; }
    logos a altura fija 24px (19px ≤1024, 17px ≤768) y ancho auto, 80px entre logos,
    dos grupos idénticos que se deslizan 30s linear infinite, degradado lateral al 15%. */
 .logo-carousel {
-  --logo-h: 32px;
+  --logo-h: 50px;
   --logo-gap: 80px;
   position: relative;
   display: flex;
@@ -321,14 +321,14 @@ section[id] { scroll-margin-top: 6rem; }
 }
 
 .logo-carousel-logo {
-  height: var(--logo-h);
+  height: calc(var(--logo-h) * var(--s, 1));
   width: auto;
   opacity: 0.85;
   filter: grayscale(1) brightness(3);
 }
 
-@media (max-width: 1024px) { .logo-carousel { --logo-h: 26px; } }
-@media (max-width: 768px) { .logo-carousel { --logo-h: 24px; } }
+@media (max-width: 1024px) { .logo-carousel { --logo-h: 41px; } }
+@media (max-width: 768px) { .logo-carousel { --logo-h: 34px; } }
 
 /* ---- Cards de beneficios (Features) — íconos animados, Figma "Glass cards" ----
    Rest → Active en 0.7s ease-out. Se dibujan al entrar en pantalla y otra vez al hacer hover. */
@@ -790,7 +790,7 @@ section[id] { scroll-margin-top: 6rem; }
 }
 
 /* ---- Preloader "Reel café" (ReelPreloader) — Figma: Desktop 1440 / Tablet 834 / Mobile 390 ---- */
-.reel { color: #f4f1f1; font-family: var(--font-neue-haas), var(--font-display), system-ui, sans-serif; overflow: hidden; }
+.reel { color: #f4f1f1; font-family: var(--font-hanken), var(--font-display), system-ui, sans-serif; overflow: hidden; }
 .reel button, .reel p, .reel h2, .reel span { font-family: inherit; }
 .reel-scene {
   position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -803,6 +803,36 @@ section[id] { scroll-margin-top: 6rem; }
 .reel-cup { width: 64px; height: 64px; flex: none; }
 .reel-headline { margin: 0; font-weight: 400; font-size: clamp(26px, 8.2vw, 32px); line-height: 1.04; letter-spacing: -0.04em; color: #f4f1f1; max-width: 100%; }
 .reel-line { display: block; text-wrap: balance; max-width: 7.8em; margin-inline: auto; }
+.reel-word { display: inline-block; white-space: pre; opacity: 0; filter: blur(14px); transform: translateY(0.3em); }
+.reel-scene--on .reel-word { animation: reel-word-in 1s cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: calc(var(--d, 0) * 1ms + var(--i, 0) * 110ms + 150ms); }
+@keyframes reel-word-in { to { opacity: 1; filter: blur(0); transform: none; } }
+
+/* Vapor de la taza */
+.reel-steam { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; }
+.reel-scene--on .reel-steam { animation: reel-steam 4.2s cubic-bezier(0.2, 0.8, 0.2, 1) infinite; }
+.reel-scene--on .reel-steam--2 { animation-delay: 1.3s; }
+.reel-scene--on .reel-steam--3 { animation-delay: 2.4s; }
+@keyframes reel-steam { 0% { stroke-dashoffset: 1; opacity: 0; transform: translateY(8px); } 25% { opacity: 0.9; } 70% { stroke-dashoffset: 0; opacity: 0.4; } 100% { stroke-dashoffset: 0; opacity: 0; transform: translateY(-10px); } }
+
+/* Anillos y etiquetas que resaltan Ocupación, Tarifa y las barras, en secuencia con el subtítulo */
+.reel-kpi, .reel-chart { position: relative; }
+.reel-ring { position: absolute; inset: -4px; border-radius: 16px; border: 2px solid #7c8cff; box-shadow: 0 0 0 5px rgba(124, 140, 255, 0.2), 0 0 26px rgba(124, 140, 255, 0.55); opacity: 0; pointer-events: none; }
+.reel-tag { position: absolute; left: 10px; bottom: -13px; z-index: 3; padding: 3px 10px; border-radius: 999px; background: #c4b5fd; color: #1b1340; font-size: 11px; line-height: 1.3; white-space: nowrap; opacity: 0; box-shadow: 0 8px 20px -6px rgba(80, 60, 200, 0.55); }
+.reel-tag--chart { left: auto; right: 12px; bottom: auto; top: -12px; }
+.reel-scene--on .reel-hl-1 { animation: reel-hl 2s cubic-bezier(0.2, 0.8, 0.2, 1) 2.3s both; }
+.reel-scene--on .reel-hl-2 { animation: reel-hl 2s cubic-bezier(0.2, 0.8, 0.2, 1) 3.8s both; }
+.reel-scene--on .reel-hl-3 { animation: reel-hl 2.4s cubic-bezier(0.2, 0.8, 0.2, 1) 5.2s both; }
+@keyframes reel-hl { 0% { opacity: 0; transform: scale(0.97); } 14% { opacity: 1; transform: none; } 82% { opacity: 1; } 100% { opacity: 0; } }
+
+/* Subtítulo: tres frases que se turnan en el mismo lugar */
+.reel-subs { display: grid; justify-items: center; max-width: 100%; }
+.reel-subs > .reel-caption { grid-area: 1 / 1; opacity: 0; }
+.reel-scene--on .reel-sub-1 { animation: reel-sub 1.5s ease 0.9s both; }
+.reel-scene--on .reel-sub-2 { animation: reel-sub 1.5s ease 3.3s both; }
+.reel-scene--on .reel-sub-3 { animation: reel-sub 2.2s ease 4.7s both; }
+.reel-caption.reel-sub-2::before { content: '2'; }
+.reel-caption.reel-sub-3::before { content: '3'; }
+@keyframes reel-sub { 0% { opacity: 0; transform: translateY(6px); } 16% { opacity: 1; transform: none; } 84% { opacity: 1; } 100% { opacity: 0; } }
 
 /* Entrada suave de cada escena */
 .reel-rise { opacity: 0; transform: translateY(10px); }
@@ -921,6 +951,13 @@ section[id] { scroll-margin-top: 6rem; }
 @media (prefers-reduced-motion: reduce) {
   .reel-scene { transition-duration: 0.2s, 0s; }
   .reel-rise, .reel-scene--on .reel-rise { transform: none; transition-duration: 0.3s; transition-delay: 0s; }
+  .reel-word, .reel-scene--on .reel-word { animation: none; opacity: 1; filter: none; transform: none; }
+  .reel-steam, .reel-scene--on .reel-steam { animation: none; opacity: 0.6; stroke-dashoffset: 0; }
+  .reel-ring, .reel-tag { display: none; }
+  .reel-scene--on .reel-sub-1, .reel-scene--on .reel-sub-2, .reel-scene--on .reel-sub-3 { animation: none; }
+  .reel-subs > .reel-caption { grid-area: auto; opacity: 1; }
+  .reel-subs { gap: 8px; }
+  .reel-subs > .reel-caption:not(:first-child) { display: none; }
   .reel-scene--on .reel-bar { animation: none; }
   .reel-progress { animation: none; transform: scaleX(1); opacity: 0.4; }
 }

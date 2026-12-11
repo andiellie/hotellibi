@@ -5,7 +5,7 @@ import Features from '@/components/sections/Features'
 import DashboardTour from '@/components/sections/DashboardTour'
 import KeyMetrics from '@/components/sections/KeyMetrics'
 import ClientsSection from '@/components/sections/clients/ClientsSection'
-import Testimonial from '@/components/sections/Testimonial'
+import Testimonials from '@/components/sections/Testimonials'
 import DemoBooking from '@/components/sections/DemoBooking'
 import WhatsAppButton from '@/components/ui/WhatsAppButton'
 
@@ -19,9 +19,8 @@ export default function Home() {
         <DashboardTour />
         <KeyMetrics />
         <div id="prueba-social">
-          <Testimonial which="testimonial2" id="testimonios-2" />
+          <Testimonials />
           <ClientsSection />
-          <Testimonial />
         </div>
         <DemoBooking />
       </div>

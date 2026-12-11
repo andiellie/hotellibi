@@ -91,23 +91,23 @@ export default function DemoBooking() {
     <section id="demo" className="px-gutter py-24 sm:py-32">
       <div ref={ref} className="mx-auto grid max-w-site gap-12 lg:grid-cols-2 lg:items-stretch lg:gap-20">
         <div
-          className={`transition-all duration-700 ease-out lg:flex lg:flex-col lg:justify-center ${
+          className={`transition-all duration-700 ease-out motion-reduce:!translate-x-0 motion-reduce:!opacity-100 motion-reduce:!transition-none lg:flex lg:flex-col lg:justify-center ${
             visible ? 'translate-x-0 opacity-100' : '-translate-x-8 opacity-0'
           }`}
         >
-          <h2 className="font-display text-4xl leading-tight tracking-tight text-on-dark-primary sm:text-5xl">
+          <h2 className="font-display text-balance text-4xl leading-[1.1] tracking-tight text-on-dark-primary sm:text-5xl">
             <span className="font-medium">{d.titleBold}</span>{' '}
             <span className="font-normal">{d.titleNormal}</span>
           </h2>
-          <p className="mt-6 max-w-md font-sans leading-7 text-on-dark-secondary lg:text-body lg:leading-6">
+          <p className="mt-6 max-w-md text-pretty font-sans text-[1.0625rem] leading-7 text-on-dark-secondary">
             {d.description}
           </p>
 
-          <ul className="mt-8 space-y-4 font-sans">
+          <ul role="list" aria-label={d.checklistLabel} className="mt-8 space-y-5 font-sans text-[1.0625rem] leading-7">
             {d.checklist.map((item, i) => (
               <li
                 key={item}
-                className="flex items-start gap-3 text-on-dark-secondary transition-all duration-500 ease-out"
+                className="flex items-start gap-3 text-on-dark-secondary transition-all duration-500 ease-out motion-reduce:!translate-x-0 motion-reduce:!opacity-100 motion-reduce:!transition-none"
                 style={{
                   transitionDelay: `${150 + i * 100}ms`,
                   opacity: visible ? 1 : 0,
@@ -115,7 +115,7 @@ export default function DemoBooking() {
                 }}
               >
                 {/* Círculo fijo con degradado naranja → naranja quemado; la palomita se dibuja al entrar en vista */}
-                <svg viewBox="0 0 20 20" width="20" height="20" fill="none" className="mt-0.5 flex-none" aria-hidden="true">
+                <svg viewBox="0 0 20 20" width="20" height="20" fill="none" className="mt-1 flex-none" aria-hidden="true">
                   <defs>
                     <linearGradient id={`demo-check-gradient-${i}`} x1="0" y1="0" x2="20" y2="20" gradientUnits="userSpaceOnUse">
                       <stop offset="0%" stopColor="#FF8A3D" />
@@ -145,7 +145,7 @@ export default function DemoBooking() {
         </div>
 
         <div
-          className={`glass-panel relative flex flex-col transition-all duration-700 ease-out ${
+          className={`glass-panel relative flex flex-col transition-all duration-700 ease-out motion-reduce:!translate-x-0 motion-reduce:!opacity-100 motion-reduce:!transition-none ${
             visible ? 'translate-x-0 opacity-100' : 'translate-x-8 opacity-0'
           }`}
           style={{ transitionDelay: '150ms' }}
@@ -177,6 +177,7 @@ export default function DemoBooking() {
                   value={demoData.name}
                   onChange={handleChange}
                   required
+                  autoComplete="name"
                   maxLength={NAME_MAX}
                   placeholder={d.namePlaceholder}
                   className="glass-field"
@@ -197,6 +198,8 @@ export default function DemoBooking() {
                     if (demoData.email && !EMAIL_PATTERN.test(demoData.email.trim())) setEmailError(true)
                   }}
                   required
+                  autoComplete="email"
+                  inputMode="email"
                   maxLength={EMAIL_MAX}
                   placeholder="carlos@hotel.com"
                   aria-invalid={emailError}
@@ -204,7 +207,7 @@ export default function DemoBooking() {
                   className={`glass-field${emailError ? ' glass-field--error' : ''}`}
                 />
                 {emailError && (
-                  <p id="email-error" className="mt-2 font-sans text-caption font-medium text-brand-orange">
+                  <p id="email-error" role="alert" className="mt-2 font-sans text-caption font-medium text-brand-orange">
                     {d.emailInvalid}
                   </p>
                 )}

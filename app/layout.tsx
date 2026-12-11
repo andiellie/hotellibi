@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import { Geist } from "next/font/google";
+import { Geist, Hanken_Grotesk } from "next/font/google";
 import "@fontsource-variable/inter";
 import "./globals.css";
 import { LanguageProvider } from "@/lib/i18n/LanguageProvider";
@@ -14,6 +14,14 @@ const neueHaas = localFont({
     { path: "../public/fonts/neue-haas-grotesk-text-pro-75-bold.ttf", weight: "700", style: "normal" },
   ],
   variable: "--font-neue-haas",
+  display: "swap",
+});
+
+// Tipografía del preloader (Figma "Reel café": Hanken Grotesk Regular)
+const hanken = Hanken_Grotesk({
+  subsets: ["latin"],
+  weight: ["400"],
+  variable: "--font-hanken",
   display: "swap",
 });
 
@@ -43,7 +51,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="es"
-      className={`${neueHaas.variable} ${daysOne.variable} ${geist.variable} h-full antialiased`}
+      className={`${neueHaas.variable} ${hanken.variable} ${daysOne.variable} ${geist.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <noscript>

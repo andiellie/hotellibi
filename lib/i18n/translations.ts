@@ -13,6 +13,8 @@ export type Translations = {
     skip: string
     scene1: string[]
     caption: string
+    captions: string[]
+    tags: string[]
     scene3: string[]
   }
   hero: {
@@ -46,17 +48,13 @@ export type Translations = {
   clients: {
     heading: string
   }
-  testimonial: {
-    quote: string
-    name: string
-    role: string
-    initials: string
-  }
-  testimonial2: {
-    quote: string
-    name: string
-    role: string
-    initials: string
+  testimonials: {
+    heading: string
+    label: string
+    pause: string
+    play: string
+    goTo: string
+    items: { quote: string; name: string; role: string; initials: string }[]
   }
   bigStatement: {
     line1: string
@@ -72,6 +70,7 @@ export type Translations = {
     titleNormal: string
     description: string
     checklist: string[]
+    checklistLabel: string
     waitlistNote: string
     nameLabel: string
     namePlaceholder: string
@@ -136,6 +135,8 @@ export const translations: Record<Language, Translations> = {
       skip: 'Saltar intro',
       scene1: ['Por la mañana,', 'con tu café en la mano,', 'tenés control total de tu hotel.'],
       caption: 'Ocupación: cuántas habitaciones vendiste.',
+      captions: ['Ocupación: cuántas habitaciones vendiste.', 'Tarifa: a cuánto vendiste cada una.', 'Barras: cada día, contra el año pasado.'],
+      tags: ['Ocupación', 'Tarifa', 'Cada día'],
       scene3: ['Tu café todavía humea.', 'Y ya sabés cómo amaneció', 'tu hotel.'],
     },
     hero: {
@@ -199,21 +200,30 @@ export const translations: Record<Language, Translations> = {
       ],
     },
     clients: {
-      heading: 'Los hoteles que ya miran sus números en un solo lugar',
+      heading: 'Estos hoteles ya arrancan la semana con HotelliBI',
     },
-    testimonial: {
-      quote:
-        'Antes tardaba horas armando planillas para comparar la ocupación y la tarifa contra el año anterior. Con hotelliBI abro el dashboard un lunes a la mañana y ya tengo todo el panorama: ocupación, ADR, RevPAR y cómo estamos parados frente a la competencia. Automatizamos algo que nos consumía medio día por semana y ahora tomamos decisiones de tarifa mucho más rápido.',
-      name: 'Martín Ibáñez',
-      role: 'Gerente General, Hotel Plaza Central',
-      initials: 'MI',
-    },
-    testimonial2: {
-      quote:
-        'Lo que más valoro de hotelliBI es lo simple que es interpretarlo: no necesito ser analista de datos para entender si estamos mejor o peor que el mes pasado. El equipo de recepción y hasta el dueño del hotel entran al mismo dashboard y hablan el mismo idioma. Pasamos de discutir números en reuniones interminables a resolverlo en cinco minutos.',
-      name: 'Valentina Suárez',
-      role: 'Directora de Operaciones, Ñikén Hotel & Spa',
-      initials: 'VS',
+    testimonials: {
+      heading: 'Lo que cuentan quienes ya deciden con HotelliBI',
+      label: 'Testimonios de clientes',
+      pause: 'Pausar testimonios',
+      play: 'Reanudar testimonios',
+      goTo: 'Ver testimonio',
+      items: [
+      {
+        quote:
+          'Antes tardaba horas armando planillas para comparar la ocupación y la tarifa contra el año anterior. Con hotelliBI abro el dashboard un lunes a la mañana y ya tengo todo el panorama: ocupación, ADR, RevPAR y cómo estamos parados frente a la competencia. Automatizamos algo que nos consumía medio día por semana y ahora tomamos decisiones de tarifa mucho más rápido.',
+        name: 'Martín Ibáñez',
+        role: 'Gerente General, Hotel Plaza Central',
+        initials: 'MI',
+      },
+      {
+        quote:
+          'Lo que más valoro de hotelliBI es lo simple que es interpretarlo: no necesito ser analista de datos para entender si estamos mejor o peor que el mes pasado. El equipo de recepción y hasta el dueño del hotel entran al mismo dashboard y hablan el mismo idioma. Pasamos de discutir números en reuniones interminables a resolverlo en cinco minutos.',
+        name: 'Valentina Suárez',
+        role: 'Directora de Operaciones, Ñikén Hotel & Spa',
+        initials: 'VS',
+      },
+      ],
     },
     bigStatement: {
       line1: 'Dejá de adivinar.',
@@ -229,6 +239,7 @@ export const translations: Record<Language, Translations> = {
       titleNormal: 'en un reporte listo para decidir',
       description:
         'En la demo te mostramos cómo HotelliBI se conecta a tu PMS y qué reporte te va a llegar cada semana.',
+      checklistLabel: 'Qué vas a ver en la demo',
       checklist: [
         'Se conecta con los principales PMS del mercado.',
         'La implementación no frena la operación del hotel.',
@@ -309,6 +320,8 @@ export const translations: Record<Language, Translations> = {
       skip: 'Skip intro',
       scene1: ['In the morning,', 'coffee in hand,', 'you have total control of your hotel.'],
       caption: 'Occupancy: how many rooms you sold.',
+      captions: ['Occupancy: how many rooms you sold.', 'Rate: how much you sold each one for.', 'Bars: every day, against last year.'],
+      tags: ['Occupancy', 'Rate', 'Every day'],
       scene3: ['Your coffee is still steaming.', 'And you already know how', 'your hotel woke up.'],
     },
     hero: {
@@ -372,21 +385,30 @@ export const translations: Record<Language, Translations> = {
       ],
     },
     clients: {
-      heading: 'Hotels that already see their numbers in one place',
+      heading: 'These hotels already start their week with HotelliBI',
     },
-    testimonial: {
-      quote:
-        "I used to spend hours building spreadsheets just to compare occupancy and rate against last year. With hotelliBI I open the dashboard on a Monday morning and I already have the full picture: occupancy, ADR, RevPAR, and where we stand against the competition. We automated something that used to eat up half a day every week, and now we make pricing decisions much faster.",
-      name: 'Martín Ibáñez',
-      role: 'General Manager, Hotel Plaza Central',
-      initials: 'MI',
-    },
-    testimonial2: {
-      quote:
-        "What I value most about hotelliBI is how easy it is to read: I don't need to be a data analyst to understand whether we're doing better or worse than last month. The front desk team and even the hotel owner log into the same dashboard and speak the same language. We went from arguing over numbers in endless meetings to settling it in five minutes.",
-      name: 'Valentina Suárez',
-      role: 'Director of Operations, Ñikén Hotel & Spa',
-      initials: 'VS',
+    testimonials: {
+      heading: 'What teams already deciding with HotelliBI say',
+      label: 'Customer testimonials',
+      pause: 'Pause testimonials',
+      play: 'Resume testimonials',
+      goTo: 'Show testimonial',
+      items: [
+      {
+        quote:
+          "I used to spend hours building spreadsheets just to compare occupancy and rate against last year. With hotelliBI I open the dashboard on a Monday morning and I already have the full picture: occupancy, ADR, RevPAR, and where we stand against the competition. We automated something that used to eat up half a day every week, and now we make pricing decisions much faster.",
+        name: 'Martín Ibáñez',
+        role: 'General Manager, Hotel Plaza Central',
+        initials: 'MI',
+      },
+      {
+        quote:
+          "What I value most about hotelliBI is how easy it is to read: I don't need to be a data analyst to understand whether we're doing better or worse than last month. The front desk team and even the hotel owner log into the same dashboard and speak the same language. We went from arguing over numbers in endless meetings to settling it in five minutes.",
+        name: 'Valentina Suárez',
+        role: 'Director of Operations, Ñikén Hotel & Spa',
+        initials: 'VS',
+      },
+      ],
     },
     bigStatement: {
       line1: 'Stop guessing.',
@@ -402,6 +424,7 @@ export const translations: Record<Language, Translations> = {
       titleNormal: 'in a report ready to act on',
       description:
         'In the demo we show you how HotelliBI connects to your PMS and what report you will get every week.',
+      checklistLabel: 'What you will see in the demo',
       checklist: [
         'Connects with the leading PMS platforms on the market.',
         'Setup runs without pausing hotel operations.',
