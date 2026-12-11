@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useLanguage } from '@/lib/i18n/LanguageProvider'
@@ -30,6 +30,9 @@ export default function NavBar() {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [activeSection, setActiveSection] = useState<string | null>(null)
+  const openBtnRef = useRef<HTMLButtonElement>(null)
+  const closeBtnRef = useRef<HTMLButtonElement>(null)
+  const wasOpen = useRef(false)
 
   const toggleLanguage = () => setLanguage(language === 'es' ? 'en' : 'es')
   const closeMenu = () => setMenuOpen(false)
@@ -81,10 +84,25 @@ export default function NavBar() {
     }
   }, [menuOpen])
 
+  // Foco: al abrir va al botón de cerrar; al cerrar vuelve a la hamburguesa. Si la pantalla pasa a
+  // desktop con el menú abierto, se cierra.
+  useEffect(() => {
+    if (menuOpen) closeBtnRef.current?.focus()
+    else if (wasOpen.current) openBtnRef.current?.focus()
+    wasOpen.current = menuOpen
+  }, [menuOpen])
+
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 1024px)')
+    const onChange = () => mq.matches && setMenuOpen(false)
+    mq.addEventListener('change', onChange)
+    return () => mq.removeEventListener('change', onChange)
+  }, [])
+
   const linkClass = (id: string) =>
     activeSection === id
       ? 'font-semibold text-[#F8F5F5]'
-      : 'font-medium text-[#F8F5F5]/50 transition hover:text-[#F8F5F5]'
+      : 'font-medium text-[#F8F5F5]/70 transition hover:text-[#F8F5F5]'
 
   const pillButton =
     'items-center justify-center gap-1.5 rounded-pillar-card border border-white/15 px-5 py-2.5 font-sans text-sm font-semibold text-white transition hover:border-white/30'
@@ -92,16 +110,16 @@ export default function NavBar() {
   return (
     <>
       <header className={`site-header ${scrolled ? 'site-header--glass' : ''}`}>
-        <nav className="mx-auto flex h-[70px] max-w-site items-center justify-between">
+        <nav className="mx-auto flex h-[64px] max-w-site items-center justify-between sm:h-[70px]" aria-label="Principal">
           <Link href="/" className="flex shrink-0 items-center">
             <AnimatedLogo />
           </Link>
 
           {/* Desktop */}
-          <div className="hidden items-center gap-8 md:flex">
-            <div className="flex items-center gap-8 font-sans text-[14px] leading-[20px] tracking-[0.28px]">
+          <div className="hidden items-center gap-6 lg:flex xl:gap-8">
+            <div className="flex items-center gap-6 font-sans xl:gap-8 text-[14px] leading-[20px] tracking-[0.28px]">
               {links.map(({ id, label }) => (
-                <a key={id} href={`#${id}`} className={linkClass(id)}>{label}</a>
+                <a key={id} href={`#${id}`} aria-current={activeSection === id ? 'location' : undefined} className={`py-2 ${linkClass(id)}`}>{label}</a>
               ))}
             </div>
             <div className="flex items-center gap-3">
@@ -120,12 +138,13 @@ export default function NavBar() {
 
           {/* Hamburguesa — mobile */}
           <button
+            ref={openBtnRef}
             type="button"
             onClick={() => setMenuOpen(true)}
-            aria-label="Abrir menú"
+            aria-label={language === 'es' ? 'Abrir menú' : 'Open menu'}
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
-            className="flex h-11 w-11 items-center justify-center text-white md:hidden"
+            className="-mr-2 flex h-12 w-12 items-center justify-center rounded-full text-white transition hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white lg:hidden"
           >
             <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
               <path d="M4 6h16M4 12h16M4 18h16" />
@@ -137,41 +156,66 @@ export default function NavBar() {
       {/* Menú mobile — pantalla completa, entra desde la derecha */}
       <div
         id="mobile-menu"
-        className={`site-menu md:hidden ${menuOpen ? 'site-menu--open' : ''}`}
+        role="dialog"
+        aria-modal="true"
+        aria-label={language === 'es' ? 'Menú' : 'Menu'}
+        className={`site-menu lg:hidden ${menuOpen ? 'site-menu--open' : ''}`}
         aria-hidden={!menuOpen}
         inert={!menuOpen}
+        onKeyDown={(e) => {
+          if (e.key !== 'Tab') return
+          const items = e.currentTarget.querySelectorAll<HTMLElement>('a[href], button:not([disabled])')
+          const first = items[0]
+          const last = items[items.length - 1]
+          if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault()
+            last.focus()
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault()
+            first.focus()
+          }
+        }}
       >
-        <div className="flex h-[70px] shrink-0 items-center justify-between border-b border-white/10 pl-8 pr-5">
+        <div className="flex h-[64px] shrink-0 items-center justify-between border-b border-white/10 px-gutter sm:h-[70px]">
           <Link href="/" onClick={closeMenu} className="flex items-center">
             <Image src="/hotellibi-logo-blanco.svg" alt="hotelliBI" width={143} height={26} />
           </Link>
-          <button type="button" onClick={closeMenu} aria-label="Cerrar menú" className="flex h-11 w-11 items-center justify-center text-white">
+          <button
+            ref={closeBtnRef}
+            type="button"
+            onClick={closeMenu}
+            aria-label={language === 'es' ? 'Cerrar menú' : 'Close menu'}
+            className="-mr-2 flex h-12 w-12 items-center justify-center rounded-full text-white transition hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          >
             <svg viewBox="0 0 22 22" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
               <path d="M17 5 5 17M5 5l12 12" />
             </svg>
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto pl-8 pr-5 pt-7 font-sans">
-          {links.map(({ id, label }) => (
-            <a
-              key={id}
-              href={`#${id}`}
-              onClick={closeMenu}
-              className={`block border-b border-white/10 py-5 text-base ${linkClass(id)}`}
-            >
-              {label}
-            </a>
-          ))}
-          <a
-            href="https://hotellibi.com/login"
-            className="block border-b border-white/10 py-5 text-base font-medium text-[#F8F5F5]/50 transition hover:text-[#F8F5F5]"
-          >
-            {t.nav.login}
-          </a>
+        <div className="flex-1 overflow-y-auto px-gutter pt-6 font-sans">
+          <ul className="site-menu-list">
+            {links.map(({ id, label }, i) => (
+              <li key={id} style={{ '--i': i } as React.CSSProperties}>
+                <a
+                  href={`#${id}`}
+                  onClick={closeMenu}
+                  aria-current={activeSection === id ? 'location' : undefined}
+                  className={`site-menu-link ${activeSection === id ? 'site-menu-link--active' : ''}`}
+                >
+                  {label}
+                </a>
+              </li>
+            ))}
+            <li style={{ '--i': links.length } as React.CSSProperties}>
+              <a href="https://hotellibi.com/login" className="site-menu-link site-menu-link--quiet">
+                {t.nav.login}
+              </a>
+            </li>
+          </ul>
         </div>
 
-        <div className="shrink-0 pb-11 pl-8 pr-5 pt-4">
+        <div className="shrink-0 px-gutter pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-4">
           <button type="button" onClick={toggleLanguage} className={`flex w-fit ${pillButton}`}>
             <GlobeIcon />
             {language === 'es' ? 'EN' : 'ES'}

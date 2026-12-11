@@ -115,8 +115,8 @@ export default function Features() {
                 className="group relative flex flex-col gap-6 rounded-[20px] border border-[#61ade6]/50 p-6 shadow-[0_30px_40px_0_rgba(79,69,219,0.10)] transition duration-300 hover:-translate-y-1 hover:border-[#61ade6]/80 hover:shadow-[0_30px_50px_0_rgba(79,69,219,0.22)] sm:p-8 md:gap-8 md:p-6 lg:p-8"
                 style={visible ? { animation: 'fade-slide-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both', animationDelay: `${index * STAGGER}ms` } : { opacity: 0 }}
               >
-                {/* Vidrio */}
-                <div aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-[20px] bg-gradient-to-b from-white/5 to-white/[0.012] backdrop-blur-[7px]" />
+                {/* Vidrio — mismo fondo violeta que la ventana de Métricas clave (.gw) */}
+                <div aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-[20px] bg-[linear-gradient(180deg,rgba(139,123,255,0.1),rgba(97,173,230,0.04))] backdrop-blur-[18px]" />
                 <div aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-[inherit] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)]" />
 
                 {/* Ícono */}

@@ -216,16 +216,65 @@ section[id] { scroll-margin-top: 6rem; }
   z-index: 60;
   display: flex;
   flex-direction: column;
+  /* Hoja translúcida con desenfoque (estética Apple); sin soporte de blur queda opaca para mantener el contraste */
   background: var(--color-navy-alt);
-  transform: translateX(100%);
+  transform: translateY(-12px);
+  opacity: 0;
   visibility: hidden;
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.35s;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease, visibility 0s linear 0.4s;
+}
+
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .site-menu {
+    background: rgba(4, 7, 20, 0.86);
+    -webkit-backdrop-filter: blur(32px) saturate(180%);
+    backdrop-filter: blur(32px) saturate(180%);
+  }
 }
 
 .site-menu--open {
-  transform: translateX(0);
+  transform: none;
+  opacity: 1;
   visibility: visible;
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease, visibility 0s;
+}
+
+.site-menu-list { margin: 0; padding: 0; list-style: none; }
+
+/* Enlaces grandes, sin divisores; entran en cascada */
+.site-menu-link {
+  display: flex;
+  align-items: center;
+  min-height: 3.5rem; /* ≥ 44px (WCAG 2.5.5/2.5.8) */
+  font-size: clamp(1.75rem, 7vw, 2.25rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: rgba(248, 245, 245, 0.72); /* ≥ 4.5:1 sobre el fondo */
+  transition: color 0.2s ease;
+}
+.site-menu-link:hover { color: #f8f5f5; }
+.site-menu-link:focus-visible { outline: 2px solid #f8f5f5; outline-offset: 4px; border-radius: 6px; color: #f8f5f5; }
+.site-menu-link--quiet { font-size: 1.125rem; font-weight: 500; letter-spacing: 0; margin-top: 0.5rem; }
+/* Sección activa: color pleno + punto naranja (no depende solo del color, WCAG 1.4.1) */
+.site-menu-link--active { color: #f8f5f5; }
+.site-menu-link--active::after {
+  content: '';
+  width: 8px; height: 8px; margin-left: 0.75rem;
+  border-radius: 50%;
+  background: var(--color-brand-orange);
+}
+
+.site-menu li { opacity: 0; transform: translateY(10px); }
+.site-menu--open li {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.45s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(0.08s + var(--i, 0) * 0.05s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-menu, .site-menu--open, .site-menu--open li { transition-duration: 0.01s; transition-delay: 0s; transform: none; }
 }
 
 .dashboard-frame {
@@ -240,6 +289,7 @@ section[id] { scroll-margin-top: 6rem; }
 }
 
 .footer-rule { border-top: 1px solid rgba(148, 163, 184, .18); }
+
 
 /* Carrusel de logos — propiedades copiadas de animaapp.com (.logos-bar-items):
    logos a altura fija 24px (19px ≤1024, 17px ≤768) y ancho auto, 80px entre logos,
