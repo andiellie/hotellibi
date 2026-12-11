@@ -3,70 +3,64 @@
 import { useEffect, useRef, useState } from 'react'
 import { useLanguage } from '@/lib/i18n/LanguageProvider'
 
-const APPEAR_DURATION = 500
-const GRID_LINE_DURATION = 700
-const GRID_LINE_STEP = 180
-const GRID_RELAY_START = APPEAR_DURATION
-const GRID_RELAY_FINISH = GRID_RELAY_START + GRID_LINE_STEP * 2 + GRID_LINE_DURATION
-const CLOCK_DURATION = 900
-const CLOCK_RELAY_START = GRID_RELAY_FINISH
-const CLOCK_RELAY_FINISH = CLOCK_RELAY_START + CLOCK_DURATION
-const CROSS_DURATION = 750
-const CROSS_RELAY_START = CLOCK_RELAY_FINISH
+// Cards de beneficios — Figma "Glass cards" (node 2147:274): card de vidrio con ícono animado.
+// Los tres íconos se dibujan al entrar en pantalla (en cadena) y de nuevo al pasar el mouse
+// (Rest → Active, 0.7s ease-out). Layout: 1 columna en mobile, 3 desde 768px (breakpoints de Figma).
+// Formas de los íconos copiadas de los SVG de Figma (public/images/benefits/*.svg).
 
-function GridIcon({ playKey, startDelay }: { playKey: number; startDelay: number }) {
-  const lineStyle = (stepDelay: number) => ({
-    animation: `grid-line-draw ${GRID_LINE_DURATION}ms ease-out ${startDelay + stepDelay}ms both`,
-  })
+const STAGGER = 180 // ms entre cards en la entrada
 
+const C = '#C9D3EA'
+const ORANGE = '#E68125'
+const BLUE = '#61ADE6'
+
+function BarsIcon({ delay }: { delay: number }) {
+  const d = (n: number) => ({ '--d': `${delay + n}ms` }) as React.CSSProperties
   return (
-    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
-      <path
-        pathLength={100}
-        d="M2,2 H22 V22 H2 Z"
-        strokeDasharray={100}
-        style={{ animation: `grid-line-draw ${GRID_LINE_DURATION}ms ease-out ${GRID_RELAY_START}ms both` }}
-      />
-      <g key={playKey}>
-        <path pathLength={100} d="M12,2 V22" strokeDasharray={100} style={lineStyle(GRID_LINE_STEP)} />
-        <path pathLength={100} d="M2,12 H22" strokeDasharray={100} style={lineStyle(GRID_LINE_STEP * 2)} />
-      </g>
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" overflow="visible">
+      <rect x="3.5" y="19.75" width="17" height="1.5" rx="0.75" fill={C} fillOpacity="0.45" />
+      <rect className="bi-draw bi-bar" style={d(0)} x="4.5" y="14" width="3.4" height="6" rx="1.3" fill={C} fillOpacity="0.38" />
+      <rect className="bi-draw bi-bar" style={d(90)} x="10.3" y="10.5" width="3.4" height="9.5" rx="1.3" fill={C} fillOpacity="0.62" />
+      <rect className="bi-draw bi-bar" style={d(180)} x="16.1" y="6.5" width="3.4" height="13.5" rx="1.3" fill={ORANGE} />
+      <circle className="bi-draw bi-pop" style={d(420)} cx="17.8" cy="3.6" r="1.5" fill={ORANGE} />
     </svg>
   )
 }
 
-function ClockIcon({ playKey, startDelay }: { playKey: number; startDelay: number }) {
+function BenchmarkIcon({ delay }: { delay: number }) {
+  const d = (n: number) => ({ '--d': `${delay + n}ms` }) as React.CSSProperties
   return (
-    <svg key={playKey} viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
-      <circle cx="12" cy="12" r="9.5" />
-      <line
-        x1="12"
-        y1="12"
-        x2="12"
-        y2="6"
-        style={{
-          transformOrigin: '12px 12px',
-          animation: `clock-hand-once ${CLOCK_DURATION}ms cubic-bezier(0.22, 1, 0.36, 1) ${startDelay}ms both`,
-        }}
-      />
-      <line x1="12" y1="12" x2="16" y2="12" strokeWidth="1.2" opacity="0.6" />
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" overflow="visible">
+      <rect x="3.25" y="3.5" width="1.5" height="16.5" rx="0.75" fill={C} fillOpacity="0.55" />
+      <rect x="4" y="19.25" width="16.5" height="1.5" rx="0.75" fill={C} fillOpacity="0.55" />
+      <rect className="bi-draw bi-line" style={d(0)} x="4" y="11.5" width="16.5" height="1.4" rx="0.7" fill={BLUE} fillOpacity="0.85" />
+      <circle className="bi-draw bi-pop" style={d(150)} cx="8.6" cy="15.6" r="1.7" fill={C} fillOpacity="0.6" />
+      <circle className="bi-draw bi-pop" style={d(250)} cx="12.6" cy="13.6" r="1.7" fill={C} fillOpacity="0.6" />
+      <circle className="bi-draw bi-pop" style={d(350)} cx="19.4" cy="14.6" r="1.7" fill={C} fillOpacity="0.6" />
+      <circle className="bi-draw bi-pop" style={d(480)} cx="15.8" cy="7.6" r="2" stroke={ORANGE} strokeWidth="1.2" />
+      <circle className="bi-draw bi-pop" style={d(480)} cx="15.8" cy="7.6" r="2.3" fill={ORANGE} />
     </svg>
   )
 }
 
-function CrossIcon({ icon, playKey, startDelay }: { icon: string; playKey: number; startDelay: number }) {
+function CalendarIcon({ delay }: { delay: number }) {
+  const d = (n: number): React.CSSProperties => ({ ['--d' as string]: `${delay + n}ms` })
   return (
-    <span
-      key={playKey}
-      className="inline-block text-2xl"
-      style={{
-        animation: `cross-spin-once ${CROSS_DURATION}ms cubic-bezier(0.34, 1.56, 0.64, 1) ${startDelay}ms both`,
-      }}
-    >
-      {icon}
-    </span>
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" overflow="visible">
+      <rect x="4.25" y="5.75" width="15.5" height="14" rx="2.65" stroke={C} strokeOpacity="0.85" strokeWidth="1.5" />
+      <rect x="3.8" y="9.1" width="16.4" height="1.5" fill={C} fillOpacity="0.55" />
+      <rect className="bi-draw bi-ring" style={d(0)} x="7.45" y="3.2" width="1.5" height="3.4" rx="0.75" fill={C} />
+      <rect className="bi-draw bi-ring" style={d(80)} x="15.05" y="3.2" width="1.5" height="3.4" rx="0.75" fill={C} />
+      <rect className="bi-draw bi-pop" style={d(180)} x="6.6" y="12.2" width="2.8" height="2.8" rx="1" fill={C} fillOpacity="0.38" />
+      <rect className="bi-draw bi-pop" style={d(250)} x="10.6" y="12.2" width="2.8" height="2.8" rx="1" fill={C} fillOpacity="0.5" />
+      <rect className="bi-draw bi-pop" style={d(320)} x="14.6" y="12.2" width="2.8" height="2.8" rx="1" fill={C} fillOpacity="0.62" />
+      <rect className="bi-draw bi-pop" style={d(390)} x="6.6" y="16" width="2.8" height="2.8" rx="1" fill={C} fillOpacity="0.75" />
+      <rect className="bi-draw bi-pop" style={d(460)} x="10.6" y="16" width="2.8" height="2.8" rx="1" fill={ORANGE} />
+    </svg>
   )
 }
+
+const ICONS = [BarsIcon, BenchmarkIcon, CalendarIcon]
 
 export default function Features() {
   const { t } = useLanguage()
@@ -74,14 +68,12 @@ export default function Features() {
   const gridRef = useRef<HTMLDivElement>(null)
   const [visible, setVisible] = useState(false)
   const [playKeys, setPlayKeys] = useState([0, 0, 0])
-  // While true, icon start delays follow the initial cross-card relay timing.
-  // Once any card is replayed via hover, that card switches to its own quick, local timing.
-  const [relaying, setRelaying] = useState([true, true, true])
+  // Mientras es true el ícono espera su turno en la cadena de entrada; tras un hover reproduce sin espera.
+  const [intro, setIntro] = useState([true, true, true])
 
   useEffect(() => {
     const el = gridRef.current
     if (!el) return
-
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -90,7 +82,7 @@ export default function Features() {
           observer.disconnect()
         }
       },
-      { threshold: 0.3 }
+      { threshold: 0.3 },
     )
     observer.observe(el)
     return () => observer.disconnect()
@@ -99,57 +91,55 @@ export default function Features() {
   const replay = (index: number) => {
     if (!visible) return
     setPlayKeys((prev) => prev.map((k, i) => (i === index ? k + 1 : k)))
-    setRelaying((prev) => prev.map((r, i) => (i === index ? false : r)))
-  }
-
-  const startDelayFor = (index: number) => {
-    if (relaying[index]) {
-      return index === 0 ? GRID_RELAY_START : index === 1 ? CLOCK_RELAY_START : CROSS_RELAY_START
-    }
-    return APPEAR_DURATION
+    setIntro((prev) => prev.map((v, i) => (i === index ? false : v)))
   }
 
   return (
     <section id="features" className="px-gutter py-24 sm:py-32">
       <div className="mx-auto max-w-site">
-        <div className="mb-16 text-center">
+        <div className="mb-12 text-center sm:mb-16">
           <h2 className="font-display text-4xl font-normal tracking-tight text-on-dark-primary sm:text-5xl lg:text-[48px] lg:leading-[56px] lg:tracking-[-0.96px]">{t.features.heading}</h2>
           <p className="mt-5 font-sans text-lg text-on-dark-secondary lg:text-body">
             {t.features.subheading}
           </p>
         </div>
 
-        <div ref={gridRef} className="grid grid-cols-1 gap-6 md:grid-cols-3">
-          {features.map((feature, index) => (
-            <div
-              key={index}
-              onMouseEnter={() => replay(index)}
-              className="min-h-[300px] rounded-pillar-card border border-slate-700/70 p-8 transition hover:-translate-y-1 hover:border-slate-500"
-            >
-              <div
-                className="mb-7 flex h-12 w-12 items-center justify-center rounded-badge bg-slate-700/70 text-icon-blue-gray"
-                style={
-                  visible
-                    ? { animation: `icon-badge-appear ${APPEAR_DURATION}ms cubic-bezier(0.34, 1.56, 0.64, 1) both` }
-                    : { opacity: 0 }
-                }
+        <div ref={gridRef} className="grid grid-cols-1 gap-4 md:grid-cols-3 lg:gap-5">
+          {features.map((feature, index) => {
+            const Icon = ICONS[index]
+            const iconDelay = intro[index] ? 500 + index * STAGGER : 0
+            return (
+              <article
+                key={index}
+                onMouseEnter={() => replay(index)}
+                className="group relative flex flex-col gap-6 rounded-[20px] border border-[#61ade6]/50 p-6 shadow-[0_30px_40px_0_rgba(79,69,219,0.10)] transition duration-300 hover:-translate-y-1 hover:border-[#61ade6]/80 hover:shadow-[0_30px_50px_0_rgba(79,69,219,0.22)] sm:p-8 md:gap-8 md:p-6 lg:p-8"
+                style={visible ? { animation: 'fade-slide-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both', animationDelay: `${index * STAGGER}ms` } : { opacity: 0 }}
               >
-                {index === 0 ? (
-                  <GridIcon playKey={playKeys[0]} startDelay={startDelayFor(0)} />
-                ) : index === 1 ? (
-                  <ClockIcon playKey={playKeys[1]} startDelay={startDelayFor(1)} />
-                ) : (
-                  <CrossIcon icon={feature.icon} playKey={playKeys[2]} startDelay={startDelayFor(2)} />
-                )}
-              </div>
-              <h3 className="mb-4 font-sans text-h3 font-medium text-on-dark-primary">
-                {feature.title}
-              </h3>
-              <p className="font-sans leading-6 text-on-dark-secondary lg:text-body">
-                {feature.description}
-              </p>
-            </div>
-          ))}
+                {/* Vidrio */}
+                <div aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-[20px] bg-gradient-to-b from-white/5 to-white/[0.012] backdrop-blur-[7px]" />
+                <div aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-[inherit] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)]" />
+
+                {/* Ícono */}
+                <div className="relative flex size-14 shrink-0 items-center justify-center overflow-clip rounded-2xl border border-white/[0.12] shadow-[0_10px_24px_-12px_rgba(97,173,230,0.45)]">
+                  <div aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-2xl bg-gradient-to-b from-white/10 to-white/[0.03]" />
+                  <span key={playKeys[index]} className="relative flex">
+                    <Icon delay={visible ? iconDelay : 0} />
+                  </span>
+                  <div aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-[inherit] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.12)]" />
+                </div>
+
+                {/* Texto */}
+                <div className="relative flex flex-col gap-3 [word-break:break-word]">
+                  <h3 className="font-sans text-[22px] font-semibold leading-[1.15] tracking-[-0.02em] text-[#f4f1f1] lg:text-[26px]">
+                    {feature.title}
+                  </h3>
+                  <p className="font-sans text-[15px] leading-[1.6] text-[#b4b8cc] lg:text-base">
+                    {feature.description}
+                  </p>
+                </div>
+              </article>
+            )
+          })}
         </div>
       </div>
     </section>

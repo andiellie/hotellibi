@@ -22,14 +22,16 @@ const LOGOS = LOGO_FILES.map((file) => ({
 export default function LogoCarousel() {
   return (
     <div className="logo-carousel">
-      <div className="logo-carousel-track">
-        {[...LOGOS, ...LOGOS].map(({ src }, index) => (
-          <span key={index} className="logo-carousel-slot">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={src} alt="" className="logo-carousel-logo" loading="lazy" />
-          </span>
-        ))}
-      </div>
+      {[0, 1].map((copy) => (
+        <div key={copy} className="logo-carousel-group" aria-hidden={copy === 1}>
+          {LOGOS.map(({ src }) => (
+            <span key={src} className="logo-carousel-slot">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={src} alt="" className="logo-carousel-logo" loading="lazy" />
+            </span>
+          ))}
+        </div>
+      ))}
     </div>
   )
 }

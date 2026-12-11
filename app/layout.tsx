@@ -5,6 +5,7 @@ import "@fontsource-variable/inter";
 import "./globals.css";
 import { LanguageProvider } from "@/lib/i18n/LanguageProvider";
 import Preloader from "@/components/ui/Preloader";
+import { SITE_URL } from "@/lib/site";
 
 const neueHaas = localFont({
   src: [
@@ -33,6 +34,7 @@ const daysOne = localFont({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "HotelliBI | Control total de tu hotel",
   description: "Inteligencia comercial para tomar mejores decisiones hoteleras.",
 };

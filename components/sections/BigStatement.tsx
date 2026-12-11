@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import ScrambleText from '@/components/ui/ScrambleText'
 import { useLanguage } from '@/lib/i18n/LanguageProvider'
 
 export default function BigStatement() {
@@ -34,11 +35,8 @@ export default function BigStatement() {
         <span className={`block ${visible ? 'statement-blur-in' : 'opacity-0'}`}>
           {t.bigStatement.line1}
         </span>
-        <span
-          className={`block ${visible ? 'statement-blur-in' : 'opacity-0'}`}
-          style={{ animationDelay: '200ms' }}
-        >
-          {t.bigStatement.line2}
+        <span className="block">
+          <ScrambleText text={t.bigStatement.line2} play={visible} delay={300} />
         </span>
       </h2>
     </section>

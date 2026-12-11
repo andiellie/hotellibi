@@ -241,54 +241,60 @@ section[id] { scroll-margin-top: 6rem; }
 
 .footer-rule { border-top: 1px solid rgba(148, 163, 184, .18); }
 
+/* Carrusel de logos — propiedades copiadas de animaapp.com (.logos-bar-items):
+   logos a altura fija 24px (19px ≤1024, 17px ≤768) y ancho auto, 80px entre logos,
+   dos grupos idénticos que se deslizan 30s linear infinite, degradado lateral al 15%. */
 .logo-carousel {
+  --logo-h: 32px;
+  --logo-gap: 80px;
   position: relative;
-  overflow: hidden;
-  padding: 1rem 0;
-  /* Degradado lateral: los logos se desvanecen hacia los márgenes */
-  mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent);
-}
-
-.logo-carousel-track {
   display: flex;
-  align-items: center;
-  width: max-content;
-  gap: 3rem;
-  animation: logo-scroll 30s linear infinite;
+  overflow: hidden;
+  gap: var(--logo-gap);
+  padding: 1rem 0;
+  mask-image: linear-gradient(to right, transparent, #000 15%, #000 85%, transparent);
 }
 
-.logo-carousel:hover .logo-carousel-track {
-  animation-play-state: paused;
+.logo-carousel-group {
+  display: flex;
+  flex: none;
+  align-items: center;
+  min-width: calc(100% - var(--logo-gap));
+  gap: var(--logo-gap);
+  animation: logo-scroll 30s linear infinite;
 }
 
 .logo-carousel-slot {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 2.75rem;
   flex: none;
-}
-
-@media (min-width: 640px) {
-  .logo-carousel-slot {
-    height: 3.75rem;
-  }
+  align-items: center;
 }
 
 .logo-carousel-logo {
-  height: 100%;
+  height: var(--logo-h);
   width: auto;
-  max-width: 7rem;
-  object-fit: contain;
-  object-position: center;
   opacity: 0.85;
   filter: grayscale(1) brightness(3);
 }
 
-@media (min-width: 640px) {
-  .logo-carousel-logo {
-    max-width: 9.5rem;
-  }
+@media (max-width: 1024px) { .logo-carousel { --logo-h: 26px; } }
+@media (max-width: 768px) { .logo-carousel { --logo-h: 24px; } }
+
+/* ---- Cards de beneficios (Features) — íconos animados, Figma "Glass cards" ----
+   Rest → Active en 0.7s ease-out. Se dibujan al entrar en pantalla y otra vez al hacer hover. */
+.bi-draw { animation-duration: 0.7s; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); animation-fill-mode: both; animation-delay: var(--d, 0ms); transform-box: fill-box; }
+.bi-bar { transform-origin: 50% 100%; animation-name: bi-grow-y; }
+.bi-pop { transform-origin: 50% 50%; animation-name: bi-pop; }
+.bi-line { transform-origin: 0% 50%; animation-name: bi-grow-x; }
+.bi-ring { transform-origin: 50% 50%; animation-name: bi-ring; }
+
+@keyframes bi-grow-y { from { transform: scaleY(0.02); } to { transform: scaleY(1); } }
+@keyframes bi-grow-x { from { transform: scaleX(0.02); } to { transform: scaleX(1); } }
+@keyframes bi-pop { from { transform: scale(0.02); } to { transform: scale(1); } }
+@keyframes bi-ring { from { transform: translateY(1.7px) scaleY(0.03); } to { transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .bi-draw { animation: none; }
 }
 
 @keyframes icon-badge-appear {
@@ -338,11 +344,11 @@ section[id] { scroll-margin-top: 6rem; }
 
 @keyframes logo-scroll {
   from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+  to { transform: translateX(calc(-100% - var(--logo-gap))); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .logo-carousel-track { animation: none; }
+  .logo-carousel-group { animation: none; }
 }
 
 @keyframes fade-slide-up {

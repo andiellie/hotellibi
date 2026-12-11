@@ -16,7 +16,7 @@ export type Translations = {
   features: {
     heading: string
     subheading: string
-    items: { icon: string; title: string; description: string }[]
+    items: { title: string; description: string }[]
   }
   dashboardTour: {
     heading: string
@@ -136,21 +136,19 @@ export const translations: Record<Language, Translations> = {
         'Tomá el control de tu ocupación y tarifa promedio sin pelearte con hojas de cálculo ni presupuestos irreales.',
       items: [
         {
-          icon: '▦',
-          title: 'Todo en un panel',
+          title: 'Cómo viene tu mes',
           description:
-            'Ocupación, tarifas y métricas de tu PMS en un mismo lugar, actualizadas sin exportar nada.',
+            'Ocupación, ADR, RevPAR y revenue del mes contra el mismo mes del año pasado, en una sola pantalla.',
         },
         {
-          icon: '◷',
-          title: 'Reportes que se arman solos',
+          title: 'Tu hotel contra el mercado',
           description:
-            'HotelliBI junta y ordena los datos por vos. Las horas que hoy pasás armando planillas vuelven a tu agenda.',
+            'Tu ocupación y tu tarifa frente a tu comp set, para saber si estás vendiendo bien o dejando plata sobre la mesa.',
         },
         {
-          icon: '✣',
-          title: 'Listos para compartir',
-          description: 'Gráficos claros para la reunión del lunes y un reporte semanal que llega a tu correo sin que lo pidas.',
+          title: 'El pickup, día a día',
+          description:
+            'La línea de tiempo muestra cómo se fue llenando cada fecha, para ajustar precios a tiempo y no al cierre del mes.',
         },
       ],
     },
@@ -213,8 +211,8 @@ export const translations: Record<Language, Translations> = {
       cta: 'Agendá tu demo',
     },
     demoBooking: {
-      titleBold: 'Dejá de perder tiempo',
-      titleNormal: 'armando reportes a mano',
+      titleBold: 'Cada lunes, tu hotel',
+      titleNormal: 'en un reporte listo para decidir',
       description:
         'En la demo te mostramos cómo HotelliBI se conecta a tu PMS y qué reporte te va a llegar cada semana.',
       checklist: [
@@ -304,20 +302,19 @@ export const translations: Record<Language, Translations> = {
         'Take control of your occupancy and average rate without fighting spreadsheets or unrealistic budgets.',
       items: [
         {
-          icon: '▦',
-          title: 'Everything in one view',
+          title: 'How your month is going',
           description:
-            'Occupancy, rates and your PMS metrics in one place, kept up to date without exporting anything.',
+            'Occupancy, ADR, RevPAR and revenue for the month against the same month last year, on a single screen.',
         },
         {
-          icon: '◷',
-          title: 'Reports that build themselves',
-          description: 'HotelliBI gathers and cleans the data for you. The hours you spend on spreadsheets go back on your calendar.',
+          title: 'Your hotel against the market',
+          description:
+            'Your occupancy and rate against your comp set, so you know whether you are selling well or leaving money on the table.',
         },
         {
-          icon: '✣',
-          title: 'Ready to share',
-          description: 'Clear charts for the Monday meeting and a weekly report that reaches your inbox on its own.',
+          title: 'Pickup, day by day',
+          description:
+            'The timeline shows how each date filled up, so you can adjust prices in time and not at month end.',
         },
       ],
     },
@@ -380,8 +377,8 @@ export const translations: Record<Language, Translations> = {
       cta: 'Book your demo',
     },
     demoBooking: {
-      titleBold: 'Stop losing hours',
-      titleNormal: 'building reports by hand',
+      titleBold: 'Every Monday, your hotel',
+      titleNormal: 'in a report ready to act on',
       description:
         'In the demo we show you how HotelliBI connects to your PMS and what report you will get every week.',
       checklist: [

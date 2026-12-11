@@ -1,0 +1,9 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Icon/Animated/Bars">
+<rect id="Axis/Base" x="3.5" y="19.75" width="17" height="1.5" rx="0.75" fill="#C9D3EA" fill-opacity="0.45"/>
+<rect id="Bar/1" x="4.5" y="14" width="3.4" height="6" rx="1.3" fill="#C9D3EA" fill-opacity="0.38"/>
+<rect id="Bar/2" x="10.3" y="10.5" width="3.4" height="9.5" rx="1.3" fill="#C9D3EA" fill-opacity="0.62"/>
+<rect id="Bar/3" x="16.1" y="6.5" width="3.4" height="13.5" rx="1.3" fill="#E68125"/>
+<circle id="Marker/Ping" cx="17.8" cy="3.6" r="1.5" fill="#E68125"/>
+</g>
+</svg>
