@@ -76,7 +76,7 @@ export default function DashboardTour() {
         </h2>
         <p className="mt-5 max-w-2xl font-sans text-lg text-on-dark-secondary lg:text-body">{d.body}</p>
 
-        <div ref={trackRef} className="tour-track" style={{ height: `${N * 100}vh` }}>
+        <div ref={trackRef} className="tour-track" style={{ height: `calc(${N * 100}vh / var(--ui-zoom))` }}>
           <div className="tour-pin">
             <div className="tour-copy">
               <div className="tour-count" aria-hidden="true">

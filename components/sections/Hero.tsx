@@ -10,7 +10,7 @@ export default function Hero() {
   const { t } = useLanguage()
   const preloaderDone = usePreloaderDone()
   return (
-    <section id="hero" className="relative isolate flex min-h-svh flex-col justify-center px-gutter pb-12 pt-[96px] text-center">
+    <section id="hero" className="relative isolate flex min-h-[calc(100svh/var(--ui-zoom))] flex-col justify-center px-gutter pb-12 pt-[96px] text-center">
       <HeroBackground />
       <div className="mx-auto w-full max-w-site">
         <BlurText
