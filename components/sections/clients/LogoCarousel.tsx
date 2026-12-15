@@ -30,7 +30,7 @@ export default function LogoCarousel() {
           {LOGOS.map(({ src, scale }) => (
             <span key={src} className="logo-carousel-slot">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={src} alt="" className="logo-carousel-logo" style={{ ['--s' as string]: scale }} loading="lazy" />
+              <img src={src} alt="" className="logo-carousel-logo" style={{ ['--s' as string]: scale }} loading="eager" decoding="async" />
             </span>
           ))}
         </div>

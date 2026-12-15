@@ -212,9 +212,9 @@ export const translations: Record<Language, Translations> = {
       {
         quote:
           'Antes tardaba horas armando planillas para comparar la ocupación y la tarifa contra el año anterior. Con hotelliBI abro el dashboard un lunes a la mañana y ya tengo todo el panorama: ocupación, ADR, RevPAR y cómo estamos parados frente a la competencia. Automatizamos algo que nos consumía medio día por semana y ahora tomamos decisiones de tarifa mucho más rápido.',
-        name: 'Martín Ibáñez',
-        role: 'Gerente General, Hotel Plaza Central',
-        initials: 'MI',
+        name: 'Ezequiel',
+        role: 'Gerente, Hotel Plaza Canning',
+        initials: 'E',
       },
       {
         quote:
@@ -397,9 +397,9 @@ export const translations: Record<Language, Translations> = {
       {
         quote:
           "I used to spend hours building spreadsheets just to compare occupancy and rate against last year. With hotelliBI I open the dashboard on a Monday morning and I already have the full picture: occupancy, ADR, RevPAR, and where we stand against the competition. We automated something that used to eat up half a day every week, and now we make pricing decisions much faster.",
-        name: 'Martín Ibáñez',
-        role: 'General Manager, Hotel Plaza Central',
-        initials: 'MI',
+        name: 'Ezequiel',
+        role: 'Manager, Hotel Plaza Canning',
+        initials: 'E',
       },
       {
         quote:

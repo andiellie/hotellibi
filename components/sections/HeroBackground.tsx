@@ -76,20 +76,24 @@ export default function HeroBackground() {
             </linearGradient>
 
             <filter id="hero-line-glow" x="-10%" y="-50%" width="120%" height="200%">
-              <feGaussianBlur stdDeviation="7" />
+              <feGaussianBlur stdDeviation="14" />
+            </filter>
+            {/* El trazo central también se difumina: la línea se ve como luz, no como un filo */}
+            <filter id="hero-line-soft" x="-10%" y="-100%" width="120%" height="300%">
+              <feGaussianBlur stdDeviation="3.5" />
             </filter>
           </defs>
 
           {/* Línea azul */}
           <g className="hero-line hero-line--blue">
-            <path className="hero-line__glow" d="M-80 230 C 420 225, 900 175, 1520 20" stroke="url(#hero-line-blue)" strokeWidth="10" filter="url(#hero-line-glow)" opacity="0.6" />
-            <path d="M-80 230 C 420 225, 900 175, 1520 20" stroke="url(#hero-line-blue)" strokeWidth="1.5" />
+            <path className="hero-line__glow" d="M-80 230 C 420 225, 900 175, 1520 20" stroke="url(#hero-line-blue)" strokeWidth="16" filter="url(#hero-line-glow)" opacity="0.6" />
+            <path d="M-80 230 C 420 225, 900 175, 1520 20" stroke="url(#hero-line-blue)" strokeWidth="2.5" filter="url(#hero-line-soft)" />
           </g>
 
           {/* Línea rojo → naranja */}
           <g className="hero-line hero-line--warm">
-            <path className="hero-line__glow" d="M160 320 C 600 305, 1020 255, 1520 110" stroke="url(#hero-line-warm)" strokeWidth="10" filter="url(#hero-line-glow)" opacity="0.55" />
-            <path d="M160 320 C 600 305, 1020 255, 1520 110" stroke="url(#hero-line-warm)" strokeWidth="1.5" />
+            <path className="hero-line__glow" d="M160 320 C 600 305, 1020 255, 1520 110" stroke="url(#hero-line-warm)" strokeWidth="16" filter="url(#hero-line-glow)" opacity="0.55" />
+            <path d="M160 320 C 600 305, 1020 255, 1520 110" stroke="url(#hero-line-warm)" strokeWidth="2.5" filter="url(#hero-line-soft)" />
           </g>
         </svg>
       </div>

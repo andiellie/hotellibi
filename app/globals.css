@@ -303,8 +303,8 @@ section[id] { scroll-margin-top: 6rem; }
    logos a altura fija 24px (19px ≤1024, 17px ≤768) y ancho auto, 80px entre logos,
    dos grupos idénticos que se deslizan 30s linear infinite, degradado lateral al 15%. */
 .logo-carousel {
-  --logo-h: 50px;
-  --logo-gap: 80px;
+  --logo-h: 66px; /* 0.75 de zoom de escritorio: se ve ≈50px */
+  --logo-gap: 112px;
   position: relative;
   display: flex;
   overflow: hidden;
@@ -335,7 +335,7 @@ section[id] { scroll-margin-top: 6rem; }
   filter: grayscale(1) brightness(3);
 }
 
-@media (max-width: 1024px) { .logo-carousel { --logo-h: 41px; } }
+@media (max-width: 1023px) { .logo-carousel { --logo-h: 41px; --logo-gap: 80px; } }
 @media (max-width: 768px) { .logo-carousel { --logo-h: 34px; } }
 
 /* ---- Cards de beneficios (Features) — íconos animados, Figma "Glass cards" ----
@@ -997,6 +997,9 @@ body:has(.preloader:not(.preloader--exit)) .logo-letter--bar {
 }
 
 .orbit-glow {
+  /* El naranja oficial (--color-cta-orange #ff8f29) se mantiene; el rojo que lo acompañaba
+     se reemplaza por un naranja quemado, para que el degradado no caiga en rojo. */
+  --color-cta-red: #c4500f;
   --orbit-gradient: conic-gradient(
     from var(--orbit-angle),
     transparent 0deg,
@@ -1053,7 +1056,7 @@ body:has(.preloader:not(.preloader--exit)) .logo-letter--bar {
     135deg,
     rgba(34, 48, 102, 0.5) 0%,
     rgba(12, 16, 36, 0.5) 55%,
-    rgba(58, 26, 30, 0.45) 100%
+    rgba(52, 26, 14, 0.45) 100%
   );
   backdrop-filter: blur(14px) saturate(160%);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), inset 0 -1px 0 rgba(255, 255, 255, 0.03);
@@ -1095,6 +1098,7 @@ body:has(.preloader:not(.preloader--exit)) .logo-letter--bar {
 .tour-track { position: relative; margin-top: 2.5rem; }
 .tour-pin {
   position: sticky; top: 0; height: calc(100vh / var(--ui-zoom)); height: calc(100svh / var(--ui-zoom));
+  padding-top: 72px; /* alto del navbar (54px × 1/0.75): centra en el área visible bajo el navbar */
   display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.5fr);
   gap: clamp(24px, 4vw, 64px); align-items: center;
 }
@@ -1166,9 +1170,10 @@ body:has(.preloader:not(.preloader--exit)) .logo-letter--bar {
 }
 .gw-chip {
   position: absolute; left: 16px; top: 20px; display: flex; align-items: center; gap: 6px; padding: 4px 10px 4px 5px;
-  border-radius: 99px; background: #c4b5fd; color: #1b1340; font-size: 12px; font-weight: 600; white-space: nowrap;
+  border-radius: 99px; background: #1a2a7a; color: #fff; font-size: 12px; font-weight: 600; white-space: nowrap;
+  border: 1px solid rgba(255, 255, 255, 0.18); box-shadow: 0 6px 18px rgba(10, 20, 90, 0.5);
 }
-.gw-chip i { width: 16px; height: 16px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #7c6cf0 60%); display: block; }
+.gw-chip i { width: 18px; height: 18px; border-radius: 50%; background: #000 url(/images/chip-logo.png) center / cover no-repeat; display: block; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25); }
 .gw-tip {
   position: absolute; left: 0; top: 0; max-width: 220px; padding: 10px 14px; border-radius: 12px;
   background: #0b1030; color: #f4f1f1; font-size: 13px; font-weight: 600; line-height: 1.3;
@@ -1197,7 +1202,7 @@ body:has(.preloader:not(.preloader--exit)) .logo-letter--bar {
 .gw-guide button:focus-visible { outline: 2px solid #61ade6; outline-offset: 2px; }
 
 @media (max-width: 900px) {
-  .tour-pin { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; align-content: start; padding-top: 72px; gap: 18px; }
+  .tour-pin { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; align-content: center; padding-block: 72px 0; gap: 18px; }
   .gw { order: -1; }
   .tour-copy { min-height: 0; }
   .tour-steps { min-height: 190px; }
@@ -1206,7 +1211,7 @@ body:has(.preloader:not(.preloader--exit)) .logo-letter--bar {
   .tour-dots { margin-top: 10px; }
   .gw-guide { font-size: 12px; gap: 8px; }
   .gw-chip { display: none; }
-  .tour-pin { padding-top: 64px; gap: 12px; }
+  .tour-pin { padding-block: 64px 0; gap: 12px; }
   .tour-pin .gw-view { height: min(46svh, 520px); }
 }
 @media (max-width: 480px) {
