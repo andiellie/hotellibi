@@ -116,15 +116,15 @@ function Dashboard({ run, still, tags }: { run: boolean; still: boolean; tags: s
           <div className="reel-chart__head">
             <span>Occupancy</span>
             <span className="reel-chart__legend">
-              <span><b style={{ background: '#E68125' }} />Dec 2026</span>
-              <span><b style={{ background: '#CFD6E0' }} />Dec 2025</span>
+              <span><b style={{ background: '#f2764a' }} />Dec 2026</span>
+              <span><b style={{ background: '#b4c4d0' }} />Dec 2025</span>
             </span>
           </div>
           <div className="reel-chart__bars">
             {BARS.map(([prev, cur], i) => (
               <span key={i} className="reel-day" style={{ ['--i' as string]: i }}>
-                <span className="reel-bar" style={{ height: `${prev}%`, background: '#CFD6E0' }} />
-                <span className="reel-bar" style={{ height: `${cur}%`, background: '#E68125' }} />
+                <span className="reel-bar reel-bar--cmp" style={{ height: `${prev}%` }} />
+                <span className="reel-bar reel-bar--cur" style={{ height: `${cur}%` }} />
               </span>
             ))}
           </div>
@@ -238,11 +238,6 @@ export default function ReelPreloader() {
 
       <button ref={skipRef} type="button" onClick={finish} className="reel-skip">
         {p.skip}
-        <span className="reel-skip__icon" aria-hidden="true">
-          <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M3 3l5 5-5 5M9 3l5 5-5 5" />
-          </svg>
-        </span>
       </button>
       <div aria-hidden="true" className="reel-progress" style={{ animationDuration: `${total}ms` }} />
     </div>

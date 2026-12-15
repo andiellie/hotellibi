@@ -108,6 +108,15 @@ export type Translations = {
     bens: string
     partnerAccess: string
     rights: string
+    faq: string
+  }
+  faqPage: {
+    title: string
+    intro: string
+    backHome: string
+    items: { q: string; a: string }[]
+    ctaTitle: string
+    ctaButton: string
   }
   legalPage: {
     privacyTab: string
@@ -137,7 +146,7 @@ export const translations: Record<Language, Translations> = {
       caption: 'Ocupación: cuántas habitaciones vendiste.',
       captions: ['Ocupación: cuántas habitaciones vendiste.', 'Tarifa: a cuánto vendiste cada una.', 'Barras: cada día, contra el año pasado.'],
       tags: ['Ocupación', 'Tarifa', 'Cada día'],
-      scene3: ['Tu café todavía humea.', 'Y ya sabés cómo amaneció', 'tu hotel.'],
+      scene3: ['Y ya sabés cómo amaneció', 'tu hotel.'],
     },
     hero: {
       title: 'Los números de tu hotel, en un solo lugar.',
@@ -283,6 +292,44 @@ export const translations: Record<Language, Translations> = {
       bens: 'BENS',
       partnerAccess: 'Acceso para socios',
       rights: '© 2026 HotelliBI. Todos los derechos reservados.',
+      faq: 'Preguntas frecuentes',
+    },
+    faqPage: {
+      title: 'Preguntas frecuentes',
+      intro: 'Lo que más nos preguntan los hoteles antes de empezar. Si tu duda no está acá, escribinos.',
+      backHome: 'Volver al inicio',
+      items: [
+        {
+          q: '¿Qué es HotelliBI?',
+          a: 'Es una plataforma que se conecta a tu PMS y te muestra la ocupación, el ADR y el RevPAR de tu hotel en una sola pantalla. Además, cada semana te llega un reporte por correo sin que tengas que armarlo.',
+        },
+        {
+          q: '¿Qué números voy a ver?',
+          a: 'Ocupación, ADR, RevPAR y revenue del mes, comparados contra el mismo mes del año pasado. También ves la ocupación día por día y el pickup en una línea de tiempo, para entender cómo se fue llenando cada fecha.',
+        },
+        {
+          q: '¿Cómo se conecta con mi hotel?',
+          a: 'HotelliBI se conecta a tu PMS. En el formulario de demo nos contás cuál usás y, en la reunión, te explicamos cómo sería la conexión en tu caso.',
+        },
+        {
+          q: '¿Puedo compararme con la competencia?',
+          a: 'Sí. Podés medir tu ocupación y tu tarifa contra un comp set: hay conjuntos predefinidos, como Argentina o CABA, para saber si estás vendiendo bien o dejando plata sobre la mesa.',
+        },
+        {
+          q: '¿Cuándo llega el reporte?',
+          a: 'Cada semana, en tu correo. La idea es que arranques el lunes con el panorama del hotel ya listo para decidir.',
+        },
+        {
+          q: '¿Los datos de mi hotel son míos?',
+          a: 'Sí. Los datos operativos que conectás son de tu propiedad, los usamos solo para generar los reportes de tu cuenta y no los vendemos ni los compartimos con terceros con fines publicitarios. Más detalle en la Política de Privacidad.',
+        },
+        {
+          q: '¿Cómo pido una demo?',
+          a: 'Completá el formulario de la página con tu nombre, tu correo corporativo y el PMS que usás. Nos ponemos en contacto para agendar la demo.',
+        },
+      ],
+      ctaTitle: '¿Querés verlo con los datos de tu hotel?',
+      ctaButton: 'Agendá tu demo',
     },
     legalPage: {
       privacyTab: 'Política de Privacidad',
@@ -322,7 +369,7 @@ export const translations: Record<Language, Translations> = {
       caption: 'Occupancy: how many rooms you sold.',
       captions: ['Occupancy: how many rooms you sold.', 'Rate: how much you sold each one for.', 'Bars: every day, against last year.'],
       tags: ['Occupancy', 'Rate', 'Every day'],
-      scene3: ['Your coffee is still steaming.', 'And you already know how', 'your hotel woke up.'],
+      scene3: ['And you already know how', 'your hotel woke up.'],
     },
     hero: {
       title: "Your hotel's numbers, all in one place.",
@@ -468,6 +515,44 @@ export const translations: Record<Language, Translations> = {
       bens: 'BENS',
       partnerAccess: 'Partner access',
       rights: '© 2026 HotelliBI. All rights reserved.',
+      faq: 'FAQ',
+    },
+    faqPage: {
+      title: 'Frequently asked questions',
+      intro: 'What hotels ask us most before getting started. If your question is not here, write to us.',
+      backHome: 'Back to home',
+      items: [
+        {
+          q: 'What is HotelliBI?',
+          a: 'A platform that connects to your PMS and shows your hotel’s occupancy, ADR and RevPAR on a single screen. Every week it also sends you a report by email, with no spreadsheets to build.',
+        },
+        {
+          q: 'Which numbers will I see?',
+          a: 'Occupancy, ADR, RevPAR and revenue for the month, compared with the same month last year. You also see day-by-day occupancy and pickup on a timeline, to understand how each date filled up.',
+        },
+        {
+          q: 'How does it connect to my hotel?',
+          a: 'HotelliBI connects to your PMS. In the demo form you tell us which one you use, and in the meeting we walk you through how the connection would work for you.',
+        },
+        {
+          q: 'Can I compare myself with the competition?',
+          a: 'Yes. You can measure your occupancy and rate against a comp set. There are predefined sets, such as Argentina or CABA, so you know whether you are selling well or leaving money on the table.',
+        },
+        {
+          q: 'When does the report arrive?',
+          a: 'Every week, by email. The idea is to start your Monday with the hotel’s picture ready to act on.',
+        },
+        {
+          q: 'Is my hotel’s data mine?',
+          a: 'Yes. The operating data you connect is yours. We use it only to generate your account’s reports, and we do not sell it or share it with third parties for advertising. More detail in the Privacy Policy.',
+        },
+        {
+          q: 'How do I request a demo?',
+          a: 'Fill in the form on the page with your name, corporate email and the PMS you use. We will get in touch to schedule the demo.',
+        },
+      ],
+      ctaTitle: 'Want to see it with your hotel’s data?',
+      ctaButton: 'Book your demo',
     },
     legalPage: {
       privacyTab: 'Privacy Policy',

@@ -13,8 +13,9 @@ export default function Footer() {
           <div>
             <h4 className="mb-3 text-xs font-bold tracking-widest text-on-dark-muted">{f.menu}</h4>
             <ul className="space-y-2 text-caption font-medium text-footer-link">
-              <li><a href="#features" className="transition-colors duration-200 hover:text-white focus-visible:text-white">{t.nav.features}</a></li>
-              <li><a href="#demo" className="transition-colors duration-200 hover:text-white focus-visible:text-white">{f.bookDemo}</a></li>
+              <li><a href="/#features" className="transition-colors duration-200 hover:text-white focus-visible:text-white">{t.nav.features}</a></li>
+              <li><a href="/#demo" className="transition-colors duration-200 hover:text-white focus-visible:text-white">{f.bookDemo}</a></li>
+              <li><a href="/preguntas-frecuentes" className="transition-colors duration-200 hover:text-white focus-visible:text-white">{f.faq}</a></li>
               <li><a href="/legal?tab=privacidad" className="transition-colors duration-200 hover:text-white focus-visible:text-white">{f.privacy}</a></li>
               <li><a href="/legal?tab=terminos" className="transition-colors duration-200 hover:text-white focus-visible:text-white">{f.terms}</a></li>
             </ul>
