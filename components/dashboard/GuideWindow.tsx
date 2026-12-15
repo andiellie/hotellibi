@@ -16,6 +16,7 @@ export type GuideFrame = {
   cursor: string // data-guide donde se apoya el cursor
   tip: string
   zoom?: number // solo pantallas anchas
+  tipAbove?: boolean // globo encima del cursor (cuando debajo hay un menú animado)
 }
 
 type Rect = { x: number; y: number; w: number; h: number }
@@ -103,7 +104,9 @@ export default function GuideWindow({ frame, children, paused, onTogglePause, la
     let x = cursor.x + (narrow ? 34 : 112)
     if (x + tw > W - 8) x = cursor.x - tw - 14
     x = Math.max(8, Math.min(W - tw - 8, x))
-    const y = Math.min(H - th - 8, Math.max(8, cursor.y + 12))
+    const y = frame.tipAbove
+      ? Math.max(8, cursor.y - th - 10)
+      : Math.min(H - th - 8, Math.max(8, cursor.y + 12))
 
     setGeo({ cam: `translate(${tx}px, ${ty}px) scale(${sc})`, rings, badges, cursor, tip: { x, y } })
   }, [frame])

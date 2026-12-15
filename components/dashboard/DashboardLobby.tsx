@@ -1,4 +1,6 @@
-import type { ReactNode } from 'react'
+'use client'
+
+import { useEffect, useState, type ReactNode } from 'react'
 import { MONTHS, TODAY, WEEKEND_DAYS, type DashboardState } from '@/lib/dashboard-demo'
 
 // Réplica estática del "Lobby" de HotelliBI (Figma "Dashboard/Lobby" + "Dashboard/Lobby/Responsive").
@@ -13,9 +15,11 @@ type Props = {
   chartOverlay?: ReactNode
   /** Capa opcional debajo de "Compare with" (menú de sets) */
   filtersOverlay?: ReactNode
+  /** Reproduce la animación de cambio de propiedad (abre el menú y elige otra) */
+  propertyDemo?: boolean
 }
 
-export default function DashboardLobby({ state, chartOverlay, filtersOverlay }: Props) {
+export default function DashboardLobby({ state, chartOverlay, filtersOverlay, propertyDemo = false }: Props) {
   const days = Array.from({ length: 31 }, (_, i) => i + 1)
   return (
     <div className="dl-c" aria-hidden="true">
@@ -34,7 +38,7 @@ export default function DashboardLobby({ state, chartOverlay, filtersOverlay }: 
       <div className="dl-filters" data-guide="filters">
         <div className="dl-filter dl-f-property" data-guide="property">
           <span className="dl-flabel">PROPERTY</span>
-          <span className="dl-fvalue">Hotel Loft Puerto Madero</span>
+          <PropertyPicker demo={propertyDemo} />
         </div>
         <div className="dl-filter dl-f-month" data-guide="month">
           <span className="dl-flabel">MONTH</span>
@@ -226,5 +230,57 @@ export function SetMenu() {
       <span>CABA</span>
       <span data-disabled="true">Palermo (4 active hotels required)</span>
     </div>
+  )
+}
+
+// Selector de propiedad: en el paso "Elegí qué mirar" abre el menú y cambia de propiedad en bucle.
+const PROPERTIES = ['Hotel Loft Puerto Madero', 'Hotel Boutique Serrano', 'Gran Hotel del Plata', 'Hotel Austral Lodge']
+// fase: 0 reposo · 1 menú abierto · 2 resaltando la otra propiedad · 3 elegida (menú cerrado)
+const PHASE_MS = [900, 1100, 900, 2600]
+
+function PropertyPicker({ demo }: { demo: boolean }) {
+  const [phase, setPhase] = useState(0)
+
+  useEffect(() => {
+    if (!demo) {
+      setPhase(0)
+      return
+    }
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setPhase(3)
+      return
+    }
+    let i = 0
+    let t: number
+    const tick = () => {
+      setPhase(i)
+      t = window.setTimeout(() => {
+        i = (i + 1) % PHASE_MS.length
+        tick()
+      }, PHASE_MS[i])
+    }
+    tick()
+    return () => window.clearTimeout(t)
+  }, [demo])
+
+  const open = phase === 1 || phase === 2
+  const current = phase === 3 ? 1 : 0
+  return (
+    <>
+      <span className="dl-fvalue dl-prop-value" key={current} data-open={open}>
+        {PROPERTIES[current]}
+        {demo && <i className="dl-caret" />}
+      </span>
+      {open && (
+        <div className="dl-menu dl-menu-prop" data-guide="property-menu">
+          <span className="dl-menu-head">Properties</span>
+          {PROPERTIES.map((name, i) => (
+            <span key={name} data-on={i === 0} data-hover={phase === 2 && i === 1}>
+              {name} {i === 0 && <b>✓</b>}
+            </span>
+          ))}
+        </div>
+      )}
+    </>
   )
 }

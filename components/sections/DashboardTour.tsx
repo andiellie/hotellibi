@@ -11,11 +11,10 @@ import { useLanguage } from '@/lib/i18n/LanguageProvider'
 // activa un paso: la cámara se acerca a la zona del dashboard que explica el texto y el
 // anillo, el cursor y el globo la señalan. En tablet y mobile el dashboard se reacomoda.
 
-type Step = { state: DashboardState; overlay?: 'tooltip' | 'menu'; frame: Omit<GuideFrame, 'tip'> }
+type Step = { state: DashboardState; overlay?: 'tooltip' | 'menu' | 'property'; frame: Omit<GuideFrame, 'tip'> }
 
 const STEPS: Step[] = [
   { state: OVERVIEW, frame: { rings: [], cursor: 'month', zoom: 1 } },
-  { state: OVERVIEW, frame: { rings: ['filters'], cursor: 'benchmark', zoom: 1.45 } },
   { state: OVERVIEW, frame: { rings: ['kpis'], cursor: 'kpi-occ', zoom: 1.3 } },
   { state: OVERVIEW, frame: { rings: ['chart'], cursor: 'day-14', zoom: 1.25 } },
   { state: OVERVIEW, overlay: 'tooltip', frame: { rings: ['tooltip'], cursor: 'day-11', zoom: 1.5 } },
@@ -23,6 +22,7 @@ const STEPS: Step[] = [
   { state: COMP_ARGENTINA, overlay: 'menu', frame: { rings: ['menu'], cursor: 'menu', zoom: 2 } },
   { state: COMP_CABA, frame: { rings: ['kpis'], cursor: 'compare', zoom: 1.3 } },
   { state: OVERVIEW, frame: { rings: ['timeline'], cursor: 'play', zoom: 1.4 } },
+  { state: OVERVIEW, overlay: 'property', frame: { rings: ['property'], cursor: 'property', zoom: 1.4, tipAbove: true } },
 ]
 
 const pad = (n: number) => String(n).padStart(2, '0')
@@ -116,6 +116,7 @@ export default function DashboardTour() {
                 state={step.state}
                 chartOverlay={step.overlay === 'tooltip' ? <DayTooltip /> : undefined}
                 filtersOverlay={step.overlay === 'menu' ? <SetMenu /> : undefined}
+                propertyDemo={step.overlay === 'property'}
               />
             </GuideWindow>
           </div>
