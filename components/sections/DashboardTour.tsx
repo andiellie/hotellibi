@@ -11,17 +11,17 @@ import { useLanguage } from '@/lib/i18n/LanguageProvider'
 // activa un paso: la cámara se acerca a la zona del dashboard que explica el texto y el
 // anillo, el cursor y el globo la señalan. En tablet y mobile el dashboard se reacomoda.
 
-type Step = { state: DashboardState; overlay?: 'tooltip' | 'menu' | 'property'; frame: Omit<GuideFrame, 'tip'> }
+type Step = { state: DashboardState; overlay?: 'tooltip' | 'menu' | 'property' | 'play'; frame: Omit<GuideFrame, 'tip'> }
 
 const STEPS: Step[] = [
   { state: OVERVIEW, frame: { rings: [], cursor: 'month', zoom: 1 } },
   { state: OVERVIEW, frame: { rings: ['kpis'], cursor: 'kpi-occ', zoom: 1 } },
-  { state: OVERVIEW, frame: { rings: ['chart'], cursor: 'day-14', zoom: 1.25 } },
+  { state: OVERVIEW, frame: { rings: ['chart'], cursor: 'day-9', zoom: 1.25 } },
   { state: OVERVIEW, overlay: 'tooltip', frame: { rings: ['tooltip'], cursor: 'day-11', zoom: 1.5 } },
   { state: COMP_ARGENTINA, frame: { rings: ['benchmark'], cursor: 'compset', zoom: 1.8 } },
-  { state: COMP_ARGENTINA, overlay: 'menu', frame: { rings: ['menu'], cursor: 'menu', zoom: 2 } },
+  { state: COMP_ARGENTINA, overlay: 'menu', frame: { rings: ['menu'], cursor: 'menu', zoom: 2, tipAbove: true } },
   { state: COMP_CABA, frame: { rings: ['kpis'], cursor: 'compare', zoom: 1 } },
-  { state: OVERVIEW, frame: { rings: ['timeline'], cursor: 'play', zoom: 1.4 } },
+  { state: OVERVIEW, overlay: 'play', frame: { rings: ['timeline'], cursor: 'play', zoom: 1 } },
   { state: OVERVIEW, overlay: 'property', frame: { rings: ['property'], cursor: 'property', zoom: 1.4, tipAbove: true } },
 ]
 
@@ -117,6 +117,7 @@ export default function DashboardTour() {
                 chartOverlay={step.overlay === 'tooltip' ? <DayTooltip /> : undefined}
                 filtersOverlay={step.overlay === 'menu' ? <SetMenu /> : undefined}
                 propertyDemo={step.overlay === 'property'}
+                playDemo={step.overlay === 'play'}
               />
             </GuideWindow>
           </div>

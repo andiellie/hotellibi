@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState, type ReactNode } from 'react'
-import { MONTHS, TODAY, WEEKEND_DAYS, type DashboardState } from '@/lib/dashboard-demo'
+import { MONTHS, SERRANO, TODAY, WEEKEND_DAYS, type DashboardState } from '@/lib/dashboard-demo'
 
 // Réplica estática del "Lobby" de HotelliBI (Figma "Dashboard/Lobby" + "Dashboard/Lobby/Responsive").
 // Se adapta al ancho de su contenedor (container queries): escritorio, tablet (KPIs 2×2)
@@ -17,10 +17,14 @@ type Props = {
   filtersOverlay?: ReactNode
   /** Reproduce la animación de cambio de propiedad (abre el menú y elige otra) */
   propertyDemo?: boolean
+  /** Reproduce la línea de tiempo: el cabezal avanza y el botón play late */
+  playDemo?: boolean
 }
 
-export default function DashboardLobby({ state, chartOverlay, filtersOverlay, propertyDemo = false }: Props) {
+export default function DashboardLobby({ state: baseState, chartOverlay, filtersOverlay, propertyDemo = false, playDemo = false }: Props) {
   const days = Array.from({ length: 31 }, (_, i) => i + 1)
+  const [alt, setAlt] = useState(false)
+  const state = propertyDemo && alt ? SERRANO : baseState
   return (
     <div className="dl-c" aria-hidden="true">
     <div className="dl">
@@ -38,7 +42,7 @@ export default function DashboardLobby({ state, chartOverlay, filtersOverlay, pr
       <div className="dl-filters" data-guide="filters">
         <div className="dl-filter dl-f-property" data-guide="property">
           <span className="dl-flabel">PROPERTY</span>
-          <PropertyPicker demo={propertyDemo} />
+          <PropertyPicker demo={propertyDemo} onSwitch={setAlt} />
         </div>
         <div className="dl-filter dl-f-month" data-guide="month">
           <span className="dl-flabel">MONTH</span>
@@ -141,7 +145,7 @@ export default function DashboardLobby({ state, chartOverlay, filtersOverlay, pr
         </div>
       </div>
 
-      <div className="dl-timeline" data-guide="timeline">
+      <div className="dl-timeline" data-guide="timeline" data-playing={playDemo}>
         <div className="dl-tl-head">
           <span>
             <b>Snapshot timeline</b>
@@ -160,13 +164,16 @@ export default function DashboardLobby({ state, chartOverlay, filtersOverlay, pr
               </em>
             </span>
           ))}
+          <i className="dl-tl-fill" />
           <i className="dl-tl-handle" />
         </div>
         <div className="dl-tl-controls">
-          <span className="dl-transport" data-guide="play">
+          <span className="dl-transport">
             <span>«</span>
             <span>◀</span>
-            <span className="dl-play">▶</span>
+            <span className="dl-play" data-guide="play">
+              <svg viewBox="0 0 10 10" width="46%" height="46%" fill="currentColor"><path d="M2.5 1.2v7.6L8.8 5z" /></svg>
+            </span>
             <span>▷</span>
             <span>»</span>
           </span>
@@ -238,7 +245,7 @@ const PROPERTIES = ['Hotel Loft Puerto Madero', 'Hotel Boutique Serrano', 'Gran 
 // fase: 0 reposo · 1 menú abierto · 2 resaltando la otra propiedad · 3 elegida (menú cerrado)
 const PHASE_MS = [900, 1100, 900, 2600]
 
-function PropertyPicker({ demo }: { demo: boolean }) {
+function PropertyPicker({ demo, onSwitch }: { demo: boolean; onSwitch: (alt: boolean) => void }) {
   const [phase, setPhase] = useState(0)
 
   useEffect(() => {
@@ -265,6 +272,9 @@ function PropertyPicker({ demo }: { demo: boolean }) {
 
   const open = phase === 1 || phase === 2
   const current = phase === 3 ? 1 : 0
+  useEffect(() => {
+    onSwitch(current === 1)
+  }, [current, onSwitch])
   return (
     <>
       <span className="dl-fvalue dl-prop-value" key={current} data-open={open}>

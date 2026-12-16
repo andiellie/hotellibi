@@ -77,7 +77,7 @@ export default function GuideWindow({ frame, children, paused, onTogglePause, la
     } else {
       sc = frame.zoom ?? 1
       tx = Math.min(0, Math.max(W - CW * sc, -((focus.x + focus.w / 2) * sc - W / 2)))
-      ty = Math.min(0, Math.max(H - CH * sc, -((focus.y + focus.h / 2) * sc - H / 2)))
+      ty = Math.min(0, Math.max(H - CH * sc - 24, -((focus.y + focus.h / 2) * sc - H / 2)))
     }
     const P = (x: number, y: number) => ({ x: x * sc + tx, y: y * sc + ty })
     const pad = 4
@@ -106,9 +106,39 @@ export default function GuideWindow({ frame, children, paused, onTogglePause, la
     let x = cursor.x + (narrow ? 34 : 112)
     if (x + tw > W - 8) x = cursor.x - tw - 14
     x = Math.max(8, Math.min(W - tw - 8, x))
-    const y = frame.tipAbove
+    let y = frame.tipAbove
       ? Math.max(8, cursor.y - th - 10)
       : Math.min(H - th - 8, Math.max(8, cursor.y + 12))
+
+    // Que el globo no tape el elemento resaltado ni el cursor: prueba arriba/abajo/derecha/izquierda del anillo.
+    if (rings.length) {
+      const u = rings.reduce((a, r) => {
+        const x1 = Math.min(a.x, r.x)
+        const y1 = Math.min(a.y, r.y)
+        const x2 = Math.max(a.x + a.w, r.x + r.w)
+        const y2 = Math.max(a.y + a.h, r.y + r.h)
+        return { x: x1, y: y1, w: x2 - x1, h: y2 - y1 }
+      })
+      const cr = { x: cursor.x - 4, y: cursor.y - 4, w: narrow ? 34 : 124, h: 34 }
+      const hit = (a: Rect, b: Rect) => a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y
+      const fits = (p: { x: number; y: number }) =>
+        p.x >= 8 && p.y >= 8 && p.x + tw <= W - 8 && p.y + th <= H - 8 &&
+        !hit({ x: p.x, y: p.y, w: tw, h: th }, u) && !hit({ x: p.x, y: p.y, w: tw, h: th }, cr)
+      const cx = Math.max(8, Math.min(W - tw - 8, u.x + u.w / 2 - tw / 2))
+      const cy = Math.max(8, Math.min(H - th - 8, u.y + u.h / 2 - th / 2))
+      const above = { x: cx, y: u.y - th - 10 }
+      const below = { x: cx, y: u.y + u.h + 10 }
+      const cands = [
+        ...(frame.tipAbove ? [above, below] : [below, above]),
+        { x: u.x + u.w + 10, y: cy },
+        { x: u.x - tw - 10, y: cy },
+      ]
+      const ok = cands.find(fits)
+      if (ok) {
+        x = ok.x
+        y = ok.y
+      }
+    }
 
     setGeo({ cam: `translate(${tx}px, ${ty}px) scale(${sc})`, rings, badges, cursor, tip: { x, y } })
   }, [frame])

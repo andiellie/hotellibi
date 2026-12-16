@@ -80,3 +80,22 @@ export const COMP_CABA: DashboardState = {
   legend: ['Hotel Loft Puerto Madero', 'Hotels in CABA · 5'],
   comparison: [124.2, 126.96, 126.96, 124.2, 126.96, 115.92, 110.4, 104.88, 96.6, 99.36, ...EMPTY21],
 }
+
+// Segunda propiedad (inventada) que aparece al cambiar de hotel en el paso "Elegí qué mirar".
+export const SERRANO: DashboardState = {
+  ...OVERVIEW,
+  kpis: [
+    { key: 'occ', label: 'OCCUPANCY', headerRight: '+1,8 pp', headerTone: 'up', value: '78,2 %', chip: '↗ +3,1 pts', chipTone: 'up', compare: 'vs 75,1 % in Dec 2025' },
+    { key: 'adr', label: 'ADR', headerRight: '+12,40 US$', headerTone: 'up', value: '184,50 US$', chip: '↗ +9,80 US$', chipTone: 'up', compare: 'vs 174,70 US$ in Dec 2025' },
+    { key: 'revpar', label: 'REVPAR', headerRight: 'MTD', headerTone: 'muted', value: '144,28 US$', chip: '↗ +13,10 US$', chipTone: 'up', compare: 'vs 131,18 US$ in Dec 2025' },
+    { key: 'revenue', label: 'REVENUE', headerRight: '-6.120 US$', headerTone: 'down', value: '134.220 US$', chip: '↘ -4.870 US$', chipTone: 'down', compare: 'vs 139.090 US$ in Dec 2025' },
+  ],
+  current: [
+    96.6, 104.88, 100.74, 91.08, 111.78, 124.2, 117.3, 99.36, 88.32, 104.88, 115.92, 120.06, 108.1, 82.8, 77.28,
+    85.56, 99.36, 111.78, 119.0, 124.2, 106.7, 95.22, 89.7, 100.74, 108.1, 117.3, 113.16, 104.88, 96.6, 102.12, 110.4,
+  ],
+  comparison: [
+    89.7, 99.36, 96.6, 88.32, 104.88, 113.16, 110.4, 96.6, 91.08, 99.36, 108.1, 111.78, 104.88, 86.94, 82.8,
+    89.7, 96.6, 104.88, 110.4, 115.92, 101.0, 92.46, 86.94, 95.22, 100.74, 108.1, 106.7, 99.36, 91.08, 96.6, 104.88,
+  ],
+}
