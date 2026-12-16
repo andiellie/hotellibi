@@ -127,6 +127,7 @@ export type Translations = {
     privacyTitle: string
     privacyUpdated: string
     privacyBody: string[]
+    rights: { title: string; intro: string; items: string[]; how: string; cta: string; mailSubject: string; aaip: string }
     termsTitle: string
     termsUpdated: string
     termsBody: string[]
@@ -274,7 +275,7 @@ export const translations: Record<Language, Translations> = {
       submitOpening: 'Abriendo calendario…',
       formNote: 'Usamos tus datos solo para coordinar la demo.',
       legalNotice:
-        'Tus datos se tratan conforme a la Ley N.º 25.326 de Protección de los Datos Personales. Ejercé tus derechos en contacto@hotellibi.com.',
+        'Tus datos se tratan conforme a la Ley N.º 25.326 de Protección de los Datos Personales.',
       legalNoticeLink: 'Leé la política de datos completa',
       confirmedTitle: 'Ya estás en la lista.',
       confirmedMessage: 'Recibimos tus datos. Te escribimos pronto para coordinar tu demo.',
@@ -349,10 +350,21 @@ export const translations: Record<Language, Translations> = {
         'Los datos operativos de tu hotel (ocupación, tarifas, RevPAR y métricas similares) son de tu propiedad. Los procesamos únicamente para generar los reportes de tu cuenta y no los utilizamos para ningún otro fin sin tu consentimiento.',
         'Tratamos tus datos personales conforme a la Ley N.º 25.326 de Protección de los Datos Personales de la República Argentina, su decreto reglamentario N.º 1558/2001 y las normas de la Agencia de Acceso a la Información Pública (AAIP).',
         'Los datos que te pedimos al agendar una demo (nombre, correo corporativo y PMS) son necesarios para coordinarla: si no los proporcionás, no vamos a poder agendarla. Al enviar el formulario nos das tu consentimiento libre, expreso e informado para tratarlos con esa finalidad.',
-        'Como titular de los datos tenés derecho a acceder a ellos, rectificarlos, actualizarlos y, cuando corresponda, suprimirlos. El derecho de acceso es gratuito a intervalos no inferiores a seis meses, salvo que acredites un interés legítimo (artículo 14, inciso 3, de la Ley N.º 25.326). Para ejercer cualquiera de estos derechos escribinos a contacto@hotellibi.com.',
-        'La Agencia de Acceso a la Información Pública (AAIP), en su carácter de órgano de control de la Ley N.º 25.326, tiene la atribución de atender las denuncias y reclamos de quienes resulten afectados en sus derechos por el incumplimiento de las normas de protección de datos personales. Más información en argentina.gob.ar/aaip.',
         'Esta política puede actualizarse a medida que el producto evoluciona. Te notificaremos ante cualquier cambio significativo.',
       ],
+      rights: {
+        title: '¿Querés acceder, corregir o revocar tus datos?',
+        intro: 'Sos el titular de tus datos personales y la Ley N.º 25.326 te da derechos sobre ellos. Ejercerlos es gratis y simple: mandanos un correo.',
+        items: [
+          'Acceso (art. 14): pedinos saber qué datos tuyos tenemos y para qué los usamos. Es gratuito a intervalos no inferiores a seis meses, salvo que acredites un interés legítimo. Respondemos dentro de los 10 días corridos.',
+          'Rectificación y actualización (art. 16): si tus datos son inexactos o están desactualizados, los corregimos. Respondemos dentro de los 5 días hábiles.',
+          'Supresión y baja (art. 16): podés pedir que borremos tus datos cuando ya no sean necesarios para la finalidad con la que los recibimos, o retirar tu consentimiento. Respondemos dentro de los 5 días hábiles.',
+        ],
+        how: 'Cómo hacerlo: escribinos a contacto@hotellibi.com desde el correo con el que agendaste tu demo, con tu nombre y qué querés hacer (acceder, rectificar o suprimir tus datos).',
+        cta: 'Enviar correo a contacto@hotellibi.com',
+        mailSubject: 'Ejercicio de derechos sobre mis datos personales',
+        aaip: 'Si no te respondemos o no estás conforme, podés reclamar ante la Agencia de Acceso a la Información Pública (AAIP), órgano de control de la Ley N.º 25.326. Más información en argentina.gob.ar/aaip.',
+      },
       termsTitle: 'Términos de Servicio',
       termsUpdated: 'Última actualización: enero de 2026',
       termsBody: [
@@ -504,7 +516,7 @@ export const translations: Record<Language, Translations> = {
       submitOpening: 'Opening calendar…',
       formNote: 'We only use your details to schedule the demo.',
       legalNotice:
-        'Your data is handled under Argentina’s Personal Data Protection Law No. 25,326. Exercise your rights at contacto@hotellibi.com.',
+        'Your data is handled under Argentina’s Personal Data Protection Law No. 25,326.',
       legalNoticeLink: 'Read the full data policy',
       confirmedTitle: "You're on the list.",
       confirmedMessage: "We've got your info. We'll reach out soon to schedule your demo.",
@@ -579,10 +591,21 @@ export const translations: Record<Language, Translations> = {
         "Your hotel's operational data (occupancy, rates, RevPAR, and similar metrics) belongs to you. We process it only to generate the reports on your account and do not use it for any other purpose without your consent.",
         "We process your personal data in accordance with Argentina's Personal Data Protection Law No. 25,326, its implementing Decree No. 1558/2001, and the rules of the Agencia de Acceso a la Información Pública (AAIP).",
         "The details we ask for when you book a demo (name, corporate email and PMS) are needed to arrange it: if you do not provide them, we will not be able to schedule it. By submitting the form you give your free, express and informed consent to process them for that purpose.",
-        "As a data subject you have the right to access, rectify, update and, where applicable, delete your data. Access is free of charge at intervals of no less than six months, unless you show a legitimate interest (Article 14, paragraph 3, of Law No. 25,326). To exercise any of these rights, write to contacto@hotellibi.com.",
-        "The AAIP, as the supervisory authority of Law No. 25,326, is empowered to handle complaints from those whose rights are affected by non-compliance with personal data protection rules. More information at argentina.gob.ar/aaip.",
         "This policy may be updated as the product evolves. We'll notify you of any significant changes.",
       ],
+      rights: {
+        title: 'Want to access, correct or revoke your data?',
+        intro: 'You are the owner of your personal data and Argentina’s Law No. 25,326 gives you rights over it. Exercising them is free and simple: send us an email.',
+        items: [
+          'Access (art. 14): ask us what data we hold about you and what we use it for. It is free at intervals of at least six months, unless you show a legitimate interest. We reply within 10 calendar days.',
+          'Rectification and update (art. 16): if your data is inaccurate or out of date, we correct it. We reply within 5 business days.',
+          'Deletion and opt-out (art. 16): you can ask us to delete your data once it is no longer needed for the purpose it was collected for, or withdraw your consent. We reply within 5 business days.',
+        ],
+        how: 'How to do it: write to contacto@hotellibi.com from the email you used to book your demo, with your name and what you want to do (access, rectify or delete your data).',
+        cta: 'Email contacto@hotellibi.com',
+        mailSubject: 'Exercise of rights over my personal data',
+        aaip: 'If we do not reply or you are not satisfied, you can file a complaint with the Agency for Access to Public Information (AAIP), the supervisory authority of Law No. 25,326. More information at argentina.gob.ar/aaip.',
+      },
       termsTitle: 'Terms of Service',
       termsUpdated: 'Last updated: January 2026',
       termsBody: [

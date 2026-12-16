@@ -54,22 +54,6 @@ export default function KeyMetrics() {
         <p className="mt-5 max-w-2xl font-sans text-lg text-on-dark-secondary lg:text-body">{m.body}</p>
 
         <div className="km">
-          <div className="km-stage">
-            <GuideWindow
-              frame={frame}
-              paused={paused}
-              onTogglePause={() => setPaused((v) => !v)}
-              labels={{ guiding: d.guiding, paused: d.paused, stop: d.stop, resume: d.resume }}
-              className="km-win"
-              bare={!started}
-            >
-              <DashboardLobby state={OVERVIEW} />
-            </GuideWindow>
-            <div className="km-veil" data-on={!started} aria-hidden={started}>
-              <p>{m.startHint}</p>
-            </div>
-          </div>
-
           <div className="km-cards">
             {m.cards.map((c, i) => {
               const n = i + 1
@@ -93,6 +77,22 @@ export default function KeyMetrics() {
                 </button>
               )
             })}
+          </div>
+
+          <div className="km-stage">
+            <GuideWindow
+              frame={frame}
+              paused={paused}
+              onTogglePause={() => setPaused((v) => !v)}
+              labels={{ guiding: d.guiding, paused: d.paused, stop: d.stop, resume: d.resume }}
+              className="km-win"
+              bare={!started}
+            >
+              <DashboardLobby state={OVERVIEW} />
+            </GuideWindow>
+            <div className="km-veil" data-on={!started} aria-hidden={started}>
+              <p>{m.startHint}</p>
+            </div>
           </div>
         </div>
       </div>

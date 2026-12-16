@@ -260,14 +260,14 @@ export default function DemoBooking() {
                 <p className="mt-4 font-sans text-caption font-medium text-on-dark-muted">{d.formNote}</p>
                 {/* Leyenda de la Ley 25.326 de Protección de los Datos Personales (Argentina) */}
                 <p className="mx-auto mt-3 max-w-md text-pretty font-sans text-[0.75rem] leading-[1.125rem] text-on-dark-muted">
-                  {d.legalNotice}{' '}
+                  {d.legalNotice}
+                  <br />
                   <a
                     href="/legal?tab=privacidad"
                     className="underline underline-offset-2 transition-colors hover:text-white focus-visible:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#61ade6]"
                   >
                     {d.legalNoticeLink}
                   </a>
-                  .
                 </p>
               </div>
             </form>

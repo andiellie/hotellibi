@@ -45,6 +45,34 @@ export default function LegalTabs() {
           <p key={i}>{paragraph}</p>
         ))}
       </div>
+
+      {tab === 'privacidad' && (
+        <section
+          aria-labelledby="privacy-rights"
+          className="mt-12 rounded-2xl border border-[#ff8f29]/30 bg-[#ff8f29]/[0.06] p-6 sm:p-8"
+        >
+          <h2 id="privacy-rights" className="font-display text-2xl font-normal tracking-tight text-[#ff8f29] sm:text-3xl">
+            {l.rights.title}
+          </h2>
+          <p className="mt-4 font-sans leading-7 text-on-dark-primary">{l.rights.intro}</p>
+          <ul className="mt-5 space-y-3 font-sans leading-7 text-on-dark-secondary">
+            {l.rights.items.map((item, i) => (
+              <li key={i} className="flex gap-3">
+                <span aria-hidden="true" className="mt-3 size-1.5 flex-none rounded-full bg-[#ff8f29]" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-5 font-sans leading-7 text-on-dark-secondary">{l.rights.how}</p>
+          <a
+            href={`mailto:contacto@hotellibi.com?subject=${encodeURIComponent(l.rights.mailSubject)}`}
+            className="mt-6 inline-flex items-center rounded-full bg-[#ff8f29] px-6 py-3 font-sans text-sm font-bold text-[#1a0d00] transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff8f29]"
+          >
+            {l.rights.cta}
+          </a>
+          <p className="mt-6 font-sans text-sm leading-6 text-on-dark-muted">{l.rights.aaip}</p>
+        </section>
+      )}
     </div>
   )
 }

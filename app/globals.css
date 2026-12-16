@@ -1297,21 +1297,22 @@ body:has(.preloader:not(.preloader--exit)) .logo-letter--bar {
 .dl-bar-cur { left: 17%; right: 17%; background: rgba(242, 118, 74, 0.92); }
 .dl-xaxis { display: flex; gap: calc(6 * var(--u)); margin-top: calc(-6 * var(--u)); }
 .dl-yspacer { width: calc(28 * var(--u)); flex: none; }
-.dl-xlabels { flex: 1; display: flex; color: var(--mute); }
-.dl-xlabels span { flex: 1; text-align: center; }
+.dl-xlabels { flex: 1; min-width: 0; display: flex; color: var(--mute); }
+.dl-xlabels span { flex: 1 1 0; min-width: 0; text-align: center; white-space: nowrap; }
 .dl-xlabels span[data-weekend='true'] { color: var(--red); }
 .dl-xlabels span[data-today='true'] { color: var(--ink); font-weight: 700; }
 
 .dl-timeline { display: flex; flex-direction: column; gap: calc(4 * var(--u)); padding-top: calc(6 * var(--u)); }
-.dl-tl-head { display: flex; justify-content: space-between; align-items: center; }
+.dl-tl-head { display: flex; justify-content: space-between; align-items: center; gap: calc(10 * var(--u)); }
 .dl-tl-head > span:first-child { display: flex; flex-direction: column; gap: calc(2 * var(--u)); }
 .dl-tl-head b { font-size: calc(8 * var(--u)); }
 .dl-tl-head span span, .dl-tl-count { color: var(--mute); }
-.dl-tl-track { position: relative; height: calc(22 * var(--u)); margin: 0 calc(6 * var(--u)); }
+.dl-tl-count { flex: none; white-space: nowrap; }
+.dl-tl-track { position: relative; height: calc(28 * var(--u)); margin: 0 calc(6 * var(--u)); }
 .dl-tl-line { position: absolute; left: 0; right: 0; top: calc(4 * var(--u)); height: 2px; background: var(--ink); }
 .dl-tl-month { position: absolute; top: calc(3 * var(--u)); }
 .dl-tl-month i { display: block; width: calc(4 * var(--u)); height: calc(4 * var(--u)); border-radius: 50%; background: var(--ink); margin-left: calc(-2 * var(--u)); }
-.dl-tl-month em { position: absolute; top: calc(9 * var(--u)); left: 0; transform: translateX(-50%); font-style: normal; color: var(--mute); font-size: calc(6 * var(--u)); white-space: nowrap; }
+.dl-tl-month em { position: absolute; top: calc(12 * var(--u)); left: 0; transform: translateX(-50%); font-style: normal; color: var(--mute); font-size: calc(6 * var(--u)); white-space: nowrap; }
 .dl-tl-short { display: none; }
 .dl-tl-handle { position: absolute; right: calc(-4 * var(--u)); top: calc(1 * var(--u)); width: calc(9 * var(--u)); height: calc(9 * var(--u)); border-radius: 50%; border: 1.5px solid var(--ink); background: #fff; box-sizing: border-box; }
 .dl-tl-fill { position: absolute; left: 0; top: calc(4 * var(--u)); height: 2px; width: 0; background: #f2764a; }
@@ -1334,7 +1335,7 @@ body:has(.preloader:not(.preloader--exit)) .logo-letter--bar {
 
 /* Tablet (Figma "Breakpoint=Tablet", ~700px): filtros en 2 filas, KPIs en tarjetas 2×2 */
 @container (max-width: 819px) {
-  .dl { --u: calc(100cqi / 700 * 1.2); }
+  .dl { --u: min(calc(100cqi / 700 * 1.2), 1.3px); }
   .dl-filters { display: grid; grid-template-columns: 1.4fr 1fr; gap: calc(10 * var(--u)) calc(28 * var(--u)); }
   .dl-f-property, .dl-f-month, .dl-f-compare { width: auto; }
   .dl-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(8 * var(--u)); }
@@ -1344,11 +1345,13 @@ body:has(.preloader:not(.preloader--exit)) .logo-letter--bar {
 }
 /* Mobile (Figma "Breakpoint=Mobile", ~340px): filtros apilados, menos etiquetas en los ejes */
 @container (max-width: 479px) {
-  .dl { --u: calc(100cqi / 340 * 1.45); gap: calc(9 * var(--u)); padding: calc(12 * var(--u)); }
+  .dl { --u: min(calc(100cqi / 340 * 1.45), 1.5px); gap: calc(9 * var(--u)); padding: calc(12 * var(--u)); }
   .dl-filters { grid-template-columns: 1fr; }
   .dl-seg { display: grid; grid-template-columns: 1fr 1fr; }
   .dl-kpi { padding: calc(7 * var(--u)) calc(8 * var(--u)) calc(8 * var(--u)); }
   .dl-kpi-value { flex-direction: column; align-items: flex-start; gap: calc(4 * var(--u)); }
+  .dl-kpi-compare { white-space: normal; overflow: visible; text-overflow: clip; }
+  .dl-kpi-head { gap: calc(4 * var(--u)); }
   .dl-chart-head { flex-direction: column; align-items: flex-start; gap: calc(5 * var(--u)); }
   .dl-xlabels span[data-minor='true'] { visibility: hidden; }
   .dl-xlabels span[data-today='true'] { visibility: visible; }
