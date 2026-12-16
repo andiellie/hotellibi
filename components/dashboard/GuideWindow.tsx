@@ -186,7 +186,7 @@ export default function GuideWindow({ frame, children, paused, onTogglePause, la
           </div>
           <div className="gw-cursor" style={geo ? { transform: `translate(${geo.cursor.x}px, ${geo.cursor.y}px)` } : undefined}>
             <svg width="26" height="26" viewBox="0 0 26 26">
-              <path d="M3 2 L22 9 L13 12.5 L9.5 22 Z" fill="#a78bfa" stroke="#fff" strokeWidth="1.6" strokeLinejoin="round" />
+              <path d="M3 2 L22 9 L13 12.5 L9.5 22 Z" fill="#1f3bc4" stroke="#fff" strokeWidth="1.6" strokeLinejoin="round" />
             </svg>
             <span className="gw-chip">
               <i />

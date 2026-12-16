@@ -106,7 +106,7 @@ export default function DashboardLobby({ state: baseState, chartOverlay, filters
       </div>
       {state.note && <p className="dl-note">{state.note}</p>}
 
-      <div className="dl-chart" data-guide="chart">
+      <div className="dl-chart" data-guide="chart" data-playing={playDemo}>
         <div className="dl-yaxis">
           {['100%', '75%', '50%', '25%', '0%'].map((l) => (
             <span key={l}>{l}</span>
@@ -120,7 +120,7 @@ export default function DashboardLobby({ state: baseState, chartOverlay, filters
             const c = state.current[i]
             const p = state.comparison[i]
             return (
-              <div key={d} className="dl-day" data-guide={`day-${d}`}>
+              <div key={d} className="dl-day" data-guide={`day-${d}`} style={{ ["--i" as string]: i } as React.CSSProperties}>
                 {p != null && <span className="dl-bar dl-bar-cmp" style={{ height: `${(p / MAX) * 100}%` }} />}
                 {c != null && <span className="dl-bar dl-bar-cur" style={{ height: `${(c / MAX) * 100}%` }} />}
               </div>
