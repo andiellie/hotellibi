@@ -23,6 +23,7 @@ export type GuideFrame = {
   tipAt?: string // data-guide bajo el cual se centra el globo aunque no haya anillo
   tipGap?: number // separación (px) entre el anclaje y el globo
   tipBeside?: boolean // globo al costado de la etiqueta del cursor (sin reubicarlo respecto del anillo)
+  spotlight?: boolean // atenúa con un velo azul y blur todo lo que queda fuera de los anillos
   click?: boolean // animación de clic del cursor al llegar
   cursorDy?: number // desplaza el cursor hacia abajo (px locales)
   follow?: string // data-guide al que va el cursor mientras el dashboard anima (fase 'run' del Lobby); luego vuelve a `cursor`
@@ -49,6 +50,29 @@ type Props = {
 }
 
 const NARROW = '(max-width: 900px)'
+
+// Velo con huecos armado con rectángulos (una grilla alrededor de los anillos): lo que queda dentro de un anillo
+// no recibe velo ni blur. (clip-path con huecos no recortaba dentro del html con `zoom`.)
+const spotRects = (rings: { x: number; y: number; w: number; h: number }[]) => {
+  const B0 = -20
+  const B1 = 4000
+  const xs = [...new Set([B0, B1, ...rings.flatMap((r) => [Math.round(r.x), Math.round(r.x + r.w)])])].sort((a, b) => a - b)
+  const ys = [...new Set([B0, B1, ...rings.flatMap((r) => [Math.round(r.y), Math.round(r.y + r.h)])])].sort((a, b) => a - b)
+  const inside = (cx: number, cy: number) => rings.some((r) => cx > r.x && cx < r.x + r.w && cy > r.y && cy < r.y + r.h)
+  const out: { x: number; y: number; w: number; h: number }[] = []
+  for (let j = 0; j < ys.length - 1; j++) {
+    let start: number | null = null
+    for (let i = 0; i <= xs.length - 1; i++) {
+      const veiled = i < xs.length - 1 && !inside((xs[i] + xs[i + 1]) / 2, (ys[j] + ys[j + 1]) / 2)
+      if (veiled && start === null) start = xs[i]
+      if (!veiled && start !== null) {
+        out.push({ x: start, y: ys[j], w: xs[i] - start, h: ys[j + 1] - ys[j] })
+        start = null
+      }
+    }
+  }
+  return out
+}
 
 export default function GuideWindow({ frame, children, paused, onTogglePause, labels, className, bare = false }: Props) {
   const viewRef = useRef<HTMLDivElement>(null)
@@ -230,6 +254,12 @@ export default function GuideWindow({ frame, children, paused, onTogglePause, la
           {children}
         </div>
         <div className="gw-ov" data-bare={bare} aria-hidden="true">
+          {frame.spotlight &&
+            geo &&
+            geo.rings.length > 0 &&
+            spotRects(geo.rings).map((r, i) => (
+              <div key={`${frame.rings.join('|')}-${i}`} className="gw-spot" style={{ left: r.x, top: r.y, width: r.w, height: r.h }} />
+            ))}
           {geo?.rings.map((r, i) => (
             <div key={i} className="gw-ring" style={{ left: r.x, top: r.y, width: r.w, height: r.h }} />
           ))}

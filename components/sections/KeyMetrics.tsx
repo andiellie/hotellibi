@@ -23,9 +23,9 @@ const FRAMES: Omit<GuideFrame, 'tip'>[] = [
     ],
     cursor: 'day-24',
   },
-  { rings: ['kpi-occ'], badges: [{ target: 'kpi-occ', n: 1 }], cursor: 'kpi-occ', zoom: 1.35 },
-  { rings: ['kpi-adr'], badges: [{ target: 'kpi-adr', n: 2 }], cursor: 'kpi-adr', zoom: 1.35 },
-  { rings: YOY, badges: [{ target: 'compare-occ', n: 3 }, { target: 'legend', n: 3 }], cursor: 'compare-adr', zoom: 1.15 },
+  { rings: ['kpi-occ'], badges: [{ target: 'kpi-occ', n: 1 }], cursor: 'kpi-occ', zoom: 1.35, spotlight: true },
+  { rings: ['kpi-adr'], badges: [{ target: 'kpi-adr', n: 2 }], cursor: 'kpi-adr', zoom: 1.35, spotlight: true },
+  { rings: YOY, badges: [{ target: 'compare-occ', n: 3 }, { target: 'legend', n: 3 }], cursor: 'compare-adr', zoom: 1.15, spotlight: true },
 ]
 
 export default function KeyMetrics() {

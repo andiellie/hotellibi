@@ -8,6 +8,8 @@ import { MONTHS, SERRANO, TODAY, WEEKEND_DAYS, type DashboardState } from '@/lib
 // y mobile (filtros apilados). Los elementos llevan data-guide para que las guías los ubiquen.
 
 const MAX = 138
+// En el paso del play las barras ya están dibujadas desde el principio (nunca vacío) y crecen hasta su valor
+const BAR_FLOOR = 0.4
 
 const clamp01 = (n: number) => Math.max(0, Math.min(1, n))
 const easeOut = (t: number) => 1 - Math.pow(1 - t, 3)
@@ -78,7 +80,7 @@ export default function DashboardLobby({ state: baseState, chartOverlay, filters
   const today = state.today === undefined ? TODAY : state.today
   const { p, phase } = usePlayProgress(playDemo)
   const playing = playDemo && (phase === 'press' || phase === 'run' || phase === 'back')
-  const growth = (i: number, lead: number) => (playDemo ? easeOut(clamp01(p * 1.5 - (((i * 7) % 11) / 11) * 0.5 + lead)) : 1)
+  const growth = (i: number, lead: number) => (playDemo ? BAR_FLOOR + (1 - BAR_FLOOR) * easeOut(clamp01(p * 1.5 - (((i * 7) % 11) / 11) * 0.5 + lead)) : 1)
   return (
     <div className="dl-c" aria-hidden="true">
     <div className="dl">
