@@ -2,6 +2,7 @@ import NavBar from '@/components/layout/NavBar'
 import Footer from '@/components/layout/Footer'
 import Hero from '@/components/sections/Hero'
 import Features from '@/components/sections/Features'
+import KeyMetrics from '@/components/sections/KeyMetrics'
 import DashboardTour from '@/components/sections/DashboardTour'
 import ClientsSection from '@/components/sections/clients/ClientsSection'
 import Testimonials from '@/components/sections/Testimonials'
@@ -16,6 +17,7 @@ export default function Home() {
         <Hero />
         <Features />
         <DashboardTour />
+        <KeyMetrics />
         <div id="prueba-social">
           <Testimonials />
           <ClientsSection />

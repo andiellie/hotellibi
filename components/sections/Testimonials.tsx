@@ -109,7 +109,10 @@ export default function Testimonials({ id = 'testimonios' }: { id?: string }) {
                       aria-hidden="true"
                       className="flex size-12 flex-none items-center justify-center rounded-full bg-gradient-to-r from-[#61ade6] to-[#8b7bff] font-sans text-sm font-bold text-white"
                     >
-                      {item.initials}
+                      <svg viewBox="0 0 24 24" className="size-6" fill="currentColor" aria-hidden="true">
+                        <circle cx="12" cy="8" r="4" />
+                        <path d="M4 20c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5v.5H4V20z" />
+                      </svg>
                     </span>
                     <span>
                       <span className="block font-sans font-bold text-on-dark-primary">{item.name}</span>

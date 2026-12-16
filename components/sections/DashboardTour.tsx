@@ -15,12 +15,12 @@ type Step = { state: DashboardState; overlay?: 'tooltip' | 'menu' | 'property'; 
 
 const STEPS: Step[] = [
   { state: OVERVIEW, frame: { rings: [], cursor: 'month', zoom: 1 } },
-  { state: OVERVIEW, frame: { rings: ['kpis'], cursor: 'kpi-occ', zoom: 1.3 } },
+  { state: OVERVIEW, frame: { rings: ['kpis'], cursor: 'kpi-occ', zoom: 1 } },
   { state: OVERVIEW, frame: { rings: ['chart'], cursor: 'day-14', zoom: 1.25 } },
   { state: OVERVIEW, overlay: 'tooltip', frame: { rings: ['tooltip'], cursor: 'day-11', zoom: 1.5 } },
   { state: COMP_ARGENTINA, frame: { rings: ['benchmark'], cursor: 'compset', zoom: 1.8 } },
   { state: COMP_ARGENTINA, overlay: 'menu', frame: { rings: ['menu'], cursor: 'menu', zoom: 2 } },
-  { state: COMP_CABA, frame: { rings: ['kpis'], cursor: 'compare', zoom: 1.3 } },
+  { state: COMP_CABA, frame: { rings: ['kpis'], cursor: 'compare', zoom: 1 } },
   { state: OVERVIEW, frame: { rings: ['timeline'], cursor: 'play', zoom: 1.4 } },
   { state: OVERVIEW, overlay: 'property', frame: { rings: ['property'], cursor: 'property', zoom: 1.4, tipAbove: true } },
 ]

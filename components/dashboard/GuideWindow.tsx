@@ -35,11 +35,13 @@ type Props = {
   onTogglePause: () => void
   labels: { guiding: string; paused: string; stop: string; resume: string }
   className?: string
+  /** Dashboard limpio: oculta anillos, números, cursor y globo */
+  bare?: boolean
 }
 
 const NARROW = '(max-width: 900px)'
 
-export default function GuideWindow({ frame, children, paused, onTogglePause, labels, className }: Props) {
+export default function GuideWindow({ frame, children, paused, onTogglePause, labels, className, bare = false }: Props) {
   const viewRef = useRef<HTMLDivElement>(null)
   const camRef = useRef<HTMLDivElement>(null)
   const tipRef = useRef<HTMLDivElement>(null)
@@ -140,7 +142,7 @@ export default function GuideWindow({ frame, children, paused, onTogglePause, la
         <div ref={camRef} className="gw-cam" style={geo ? { transform: geo.cam } : undefined}>
           {children}
         </div>
-        <div className="gw-ov" aria-hidden="true">
+        <div className="gw-ov" data-bare={bare} aria-hidden="true">
           {geo?.rings.map((r, i) => (
             <div key={i} className="gw-ring" style={{ left: r.x, top: r.y, width: r.w, height: r.h }} />
           ))}

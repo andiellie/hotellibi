@@ -33,6 +33,7 @@ export default function KeyMetrics() {
   const m = t.metrics
   const d = t.dashboardTour
   const [active, setActive] = useState(0) // 0 = resumen, 1–3 = tarjeta
+  const [started, setStarted] = useState(false) // hasta tocar una tarjeta, el dashboard se ve atenuado con una invitación
   const [paused, setPaused] = useState(false)
 
   const frame = useMemo<GuideFrame>(
@@ -53,15 +54,21 @@ export default function KeyMetrics() {
         <p className="mt-5 max-w-2xl font-sans text-lg text-on-dark-secondary lg:text-body">{m.body}</p>
 
         <div className="km">
-          <GuideWindow
-            frame={frame}
-            paused={paused}
-            onTogglePause={() => setPaused((v) => !v)}
-            labels={{ guiding: d.guiding, paused: d.paused, stop: d.stop, resume: d.resume }}
-            className="km-win"
-          >
-            <DashboardLobby state={OVERVIEW} />
-          </GuideWindow>
+          <div className="km-stage">
+            <GuideWindow
+              frame={frame}
+              paused={paused}
+              onTogglePause={() => setPaused((v) => !v)}
+              labels={{ guiding: d.guiding, paused: d.paused, stop: d.stop, resume: d.resume }}
+              className="km-win"
+              bare={!started}
+            >
+              <DashboardLobby state={OVERVIEW} />
+            </GuideWindow>
+            <div className="km-veil" data-on={!started} aria-hidden={started}>
+              <p>{m.startHint}</p>
+            </div>
+          </div>
 
           <div className="km-cards">
             {m.cards.map((c, i) => {
@@ -73,7 +80,10 @@ export default function KeyMetrics() {
                   className="km-card"
                   aria-pressed={active === n}
                   data-dim={active !== 0 && active !== n}
-                  onClick={() => setActive(active === n ? 0 : n)}
+                  onClick={() => {
+                    setStarted(true)
+                    setActive(active === n ? 0 : n)
+                  }}
                 >
                   <span className="km-head">
                     <span className="km-badge">{n}</span>
