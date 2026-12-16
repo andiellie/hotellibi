@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 
 // Ventana "navegador" con el dashboard adentro y la capa de guía de HotelliBI
 // (Figma Guide/Highlight, Guide/Badge, Guide/Cursor, Guide/Bubble, Guide/StatusPill).
@@ -17,6 +17,15 @@ export type GuideFrame = {
   tip: string
   zoom?: number // solo pantallas anchas
   tipAbove?: boolean // globo encima del cursor (cuando debajo hay un menú animado)
+  ringPad?: number // aire entre el elemento y su anillo (px, por defecto 4)
+  center?: boolean // centra el objetivo en la vista aunque se vea más allá del borde del dashboard
+  camera?: string // data-guide que encuadra la cámara (si no, el primer anillo)
+  tipAt?: string // data-guide bajo el cual se centra el globo aunque no haya anillo
+  tipGap?: number // separación (px) entre el anclaje y el globo
+  tipBeside?: boolean // globo al costado de la etiqueta del cursor (sin reubicarlo respecto del anillo)
+  click?: boolean // animación de clic del cursor al llegar
+  cursorDy?: number // desplaza el cursor hacia abajo (px locales)
+  follow?: string // data-guide al que va el cursor mientras el dashboard anima (fase 'run' del Lobby); luego vuelve a `cursor`
 }
 
 type Rect = { x: number; y: number; w: number; h: number }
@@ -45,6 +54,7 @@ export default function GuideWindow({ frame, children, paused, onTogglePause, la
   const viewRef = useRef<HTMLDivElement>(null)
   const camRef = useRef<HTMLDivElement>(null)
   const tipRef = useRef<HTMLDivElement>(null)
+  const cursorRef = useRef<HTMLDivElement>(null)
   const [geo, setGeo] = useState<Geo | null>(null)
   const [tipOn, setTipOn] = useState(false)
 
@@ -67,7 +77,7 @@ export default function GuideWindow({ frame, children, paused, onTogglePause, la
     const CW = cam.offsetWidth
     const CH = cam.offsetHeight
     const narrow = window.matchMedia(NARROW).matches
-    const focus = local(frame.rings[0] ?? frame.cursor) ?? { x: 0, y: 0, w: CW, h: CH }
+    const focus = local(frame.camera ?? frame.rings[0] ?? frame.cursor) ?? { x: 0, y: 0, w: CW, h: CH }
 
     let sc = 1
     let tx = 0
@@ -77,10 +87,14 @@ export default function GuideWindow({ frame, children, paused, onTogglePause, la
     } else {
       sc = frame.zoom ?? 1
       tx = Math.min(0, Math.max(W - CW * sc, -((focus.x + focus.w / 2) * sc - W / 2)))
-      ty = Math.min(0, Math.max(H - CH * sc - 24, -((focus.y + focus.h / 2) * sc - H / 2)))
+      ty = Math.min(0, Math.max(H - CH * sc - 64, -((focus.y + focus.h / 2) * sc - H / 2)))
+      if (frame.center) {
+        tx = W / 2 - (focus.x + focus.w / 2) * sc
+        ty = H / 2 - (focus.y + focus.h / 2) * sc
+      }
     }
     const P = (x: number, y: number) => ({ x: x * sc + tx, y: y * sc + ty })
-    const pad = 4
+    const pad = frame.ringPad ?? 4
     const rings = frame.rings
       .map(local)
       .filter((r): r is Rect => !!r)
@@ -98,7 +112,7 @@ export default function GuideWindow({ frame, children, paused, onTogglePause, la
       .filter((b): b is { x: number; y: number; n: number } => !!b)
 
     const c = local(frame.cursor) ?? focus
-    const cp = P(c.x + Math.min(c.w * 0.55, 140), c.y + c.h * 0.6)
+    const cp = P(c.x + Math.min(c.w * 0.55, 140), c.y + c.h * 0.6 + (frame.cursorDy ?? 0))
     const cursor = { x: Math.max(4, Math.min(W - 30, cp.x)), y: Math.max(4, Math.min(H - 30, cp.y)) }
 
     const tw = tipEl.offsetWidth
@@ -111,8 +125,11 @@ export default function GuideWindow({ frame, children, paused, onTogglePause, la
       : Math.min(H - th - 8, Math.max(8, cursor.y + 12))
 
     // Que el globo no tape el elemento resaltado ni el cursor: prueba arriba/abajo/derecha/izquierda del anillo.
-    if (rings.length) {
-      const u = rings.reduce((a, r) => {
+    const tipRect = frame.tipAt ? local(frame.tipAt) : null
+    const tipBox = tipRect ? (() => { const a = P(tipRect.x, tipRect.y); return { x: a.x, y: a.y, w: tipRect.w * sc, h: tipRect.h * sc } })() : null
+    const anchors = tipBox ? [tipBox] : rings
+    if (anchors.length && !frame.tipBeside) {
+      const u = anchors.reduce((a, r) => {
         const x1 = Math.min(a.x, r.x)
         const y1 = Math.min(a.y, r.y)
         const x2 = Math.max(a.x + a.w, r.x + r.w)
@@ -126,8 +143,9 @@ export default function GuideWindow({ frame, children, paused, onTogglePause, la
         !hit({ x: p.x, y: p.y, w: tw, h: th }, u) && !hit({ x: p.x, y: p.y, w: tw, h: th }, cr)
       const cx = Math.max(8, Math.min(W - tw - 8, u.x + u.w / 2 - tw / 2))
       const cy = Math.max(8, Math.min(H - th - 8, u.y + u.h / 2 - th / 2))
-      const above = { x: cx, y: u.y - th - 10 }
-      const below = { x: cx, y: u.y + u.h + 10 }
+      const gap = frame.tipGap ?? 10
+      const above = { x: cx, y: u.y - th - gap }
+      const below = { x: cx, y: u.y + u.h + gap }
       const cands = [
         ...(frame.tipAbove ? [above, below] : [below, above]),
         { x: u.x + u.w + 10, y: cy },
@@ -158,6 +176,45 @@ export default function GuideWindow({ frame, children, paused, onTogglePause, la
     }
   }, [layout])
 
+  // Cursor en vivo: acompaña al elemento que se mueve (cabezal de la línea de tiempo) y vuelve al botón.
+  useEffect(() => {
+    const follow = frame.follow
+    const view = viewRef.current
+    const cam = camRef.current
+    const cur = cursorRef.current
+    if (!follow || !view || !cam || !cur) return
+    let raf = 0
+    let pos: { x: number; y: number } | null = null
+    const tick = () => {
+      // El dashboard marca con data-follow-on cuándo el cursor debe ir al elemento `follow`
+      const run = !!cam.querySelector('[data-follow-on="true"]')
+      const flip = run && follow === 'jump'
+      const el = cam.querySelector<HTMLElement>(`[data-guide="${run ? follow : frame.cursor}"]`)
+      cur.classList.toggle('gw-cursor--flip', flip)
+      if (el) {
+        const vr = view.getBoundingClientRect()
+        const k = vr.width / view.clientWidth || 1
+        const r = el.getBoundingClientRect()
+        const W = view.clientWidth
+        const H = view.clientHeight
+        // En la fecha de la línea de tiempo el cursor apunta hacia arriba, fijo en el borde derecho (el texto
+        // cambia de ancho) y con la etiqueta de HotelliBI alineada verticalmente debajo de la punta.
+        const target = flip
+          ? { x: (r.right - vr.left) / k - 34, y: (r.bottom - vr.top) / k + 8 }
+          : run
+            ? { x: (r.left - vr.left + r.width * 0.62) / k - 3, y: (r.top - vr.top + r.height * 0.8) / k - 2 }
+            : { x: (r.left - vr.left + r.width / 2) / k - 3, y: (r.top - vr.top + r.height / 2) / k - 2 }
+        target.x = Math.max(4, Math.min(W - (flip ? 52 : 30), target.x))
+        target.y = Math.max(4, Math.min(H - 30, target.y))
+        pos = pos ? { x: pos.x + (target.x - pos.x) * 0.14, y: pos.y + (target.y - pos.y) * 0.14 } : target
+        cur.style.transform = `translate(${pos.x}px, ${pos.y}px)`
+      }
+      raf = requestAnimationFrame(tick)
+    }
+    raf = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(raf)
+  }, [frame])
+
   return (
     <div className={`gw ${className ?? ''}`}>
       <div className="gw-bar" aria-hidden="true">
@@ -181,11 +238,12 @@ export default function GuideWindow({ frame, children, paused, onTogglePause, la
               {b.n}
             </span>
           ))}
-          <div ref={tipRef} className="gw-tip" data-on={tipOn} style={geo ? { left: geo.tip.x, top: geo.tip.y } : undefined}>
+          <div ref={tipRef} className="gw-tip" data-on={tipOn} data-empty={!frame.tip} style={geo ? { left: geo.tip.x, top: geo.tip.y } : undefined}>
             {frame.tip}
           </div>
-          <div className="gw-cursor" style={geo ? { transform: `translate(${geo.cursor.x}px, ${geo.cursor.y}px)` } : undefined}>
-            <svg width="26" height="26" viewBox="0 0 26 26">
+          <div ref={cursorRef} className={`gw-cursor${frame.follow ? ' gw-cursor--live' : ''}`} style={geo && !frame.follow ? { transform: `translate(${geo.cursor.x}px, ${geo.cursor.y}px)` } : undefined}>
+            {frame.click && <span key={`click-${frame.cursor}`} className="gw-click" aria-hidden="true" />}
+            <svg className={frame.click ? 'gw-press' : undefined} width="26" height="26" viewBox="0 0 26 26">
               <path d="M3 2 L22 9 L13 12.5 L9.5 22 Z" fill="#1f3bc4" stroke="#fff" strokeWidth="1.6" strokeLinejoin="round" />
             </svg>
             <span className="gw-chip">

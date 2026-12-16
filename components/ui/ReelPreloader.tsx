@@ -1,6 +1,8 @@
 'use client'
 
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import DashboardLobby from '@/components/dashboard/DashboardLobby'
+import { OVERVIEW } from '@/lib/dashboard-demo'
 import { useLanguage } from '@/lib/i18n/LanguageProvider'
 import { markPreloaderDone } from '@/lib/preloader'
 
@@ -15,40 +17,6 @@ const SCENE_MS = [4800, 6800, 4300]
 const DISSOLVE_MS = 700
 const EXIT_MS = 500
 const SEEN_KEY = 'hotellibi-reel-seen'
-
-// Ocupación por día [diciembre 2025, diciembre 2026] como % de la altura del gráfico (Figma: alto 84 px)
-const BARS: [number, number][] = [
-  [60.48, 84], [73.92, 80.64], [67.2, 84], [84, 77.28], [80.64, 84], [77.28, 72.24], [80.64, 68.04], [84, 82.32],
-  [80.64, 62.16], [65.52, 55.44], [52.08, 84], [72.24, 77.28], [58.8, 80.64], [70.56, 84], [50.4, 73.92], [53.76, 58.8],
-  [58.8, 60.48], [67.2, 72.24], [55.44, 84], [84, 82.32], [58.8, 84], [53.76, 63.84], [60.48, 70.56], [75.6, 84],
-  [70.56, 84], [73.92, 68.88], [84, 60.48], [63.84, 82.32], [68.88, 77.28], [58.8, 84], [84, 84],
-].map(([a, b]) => [(a / 84) * 100, (b / 84) * 100])
-
-const KPIS = [
-  { label: 'OCCUPANCY', to: 90.4, dec: 1, suf: ' %', delta: '+4,9 pts', ring: 1 },
-  { label: 'ADR', to: 269.2, dec: 2, suf: ' US$', delta: '+29,24 %', ring: 2 },
-  { label: 'REVPAR', to: 243.47, dec: 2, suf: ' US$', delta: '+38,20 US$', ring: 0 },
-  { label: 'REVENUE', to: 203781, dec: 0, suf: ' US$', delta: '+31.970,44', ring: 0 },
-]
-
-// Cuenta animada de los KPI (prototipo CoffeeReel): arranca a los 0,7 s de entrar la escena y dura 1,5 s.
-function Counter({ to, dec, suf, run, still }: { to: number; dec: number; suf: string; run: boolean; still: boolean }) {
-  const [v, setV] = useState(still ? to : 0)
-  useEffect(() => {
-    if (still) { setV(to); return }
-    if (!run) { setV(0); return }
-    let raf = 0
-    const t0 = performance.now()
-    const tick = (now: number) => {
-      const p = Math.max(0, Math.min(1, (now - t0 - 700) / 1500))
-      setV(to * (1 - Math.pow(1 - p, 3)))
-      if (p < 1) raf = requestAnimationFrame(tick)
-    }
-    raf = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(raf)
-  }, [run, to, still])
-  return <>{new Intl.NumberFormat('es-AR', { minimumFractionDigits: dec, maximumFractionDigits: dec }).format(v)}{suf}</>
-}
 
 function Cup() {
   // Icono Figma "Icon/Cup" en línea, para que el vapor se anime (prototipo CoffeeReel).
@@ -83,52 +51,87 @@ function Headline({ lines }: { lines: string[] }) {
   )
 }
 
-function Dashboard({ run, still, tags }: { run: boolean; still: boolean; tags: string[] }) {
+// Escena 02: el dashboard real de HotelliBI (la misma réplica del Lobby que usa el recorrido) con
+// anillos y etiquetas sobre Ocupación, Tarifa y las barras. En pantallas angostas se dibuja con el
+// diseño de tablet (700 px) y se reduce, así nada se junta ni se corta.
+const DESIGN_W = 700
+const HL = [
+  { key: 'kpi-occ', n: 1, tag: 0 },
+  { key: 'kpi-adr', n: 2, tag: 1 },
+  { key: 'chart', n: 3, tag: 2, chart: true },
+]
+
+type Box = { n: number; tag: number; chart?: boolean; x: number; y: number; w: number; h: number }
+
+function Dashboard({ tags }: { tags: string[] }) {
+  const outerRef = useRef<HTMLDivElement>(null)
+  const innerRef = useRef<HTMLDivElement>(null)
+  const [scale, setScale] = useState(1)
+  const [designW, setDesignW] = useState<number | null>(null)
+  const [height, setHeight] = useState<number | null>(null)
+  const [boxes, setBoxes] = useState<Box[]>([])
+
+  const measure = useCallback(() => {
+    const outer = outerRef.current
+    const inner = innerRef.current
+    if (!outer || !inner) return
+    const w = outer.clientWidth
+    const narrow = w < 560
+    const dw = narrow ? DESIGN_W : w
+    const sc = w / dw
+    setDesignW(narrow ? dw : null)
+    setScale(sc)
+    setHeight(inner.offsetHeight * sc)
+    const base = inner.getBoundingClientRect()
+    const cur = base.width / inner.offsetWidth || 1 // escala aplicada hoy (puede ir un paso atrás de `sc`)
+    setBoxes(
+      HL.flatMap((h) => {
+        const el = inner.querySelector<HTMLElement>(`[data-guide="${h.key}"]`)
+        if (!el) return []
+        const r = el.getBoundingClientRect()
+        return [{ ...h, x: (r.left - base.left) / cur, y: (r.top - base.top) / cur, w: r.width / cur, h: r.height / cur }]
+      }),
+    )
+  }, [])
+
+  useLayoutEffect(() => {
+    measure()
+    const ro = new ResizeObserver(measure)
+    if (outerRef.current) ro.observe(outerRef.current)
+    if (innerRef.current) ro.observe(innerRef.current)
+    // una vez más cuando se asientan las fuentes y la escala
+    const t = window.setTimeout(measure, 400)
+    document.fonts?.ready.then(measure)
+    return () => {
+      ro.disconnect()
+      window.clearTimeout(t)
+    }
+  }, [measure])
+
   return (
     <div className="reel-dash reel-rise" aria-hidden="true">
       <div className="reel-dash__bar">
         <i /><i /><i />
         <span className="reel-dash__url">hotellibi / lobby</span>
       </div>
-      <div className="reel-dash__body">
-        <div className="reel-dash__head">
-          <span className="reel-dash__title">Lobby</span>
-          <span className="reel-dash__user">AG  Andrés Galiani · Owner</span>
+      <div className="reel-dash__body" ref={outerRef} style={height ? { height } : undefined}>
+        <div
+          ref={innerRef}
+          className="reel-lobby"
+          style={{ width: designW ?? '100%', transform: `scale(${scale})`, transformOrigin: '0 0' }}
+        >
+          <DashboardLobby state={OVERVIEW} />
         </div>
-        <div className="reel-dash__kpis">
-          {KPIS.map((k) => (
-            <div key={k.label} className="reel-kpi">
-              <span className="reel-kpi__label">{k.label}</span>
-              <span className="reel-kpi__value"><Counter to={k.to} dec={k.dec} suf={k.suf} run={run} still={still} /></span>
-              <span className="reel-kpi__delta">{k.delta}</span>
-              {k.ring > 0 && (
-                <>
-                  <span className={`reel-ring reel-hl-${k.ring}`} />
-                  <span className={`reel-tag reel-hl-${k.ring}`}>{tags[k.ring - 1]}</span>
-                </>
-              )}
-            </div>
-          ))}
-        </div>
-        <div className="reel-chart">
-          <span className="reel-ring reel-hl-3" />
-          <span className="reel-tag reel-tag--chart reel-hl-3">{tags[2]}</span>
-          <div className="reel-chart__head">
-            <span>Occupancy</span>
-            <span className="reel-chart__legend">
-              <span><b style={{ background: '#f2764a' }} />Dec 2026</span>
-              <span><b style={{ background: '#b4c4d0' }} />Dec 2025</span>
-            </span>
-          </div>
-          <div className="reel-chart__bars">
-            {BARS.map(([prev, cur], i) => (
-              <span key={i} className="reel-day" style={{ ['--i' as string]: i }}>
-                <span className="reel-bar reel-bar--cmp" style={{ height: `${prev}%` }} />
-                <span className="reel-bar reel-bar--cur" style={{ height: `${cur}%` }} />
-              </span>
-            ))}
-          </div>
-        </div>
+        {boxes.map((b) => (
+          <span
+            key={b.n}
+            className="reel-hlbox"
+            style={{ left: b.x * scale, top: b.y * scale, width: b.w * scale, height: b.h * scale }}
+          >
+            <span className={`reel-ring reel-hl-${b.n}`} />
+            <span className={`reel-tag${b.chart ? ' reel-tag--chart' : ''} reel-hl-${b.n}`}>{tags[b.tag]}</span>
+          </span>
+        ))}
       </div>
     </div>
   )
@@ -223,7 +226,7 @@ export default function ReelPreloader() {
       </section>
 
       <section className={`reel-scene${scene === 1 ? ' reel-scene--on' : ''}`} aria-hidden={scene !== 1}>
-        <Dashboard run={scene === 1} still={reduced.current} tags={p.tags} />
+        <Dashboard tags={p.tags} />
         <div className="reel-subs reel-rise" role="text" aria-label={p.caption}>
           {p.captions.map((c, i) => (
             <p key={c} className={`reel-caption reel-sub-${i + 1}`} aria-hidden="true">{c}</p>

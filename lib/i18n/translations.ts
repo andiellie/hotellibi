@@ -31,11 +31,13 @@ export type Translations = {
     heading: string
     body: string
     steps: { title: string; body: string; tip: string }[]
+    kpiTips: string[]
     guiding: string
     paused: string
     stop: string
     resume: string
     stepLabel: string
+    scrollHint: string
     note: string
   }
   metrics: {
@@ -183,14 +185,15 @@ export const translations: Record<Language, Translations> = {
     dashboardTour: {
       heading: 'Un recorrido por tu dashboard.',
       body: 'Descubrilo paso a paso. Cada tramo te lleva a una parte del dashboard real de HotelliBI: seguí scrolleando para conocerlo completo.',
+      kpiTips: ['Ocupación', 'Tarifa promedio (ADR)', 'RevPAR', 'Revenue'],
       steps: [
-        { title: 'Tu lobby, en una pantalla.', tip: 'Tu lobby', body: 'Acá ves tu hotel en **diciembre de 2026**: indicadores arriba, ocupación día por día en el medio y el historial abajo.' },
-        { title: 'Cuatro números que mandan.', tip: 'Ocupación 90,4 %', body: '**Ocupación 90,4 %**, ADR 269,20 US$, RevPAR 243,47 US$ y revenue 203.781 US$. Cada uno trae su diferencia contra diciembre de 2025.' },
+        { title: 'Tu lobby, en una pantalla.', tip: '', body: 'Elegí el mes, el día o el año y hacé tus comparaciones: indicadores arriba, ocupación día por día en el medio y el historial abajo.' },
+        { title: 'Leé rápido cómo va tu hotel.', tip: 'Indicadores del mes', body: 'Ocupación, tarifa promedio, RevPAR y revenue del mes. Cada uno trae su diferencia contra el mismo mes del año anterior.' },
         { title: 'Cada barra es un día.', tip: 'Naranja 2026, gris 2025', body: 'En naranja, diciembre de 2026. En gris, diciembre de 2025. Las fechas en rojo marcan las noches de viernes y sábado.' },
-        { title: 'Pasá el cursor y mirá el día.', tip: 'Detalle del día', body: 'El **11 de diciembre**: 92,6 % contra 96,3 % del año pasado (−3,7 pts), con su ADR, RevPAR y revenue del día.' },
-        { title: 'Compará contra tu competencia.', tip: 'Comp set', body: 'Pasá a **Comp set** y elegí contra quién medirte. Con Argentina: **89,6 %** contra 59,2 % del resto, sobre 24 hoteles.' },
-        { title: 'Conjuntos listos para usar.', tip: 'Argentina o CABA', body: 'Hay sets predefinidos como **Argentina** y **CABA**. Los que necesitan al menos 4 hoteles activos se habilitan cuando los tengas.' },
-        { title: 'Cambiá el set, cambia la lectura.', tip: 'CABA, 5 hoteles', body: 'Contra **CABA** (5 hoteles) tu ocupación de 89,6 % se compara con 77,1 %. Los días futuros quedan en blanco hasta que ocurran.' },
+        { title: 'Pasá el cursor y mirá el día.', tip: 'Detalle del día', body: 'El **11 de diciembre**: la ocupación contra el año pasado, con su **ADR**, **RevPAR** y **revenue** del día.' },
+        { title: 'Conjuntos listos para usar.', tip: 'Argentina o CABA', body: 'Compará tu hotel contra sets ya armados, como **Argentina** o **CABA**. Elegí uno y listo, sin cargar nada.' },
+        { title: 'Compará contra tu competencia.', tip: 'Comp set', body: 'Pasá a **Comp set** y elegí contra quién medirte: Argentina, CABA o el grupo de hoteles que vos definas.' },
+        { title: 'Cambiá el set, cambia la lectura.', tip: 'CABA, 5 hoteles', body: 'Contra **CABA** tu ocupación se compara con la del grupo elegido. Los días futuros quedan en blanco hasta que ocurran.' },
         { title: 'Volvé en el tiempo.', tip: 'Play ▶', body: 'La **línea de tiempo** recorre las fechas de carga para ver cómo evolucionó el pickup. Arrastrá, reproducí o saltá a una fecha.' },
         { title: 'Elegí qué mirar.', tip: 'Propiedad, mes y benchmark', body: 'Cambiá la **propiedad** y el **mes**. En **Benchmark** comparás contra el mismo mes del año anterior o contra tu comp set.' },
       ],
@@ -199,6 +202,7 @@ export const translations: Record<Language, Translations> = {
       stop: 'Detener',
       resume: 'Retomar',
       stepLabel: 'Paso',
+      scrollHint: 'Bajá para ver el siguiente paso',
       note: 'Datos informativos: son ficticios y solo sirven para mostrar cómo funciona HotelliBI.',
     },
     metrics: {
@@ -424,14 +428,15 @@ export const translations: Record<Language, Translations> = {
     dashboardTour: {
       heading: 'A tour of your dashboard.',
       body: "Discover it step by step. Each stretch takes you to a part of HotelliBI's real dashboard: keep scrolling to see all of it.",
+      kpiTips: ['Occupancy', 'Average rate (ADR)', 'RevPAR', 'Revenue'],
       steps: [
-        { title: 'Your lobby, on one screen.', tip: 'Your lobby', body: 'Here is your hotel in **December 2026**: KPIs on top, day-by-day occupancy in the middle and history below.' },
-        { title: 'Four numbers that matter.', tip: 'Occupancy 90.4%', body: '**Occupancy 90.4%**, ADR US$269.20, RevPAR US$243.47 and revenue US$203,781. Each one shows its change against December 2025.' },
+        { title: 'Your lobby, on one screen.', tip: '', body: 'Pick the month, day or year and make your comparisons: indicators on top, day-by-day occupancy in the middle and history below.' },
+        { title: 'See how your hotel is doing, fast.', tip: 'Monthly indicators', body: 'Occupancy, average rate, RevPAR and revenue for the month. Each one shows its change against the same month last year.' },
         { title: 'Each bar is a day.', tip: 'Orange 2026, grey 2025', body: 'Orange is December 2026. Grey is December 2025. Dates in red mark Friday and Saturday nights.' },
-        { title: 'Hover to see the day.', tip: 'Day detail', body: '**December 11**: 92.6% against 96.3% last year (−3.7 pts), with that day’s ADR, RevPAR and revenue.' },
-        { title: 'Compare against your competition.', tip: 'Comp set', body: 'Switch to **Comp set** and pick who to measure against. With Argentina: **89.6%** against 59.2% for the rest, across 24 hotels.' },
-        { title: 'Ready-made sets.', tip: 'Argentina or CABA', body: 'There are predefined sets like **Argentina** and **CABA**. Sets that need at least 4 active hotels unlock once you have them.' },
-        { title: 'Change the set, change the read.', tip: 'CABA, 5 hotels', body: 'Against **CABA** (5 hotels) your 89.6% occupancy compares with 77.1%. Future days stay blank until they happen.' },
+        { title: 'Hover to see the day.', tip: 'Day detail', body: '**December 11**: occupancy against last year, with that day’s **ADR**, **RevPAR** and **revenue**.' },
+        { title: 'Ready-made sets.', tip: 'Argentina or CABA', body: 'Compare your hotel against ready-made sets, like **Argentina** or **CABA**. Pick one, with nothing to set up.' },
+        { title: 'Compare against your competition.', tip: 'Comp set', body: 'Switch to **Comp set** and pick who to measure against: Argentina, CABA or a group of hotels you define.' },
+        { title: 'Change the set, change the read.', tip: 'CABA, 5 hotels', body: 'Against **CABA** your occupancy is compared with the chosen group. Future days stay blank until they happen.' },
         { title: 'Go back in time.', tip: 'Play ▶', body: 'The **timeline** steps through load dates so you can see how pickup evolved. Drag, play or jump to a date.' },
         { title: 'Choose what to look at.', tip: 'Property, month and benchmark', body: 'Change the **property** and the **month**. In **Benchmark** you compare against the same month last year or against your comp set.' },
       ],
@@ -440,6 +445,7 @@ export const translations: Record<Language, Translations> = {
       stop: 'Stop',
       resume: 'Resume',
       stepLabel: 'Step',
+      scrollHint: 'Scroll down for the next step',
       note: 'Sample data: fictional figures, shown only to illustrate how HotelliBI works.',
     },
     metrics: {

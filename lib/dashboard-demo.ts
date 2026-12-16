@@ -20,7 +20,13 @@ export type DashboardState = {
   kpis: Kpi[]
   legend: [string, string]
   note?: string
-  current: (number | null)[] // 31 días; null = sin dato todavía
+  /** Etiqueta del mes (por defecto 'Dec 2026') */
+  month?: string
+  /** Días en rojo (viernes y sábado); por defecto WEEKEND_DAYS */
+  weekend?: number[]
+  /** Día resaltado en negrita; null = ninguno (mes completo) */
+  today?: number | null
+  current: (number | null)[] // 1 valor por día del mes (31 por defecto); null = sin dato todavía
   comparison: (number | null)[]
 }
 
@@ -98,4 +104,40 @@ export const SERRANO: DashboardState = {
     89.7, 99.36, 96.6, 88.32, 104.88, 113.16, 110.4, 96.6, 91.08, 99.36, 108.1, 111.78, 104.88, 86.94, 82.8,
     89.7, 96.6, 104.88, 110.4, 115.92, 101.0, 92.46, 86.94, 95.22, 100.74, 108.1, 106.7, 99.36, 91.08, 96.6, 104.88,
   ],
+}
+
+// Pantalla "Compará contra tu competencia": noviembre completo (30 días) contra el resto de los hoteles de Argentina.
+export const COMP_NOV: DashboardState = {
+  benchmark: 'compSet',
+  compareWith: 'Argentina',
+  month: 'Nov 2026',
+  weekend: [6, 7, 13, 14, 20, 21, 27, 28],
+  today: null,
+  kpis: [
+    { key: 'occ', label: 'OCCUPANCY', headerRight: '-1 pp', headerTone: 'down', value: '92,0 %', chip: '↗ +26,7 pts', chipTone: 'up', compare: 'vs 65,2 % in the rest of Argentina' },
+    { key: 'adr', label: 'ADR', headerRight: '+8,43 US$', headerTone: 'up', value: '267,43 US$', chip: '↗ +167,12 US$', chipTone: 'up', compare: 'vs 100,31 US$ in the rest of Argentina' },
+    { key: 'revpar', label: 'REVPAR', headerRight: 'MTD', headerTone: 'muted', value: '245,97 US$', chip: '↗ +187,20 US$', chipTone: 'up', compare: 'vs 58,77 US$ in the rest of Argentina' },
+    { key: 'revenue', label: 'REVENUE', headerRight: '+4.210 US$', headerTone: 'up', value: '199.237 US$', chip: '↗ +136.757 US$', chipTone: 'up', compare: 'vs 62.480 US$ in the rest of Argentina' },
+  ],
+  legend: ['Hotel Loft Puerto Madero', 'Hotels in Argentina · 24'],
+  current: [138.0, 86.47, 106.61, 122.01, 132.08, 96.54, 138.0, 122.01, 101.28, 122.01, 91.21, 117.27, 138.0, 132.08, 132.08, 138.0, 132.08, 138.0, 138.0, 138.0, 138.0, 138.0, 127.34, 127.34, 127.34, 138.0, 138.0, 138.0, 127.34, 138.0],
+  comparison: [79.96, 69.89, 74.03, 82.92, 86.47, 90.62, 98.91, 90.62, 86.47, 73.44, 82.92, 85.88, 100.69, 98.32, 86.47, 88.25, 95.36, 101.87, 101.87, 100.09, 109.57, 103.06, 79.36, 88.25, 95.36, 101.87, 97.13, 92.99, 63.97, 77.59],
+}
+
+// Paso "Conjuntos listos para usar": al elegir noviembre el dashboard pasa a Nov 2026 contra Nov 2025 (mes completo, 30 días).
+export const NOV_LAST_YEAR: DashboardState = {
+  benchmark: 'lastYear',
+  compareWith: null,
+  month: 'Nov 2026',
+  weekend: [6, 7, 13, 14, 20, 21, 27, 28],
+  today: null,
+  kpis: [
+    { key: 'occ', label: 'OCCUPANCY', headerRight: '-1 pp', headerTone: 'down', value: '92,0 %', chip: '↘ -3,6 pts', chipTone: 'down', compare: 'vs 95,6 % in Nov 2025' },
+    { key: 'adr', label: 'ADR', headerRight: '+8,43 US$', headerTone: 'up', value: '267,43 US$', chip: '↗ +2,86 US$', chipTone: 'up', compare: 'vs 264,57 US$ in Nov 2025' },
+    { key: 'revpar', label: 'REVPAR', headerRight: 'MTD', headerTone: 'muted', value: '245,97 US$', chip: '↘ -6,84 US$', chipTone: 'down', compare: 'vs 252,81 US$ in Nov 2025' },
+    { key: 'revenue', label: 'REVENUE', headerRight: '+4.210 US$', headerTone: 'up', value: '199.237 US$', chip: '↘ -5.539,30 US$', chipTone: 'down', compare: 'vs 204.776 US$ in Nov 2025' },
+  ],
+  legend: ['Nov 2026', 'Nov 2025'],
+  current: [138.0, 86.47, 106.61, 122.01, 132.67, 96.54, 138.0, 122.01, 101.28, 122.01, 91.8, 116.68, 138.0, 132.67, 132.67, 138.0, 132.67, 138.0, 138.0, 138.0, 138.0, 138.0, 127.34, 127.34, 127.34, 138.0, 138.0, 138.0, 127.34, 138.0],
+  comparison: [132.67, 106.61, 122.01, 122.01, 138.0, 138.0, 138.0, 138.0, 127.34, 127.34, 132.67, 138.0, 132.67, 138.0, 138.0, 138.0, 138.0, 138.0, 132.67, 138.0, 138.0, 138.0, 127.34, 138.0, 132.67, 122.01, 138.0, 132.67, 127.34, 101.28],
 }
