@@ -212,8 +212,8 @@ export const translations: Record<Language, Translations> = {
       pick: 'Elegí una métrica',
       startHint: 'Tocá una tarjeta para comenzar',
       cards: [
-        { title: 'Ocupación', tip: 'Ocupación 90,4 %', body: 'Es el porcentaje de habitaciones vendidas sobre las disponibles. En diciembre, 90,4 %. Abajo, cada barra muestra el valor de un día.' },
-        { title: 'Tarifa promedio (ADR)', tip: 'ADR 269,20 US$', body: 'Es cuánto ingresa, en promedio, por cada habitación vendida: 269,20 US$. Sube cuando vendés mejor, no solo más.' },
+        { title: 'Ocupación', tip: 'Ocupación', body: 'Es el porcentaje de habitaciones vendidas sobre las disponibles. En diciembre, 90,4 %. Abajo, cada barra muestra el valor de un día.' },
+        { title: 'Tarifa promedio (ADR)', tip: 'Tarifa promedio (ADR)', body: 'Es cuánto ingresa, en promedio, por cada habitación vendida: 269,20 US$. Sube cuando vendés mejor, no solo más.' },
         { title: 'Resultados del año anterior (YoY)', tip: 'Contra diciembre de 2025', body: 'Cada indicador trae su variación contra diciembre de 2025, en verde si mejora y en rojo si baja. Las barras grises son el año anterior.' },
       ],
     },
@@ -455,8 +455,8 @@ export const translations: Record<Language, Translations> = {
       pick: 'Pick a metric',
       startHint: 'Tap a card to start',
       cards: [
-        { title: 'Occupancy', tip: 'Occupancy 90.4%', body: 'The share of available rooms you sold. In December, 90.4%. Below, each bar shows one day.' },
-        { title: 'Average rate (ADR)', tip: 'ADR US$269.20', body: 'What each sold room brings in on average: US$269.20. It rises when you sell better, not just more.' },
+        { title: 'Occupancy', tip: 'Occupancy', body: 'The share of available rooms you sold. In December, 90.4%. Below, each bar shows one day.' },
+        { title: 'Average rate (ADR)', tip: 'Average rate (ADR)', body: 'What each sold room brings in on average: US$269.20. It rises when you sell better, not just more.' },
         { title: 'Year-over-year results (YoY)', tip: 'Against December 2025', body: 'Every KPI shows its change against December 2025: green when it improves, red when it drops. Grey bars are last year.' },
       ],
     },
