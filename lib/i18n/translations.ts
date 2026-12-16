@@ -148,7 +148,7 @@ export const translations: Record<Language, Translations> = {
     preloader: {
       label: 'Introducción de HotelliBI',
       skip: 'Saltar intro',
-      scene1: ['Por la mañana,', 'con tu café en la mano,', 'tenés control total de tu hotel.'],
+      scene1: ['Por la mañana,', 'tenés control total de tu hotel.'],
       caption: 'Ocupación: cuántas habitaciones vendiste.',
       captions: ['Ocupación: cuántas habitaciones vendiste.', 'Tarifa: a cuánto vendiste cada una.', 'Barras: cada día, contra el año pasado.'],
       tags: ['Ocupación', 'Tarifa', 'Cada día'],
@@ -391,7 +391,7 @@ export const translations: Record<Language, Translations> = {
     preloader: {
       label: 'HotelliBI intro',
       skip: 'Skip intro',
-      scene1: ['In the morning,', 'coffee in hand,', 'you have total control of your hotel.'],
+      scene1: ['In the morning,', 'you have total control of your hotel.'],
       caption: 'Occupancy: how many rooms you sold.',
       captions: ['Occupancy: how many rooms you sold.', 'Rate: how much you sold each one for.', 'Bars: every day, against last year.'],
       tags: ['Occupancy', 'Rate', 'Every day'],
