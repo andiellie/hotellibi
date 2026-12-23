@@ -19,7 +19,6 @@ export type Translations = {
   }
   hero: {
     title: string
-    subtitle: string
     cta: string
   }
   features: {
@@ -157,8 +156,6 @@ export const translations: Record<Language, Translations> = {
     },
     hero: {
       title: 'Inteligencia de negocios visual para hoteles.',
-      subtitle:
-        'Conectamos tu PMS y ves la ocupación, el ADR y el RevPAR de tu hotel en una sola pantalla. Cada lunes te llega al correo el reporte listo para fijar tarifas y comparar con el año anterior.',
       cta: 'Agendá tu demo',
     },
     features: {
@@ -407,8 +404,6 @@ export const translations: Record<Language, Translations> = {
     },
     hero: {
       title: 'Visual business intelligence for hotels.',
-      subtitle:
-        'We connect to your PMS and you see your hotel\'s occupancy, ADR and RevPAR on one screen. Every Monday a report lands in your inbox, ready for setting rates and comparing against last year.',
       cta: 'Book your demo',
     },
     features: {

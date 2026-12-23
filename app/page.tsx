@@ -4,6 +4,7 @@ import Hero from '@/components/sections/Hero'
 import Features from '@/components/sections/Features'
 import KeyMetrics from '@/components/sections/KeyMetrics'
 import DashboardTour from '@/components/sections/DashboardTour'
+import MailPreview from '@/components/sections/MailPreview'
 import ClientsSection from '@/components/sections/clients/ClientsSection'
 import Testimonials from '@/components/sections/Testimonials'
 import DemoBooking from '@/components/sections/DemoBooking'
@@ -18,6 +19,7 @@ export default function Home() {
         <Hero />
         <Features />
         <DashboardTour />
+        <MailPreview />
         <KeyMetrics />
         <div id="prueba-social">
           <Testimonials />

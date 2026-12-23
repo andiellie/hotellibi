@@ -10,17 +10,6 @@ export default function Footer() {
   return (
     <footer className="footer-rule relative overflow-hidden bg-navy-deepest px-gutter py-12 sm:py-14 font-sans text-white">
       <div className="relative mx-auto w-full max-w-site">
-        <p className="mb-8 font-sans text-sm leading-5 text-on-dark-secondary">
-          {f.productOf}{' '}
-          <a
-            href="https://bens.com.ar"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-logo text-base text-white transition-opacity duration-200 hover:opacity-80 focus-visible:opacity-80"
-          >
-            BENS
-          </a>
-        </p>
         <div className="grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-3">
           <div>
             <h4 className="mb-3 text-xs font-bold tracking-widest text-on-dark-muted">{f.menu}</h4>
@@ -51,13 +40,26 @@ export default function Footer() {
         </div>
 
         <div className="mt-12">
-          <Image
-            src="/hotellibi-logo-blanco.svg"
-            alt="hotelliBI"
-            width={640}
-            height={118}
-            className="h-auto w-full max-w-[220px] opacity-70 sm:max-w-[260px]"
-          />
+          <div className="flex flex-wrap items-end justify-between gap-x-5 gap-y-3">
+            <Image
+              src="/hotellibi-logo-blanco.svg"
+              alt="hotelliBI"
+              width={640}
+              height={118}
+              className="h-auto w-full max-w-[220px] opacity-70 sm:max-w-[260px]"
+            />
+            <p className="pb-1 text-right font-sans text-sm leading-5 text-on-dark-secondary">
+              {f.productOf}{' '}
+              <a
+                href="https://bens.com.ar"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-logo text-base text-white transition-opacity duration-200 hover:opacity-80 focus-visible:opacity-80"
+              >
+                BENS
+              </a>
+            </p>
+          </div>
           <div className="mt-4 flex flex-row items-baseline justify-between gap-4 sm:gap-6">
             <p className="font-sans text-xs leading-[18px] text-on-dark-secondary sm:whitespace-nowrap">{f.tagline}</p>
             <p className="font-sans text-xs leading-[18px] text-right text-on-dark-muted sm:whitespace-nowrap">{f.rights}</p>
