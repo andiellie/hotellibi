@@ -44,8 +44,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="es"
       className={`${neueHaas.variable} ${daysOne.variable} ${geist.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col">
+        {/* Si el reel ya se vio en esta sesión, se oculta antes del primer pintado (evita el destello que se corta al recargar) */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(sessionStorage.getItem('hotellibi-reel-seen')==='1')document.documentElement.classList.add('reel-seen')}catch(e){}`,
+          }}
+        />
         <noscript>
           <style>{`.preloader{display:none}`}</style>
         </noscript>

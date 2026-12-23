@@ -2,7 +2,7 @@
 /* eslint-disable @next/next/no-img-element -- SVG estáticos del mockup, tamaños exactos del diseño */
 
 import { useEffect, useRef, useState } from 'react'
-import { motion, useMotionValue, useMotionValueEvent, useTransform } from 'motion/react'
+import { motion, useMotionValue, useMotionValueEvent, useReducedMotion, useTransform } from 'motion/react'
 import { Arimo } from 'next/font/google'
 import { useLanguage } from '@/lib/i18n/LanguageProvider'
 
@@ -440,9 +440,20 @@ function Phone({ offset }: { offset: number }) {
   )
 }
 
+// Entrada del título: cada palabra sube con desenfoque, en cascada; el subtítulo aparece después.
+const word = (reduced: boolean | null) => ({
+  hidden: reduced ? { opacity: 0 } : { opacity: 0, y: 22, filter: 'blur(12px)' },
+  shown: { opacity: 1, y: 0, filter: 'blur(0px)', transition: { duration: reduced ? 0.3 : 0.9, ease: [0.2, 0.8, 0.2, 1] as const } },
+})
+const fadeUp = (reduced: boolean | null) => ({
+  hidden: reduced ? { opacity: 0 } : { opacity: 0, y: 14 },
+  shown: { opacity: 1, y: 0, transition: { duration: reduced ? 0.3 : 0.9, delay: reduced ? 0 : 0.35, ease: [0.22, 1, 0.36, 1] as const } },
+})
+
 export default function MailPreview() {
   const { language } = useLanguage()
   const c = COPY[language]
+  const reduced = useReducedMotion()
   const trackRef = useRef<HTMLDivElement>(null)
   const slotRef = useRef<HTMLDivElement>(null)
   const [offset, setOffset] = useState(0)
@@ -496,10 +507,18 @@ export default function MailPreview() {
   return (
     <section id="mail" className="px-gutter" aria-label={c.heading}>
       <div className="mail-intro mx-auto max-w-site text-center">
-        <h2 className="font-display text-4xl font-normal tracking-tight text-on-dark-primary sm:text-5xl lg:text-[48px] lg:leading-[56px] lg:tracking-[-0.96px]">
-          {c.heading}
-        </h2>
-        <p className="mx-auto mt-5 max-w-xl font-sans text-lg text-on-dark-secondary lg:text-body">{c.body}</p>
+        <motion.div initial="hidden" whileInView="shown" viewport={{ once: true, amount: 0.6 }} transition={{ staggerChildren: 0.09, delayChildren: 0.1 }}>
+          <h2 aria-label={c.heading} className="font-display text-4xl font-normal tracking-tight text-on-dark-primary sm:text-5xl lg:text-[48px] lg:leading-[56px] lg:tracking-[-0.96px]">
+            {c.heading.split(' ').map((w, i) => (
+              <motion.span key={i} aria-hidden="true" variants={word(reduced)} className="inline-block whitespace-pre">
+                {w}{' '}
+              </motion.span>
+            ))}
+          </h2>
+          <motion.p variants={fadeUp(reduced)} className="mx-auto mt-5 max-w-xl font-sans text-lg text-on-dark-secondary lg:text-body">
+            {c.body}
+          </motion.p>
+        </motion.div>
       </div>
 
       <div ref={trackRef} className="mail-track" style={{ height: `calc(${TOTAL_VH * 100}vh / var(--ui-zoom))` }}>

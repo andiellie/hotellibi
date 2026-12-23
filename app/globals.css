@@ -807,6 +807,7 @@ section[id] { scroll-margin-top: 6rem; }
 /* ---- Preloader "Reel café" (ReelPreloader) — Figma: Desktop 1440 / Tablet 834 / Mobile 390 ---- */
 .reel { color: #f4f1f1; font-family: var(--font-neue-haas), var(--font-display), system-ui, sans-serif; overflow: hidden; }
 .reel button, .reel p, .reel h2, .reel span { font-family: inherit; }
+html.reel-seen .preloader { display: none !important; }
 .reel-scene {
   position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
   gap: 18px; padding: 28px 24px 72px; text-align: center;
