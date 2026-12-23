@@ -1167,7 +1167,7 @@ body:has(.preloader:not(.preloader--exit)) .logo-letter--bar {
 .mail-track {
   position: relative; z-index: 2; /* el iPhone que sale pasa por encima de la sección siguiente, nunca queda tapado ni cortado */
   /* al terminar el iPhone ya salió (opacity 0): la sección siguiente sube a ocupar el escenario vacío, sin hueco */
-  margin-bottom: calc(-0.9 * 100vh / var(--ui-zoom)); margin-bottom: calc(-0.9 * 100svh / var(--ui-zoom));
+  margin-bottom: calc(-0.5 * 100vh / var(--ui-zoom)); margin-bottom: calc(-0.5 * 100svh / var(--ui-zoom));
 }
 .mail-pin {
   position: sticky; top: 0; height: calc(100vh / var(--ui-zoom)); height: calc(100svh / var(--ui-zoom));

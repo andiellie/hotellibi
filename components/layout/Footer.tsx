@@ -30,7 +30,7 @@ export default function Footer() {
             </ul>
           </div>
 
-          <div>
+          <div className="md:justify-self-end md:text-right">
             <h4 className="mb-3 text-xs font-bold tracking-widest text-on-dark-muted">{f.relatedProducts}</h4>
             <ul className="space-y-2 text-caption font-medium text-footer-link">
               <li><a href="https://bens.com.ar" target="_blank" rel="noopener noreferrer" className="transition-colors duration-200 hover:text-white focus-visible:text-white">{f.bens}</a></li>
