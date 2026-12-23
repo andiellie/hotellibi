@@ -8,6 +8,7 @@ import ClientsSection from '@/components/sections/clients/ClientsSection'
 import Testimonials from '@/components/sections/Testimonials'
 import DemoBooking from '@/components/sections/DemoBooking'
 import WhatsAppButton from '@/components/ui/WhatsAppButton'
+import DemoReminderModal from '@/components/ui/DemoReminderModal'
 
 export default function Home() {
   return (
@@ -26,6 +27,7 @@ export default function Home() {
       </div>
       <Footer />
       <WhatsAppButton />
+      <DemoReminderModal />
     </>
   )
 }

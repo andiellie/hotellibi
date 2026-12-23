@@ -28,6 +28,7 @@ function GlobeIcon() {
 export default function NavBar() {
   const { language, setLanguage, t } = useLanguage()
   const [scrolled, setScrolled] = useState(false)
+  const [attention, setAttention] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [activeSection, setActiveSection] = useState<string | null>(null)
   const openBtnRef = useRef<HTMLButtonElement>(null)
@@ -42,6 +43,17 @@ export default function NavBar() {
     { id: 'prueba-social', label: t.nav.testimonials },
     { id: 'demo', label: t.nav.demo },
   ]
+
+  // El destello de "Agendá una demo" ocurre una vez, a los 2 minutos en la página.
+  useEffect(() => {
+    // Se ilumina una sola vez (unos 5 s) y se apaga.
+    const on = window.setTimeout(() => setAttention(true), 2 * 60 * 1000)
+    const off = window.setTimeout(() => setAttention(false), 2 * 60 * 1000 + 5200)
+    return () => {
+      window.clearTimeout(on)
+      window.clearTimeout(off)
+    }
+  }, [])
 
   // Transparente en el top, liquid glass al hacer scroll.
   useEffect(() => {
@@ -118,9 +130,29 @@ export default function NavBar() {
           {/* Desktop */}
           <div className="hidden items-center gap-6 lg:flex xl:gap-8">
             <div className="flex items-center gap-6 font-sans xl:gap-8 text-[14px] leading-[20px] tracking-[0.28px]">
-              {links.map(({ id, label }) => (
-                <a key={id} href={`#${id}`} aria-current={activeSection === id ? 'location' : undefined} className={`py-2 ${linkClass(id)}`}>{label}</a>
-              ))}
+              {links.map(({ id, label }) => {
+                const sparkle = id === 'demo' && attention && activeSection !== 'demo'
+                return (
+                  <a
+                    key={id}
+                    href={`#${id}`}
+                    aria-current={activeSection === id ? 'location' : undefined}
+                    className={`relative py-2 ${linkClass(id)}${sparkle ? ' nav-sparkle' : ''}`}
+                  >
+                    {label}
+                    {sparkle && (
+                      <>
+                        <svg aria-hidden="true" viewBox="0 0 24 24" className="nav-sparkle__star nav-sparkle__star--a">
+                          <path d="M12 0c.6 6.6 4.8 11.4 12 12-7.2.6-11.4 5.4-12 12-.6-6.6-4.8-11.4-12-12C7.2 11.4 11.4 6.6 12 0Z" fill="currentColor" />
+                        </svg>
+                        <svg aria-hidden="true" viewBox="0 0 24 24" className="nav-sparkle__star nav-sparkle__star--b">
+                          <path d="M12 0c.6 6.6 4.8 11.4 12 12-7.2.6-11.4 5.4-12 12-.6-6.6-4.8-11.4-12-12C7.2 11.4 11.4 6.6 12 0Z" fill="currentColor" />
+                        </svg>
+                      </>
+                    )}
+                  </a>
+                )
+              })}
             </div>
             <div className="flex items-center gap-3">
               <button

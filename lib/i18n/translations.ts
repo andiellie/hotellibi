@@ -68,6 +68,7 @@ export type Translations = {
     subtitle: string
     cta: string
   }
+  demoModal: { title: string; text: string; cta: string; dismiss: string; close: string }
   demoBooking: {
     titleBold: string
     titleNormal: string
@@ -85,7 +86,6 @@ export type Translations = {
     emailInvalid: string
     waitlistAccept: string
     submit: string
-    submitHint: string
     submitOpening: string
     formNote: string
     legalNotice: string
@@ -113,6 +113,7 @@ export type Translations = {
     bens: string
     partnerAccess: string
     rights: string
+    productOf: string
     faq: string
   }
   faqPage: {
@@ -155,9 +156,9 @@ export const translations: Record<Language, Translations> = {
       scene3: ['Y ya sabés cómo amaneció', 'tu hotel.'],
     },
     hero: {
-      title: 'Los números de tu hotel, en un solo lugar.',
+      title: 'Inteligencia de negocios visual para hoteles.',
       subtitle:
-        'HotelliBI se conecta a tu PMS y te muestra ocupación, ADR y RevPAR en una sola pantalla. Cada semana, el reporte llega solo a tu correo.',
+        'Conectamos tu PMS y ves la ocupación, el ADR y el RevPAR de tu hotel en una sola pantalla. Cada lunes te llega al correo el reporte listo para fijar tarifas y comparar con el año anterior.',
       cta: 'Agendá tu demo',
     },
     features: {
@@ -252,6 +253,13 @@ export const translations: Record<Language, Translations> = {
       subtitle: 'Ocupación, ADR y RevPAR de tu hotel, claros en una sola pantalla.',
       cta: 'Agendá tu demo',
     },
+    demoModal: {
+      title: 'Quiero unirme a la lista de espera',
+      text: 'Dejanos tu correo para contactarte.',
+      cta: 'Unirme a la lista',
+      dismiss: 'Ahora no',
+      close: 'Cerrar',
+    },
     demoBooking: {
       titleBold: 'Cada lunes, tu hotel',
       titleNormal: 'en un reporte listo para decidir',
@@ -275,7 +283,6 @@ export const translations: Record<Language, Translations> = {
       emailInvalid: 'Ingresá un correo válido (ej: nombre@hotel.com).',
       waitlistAccept: 'Aceptar',
       submit: 'Agendar mi demo',
-      submitHint: 'Elegí día y hora',
       submitOpening: 'Abriendo calendario…',
       formNote: 'Usamos tus datos solo para coordinar la demo.',
       legalNotice:
@@ -304,6 +311,7 @@ export const translations: Record<Language, Translations> = {
       bens: 'BENS',
       partnerAccess: 'Acceso para socios',
       rights: '© 2026 HotelliBI. Todos los derechos reservados.',
+      productOf: 'Un producto de',
       faq: 'Preguntas frecuentes',
     },
     faqPage: {
@@ -398,9 +406,9 @@ export const translations: Record<Language, Translations> = {
       scene3: ['And you already know how', 'your hotel woke up.'],
     },
     hero: {
-      title: "Your hotel's numbers, all in one place.",
+      title: 'Visual business intelligence for hotels.',
       subtitle:
-        'HotelliBI connects to your PMS and shows occupancy, ADR and RevPAR on one screen. Every week, the report lands in your inbox.',
+        'We connect to your PMS and you see your hotel\'s occupancy, ADR and RevPAR on one screen. Every Monday a report lands in your inbox, ready for setting rates and comparing against last year.',
       cta: 'Book your demo',
     },
     features: {
@@ -495,6 +503,13 @@ export const translations: Record<Language, Translations> = {
       subtitle: "Your hotel's occupancy, ADR and RevPAR, clear on one screen.",
       cta: 'Book your demo',
     },
+    demoModal: {
+      title: 'I want to join the waitlist',
+      text: 'Leave your email and we will get in touch.',
+      cta: 'Join the waitlist',
+      dismiss: 'Not now',
+      close: 'Close',
+    },
     demoBooking: {
       titleBold: 'Every Monday, your hotel',
       titleNormal: 'in a report ready to act on',
@@ -518,7 +533,6 @@ export const translations: Record<Language, Translations> = {
       emailInvalid: 'Enter a valid email (e.g. name@hotel.com).',
       waitlistAccept: 'Accept',
       submit: 'Book my demo',
-      submitHint: 'Pick a day and time',
       submitOpening: 'Opening calendar…',
       formNote: 'We only use your details to schedule the demo.',
       legalNotice:
@@ -547,6 +561,7 @@ export const translations: Record<Language, Translations> = {
       bens: 'BENS',
       partnerAccess: 'Partner access',
       rights: '© 2026 HotelliBI. All rights reserved.',
+      productOf: 'A product of',
       faq: 'FAQ',
     },
     faqPage: {

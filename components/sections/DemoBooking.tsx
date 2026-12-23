@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import { useLanguage } from '@/lib/i18n/LanguageProvider'
 import { useScrollReveal } from '@/hooks/useScrollReveal'
 import GlassSelect from '@/components/ui/GlassSelect'
+import OrbitGlowButton from '@/components/ui/OrbitGlowButton'
 import { CALENDLY_URL } from '@/lib/contact'
 import { openCalendlyPopup } from '@/lib/calendly'
 
@@ -228,11 +229,10 @@ export default function DemoBooking() {
                     { value: 'cloudbeds', label: 'Cloudbeds' },
                     { value: 'opera', label: 'Opera PMS' },
                     { value: 'mews', label: 'Mews' },
-                    { value: 'venis', label: 'Venis' },
-                    { value: 'pexol', label: 'Pexol' },
+                    { value: 'venice', label: 'Venice' },
+                    { value: 'pxsol', label: 'Pxsol' },
                     { value: 'cqr', label: 'CQR' },
                     { value: 'wubook', label: 'Wubook' },
-                    { value: 'cloudbs', label: 'Cloud BS' },
                     { value: 'otro', label: d.pmsOther },
                   ]}
                 />
@@ -252,11 +252,7 @@ export default function DemoBooking() {
               </div>
 
               <div className="mt-8 border-t border-white/10 pt-8 text-center">
-                {/* Estilo del botón oficial de Calendly, variante blanca */}
-                <button type="submit" className="calendly-button" aria-busy={openingCalendly} disabled={openingCalendly}>
-                  {d.submit}
-                  <span>{openingCalendly ? d.submitOpening : d.submitHint}</span>
-                </button>
+                <OrbitGlowButton type="submit" arrow busy={openingCalendly} label={openingCalendly ? d.submitOpening : d.submit} className="w-full" />
                 <p className="mt-4 font-sans text-caption font-medium text-on-dark-muted">{d.formNote}</p>
                 {/* Leyenda de la Ley 25.326 de Protección de los Datos Personales (Argentina) */}
                 <p className="mx-auto mt-3 max-w-md text-pretty font-sans text-[0.75rem] leading-[1.125rem] text-on-dark-muted">
